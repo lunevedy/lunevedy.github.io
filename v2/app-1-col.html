@@ -73,6 +73,19 @@
                 border-radius: 2px;
             }
 
+
+            /* Badge: a short label above the H2. Its shape, weight and
+               colours are classes in the HTML. */
+            .one-col-badge {
+                @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .one-col .one-col-badge + * {
+                @apply mt-0;
+            }
+
         }
 
     </style>
@@ -440,6 +453,10 @@
 
         .one-col [contenteditable="true"] {
             cursor: text;
+        }
+
+        /* The badge keeps its own corner shape while being edited */
+        .one-col [contenteditable="true"]:not(.one-col-badge) {
             border-radius: 4px;
         }
 
@@ -457,6 +474,14 @@
            and whatever follows a hidden heading starts at the top. */
         .one-col [hidden] {
             display: none !important;
+        }
+
+        .button-options[hidden] {
+            display: none !important;
+        }
+
+        .button-options-label {
+            @apply mt-4 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500;
         }
 
         .one-col h2[hidden] + p,
@@ -675,7 +700,7 @@
 
                     <label class="control-label">
                         <span>Centre text</span>
-                        <input type="checkbox" role="switch" class="toggle-input" id="centre-text">
+                        <input type="checkbox" role="switch" class="toggle-input" id="centre-text" checked>
                     </label>
 
                     <label class="control-label">
@@ -904,6 +929,112 @@
 
             </section>
 
+            <!-- Badge: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Badge</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    Badge above the H2
+                </legend>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show badge</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-badge">
+                    </label>
+
+                </div>
+
+                <div id="badge-options" class="button-options" hidden>
+
+                    <p id="badge-shape-label" class="button-options-label">Shape</p>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="badge-shape-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="rectangle" class="sr-only">
+                            <span>Rectangle</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="rounded" class="sr-only" checked>
+                            <span>Rounded</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="pill" class="sr-only">
+                            <span>Pill</span>
+                        </label>
+
+                    </div>
+
+                    <p id="badge-weight-label" class="button-options-label">Text weight</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="badge-weight-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-weight" value="bold" class="sr-only" checked>
+                            <span>Bold</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-weight" value="normal" class="sr-only">
+                            <span>Normal</span>
+                        </label>
+
+                    </div>
+
+                    <p class="button-options-label">Badge colours</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose which badge colour to change">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="badgeBackground"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Badge background</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="black"></span>
+                                <span class="colour-target-name">black</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="badgeText"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Badge text</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="white"></span>
+                                <span class="colour-target-name">white</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
             <!-- H2 effects: collapsible -->
             <details class="effects-section">
 
@@ -1008,7 +1139,7 @@
                     </h2>
 
                     <p class="editing-instruction">
-                        Click the heading or a paragraph to edit the text.
+                        Click the badge, heading or a paragraph to edit the text.
                     </p>
                 </div>
 
@@ -1026,6 +1157,17 @@
                     >
 
                         <div class="one-col-content">
+
+                            <span
+                                id="section-badge"
+                                class="one-col-badge"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Edit badge text"
+                                aria-multiline="false"
+                                spellcheck="false"
+                                hidden
+                            >10% off all week</span>
 
                             <h2
                                 id="section-heading"
@@ -1162,6 +1304,12 @@
 
         const sectionHeading = document.getElementById("section-heading");
 
+        const sectionBadge = document.getElementById("section-badge");
+
+        const showBadge = document.getElementById("show-badge");
+
+        const badgeOptions = document.getElementById("badge-options");
+
         const sectionParagraphs = document.querySelectorAll(".one-col-content p");
 
         const appearanceOptions = document.querySelectorAll('input[name="appearance"]');
@@ -1273,8 +1421,8 @@
         const specialColours = ["black", "white"];
 
         const appearancePresets = {
-            light: { background: "white", heading: "black", paragraph: "black", link: "blue-700", linkHover: "blue-900" },
-            dark: { background: "slate-900", heading: "white", paragraph: "white", link: "sky-300", linkHover: "sky-100" }
+            light: { background: "white", heading: "black", paragraph: "black", link: "blue-700", linkHover: "blue-900", badgeBackground: "black", badgeText: "white" },
+            dark: { background: "slate-900", heading: "white", paragraph: "white", link: "sky-300", linkHover: "sky-100", badgeBackground: "white", badgeText: "black" }
         };
 
         const maximumParagraphs = 4;
@@ -1285,6 +1433,16 @@
         // -----------------------------------------
 
         const settings = {
+
+            badgeEnabled: false,
+
+            badgeShape: "rounded",
+
+            badgeBold: true,
+
+            badgeBackgroundColour: appearancePresets.light.badgeBackground,
+
+            badgeTextColour: appearancePresets.light.badgeText,
 
             appearance: "light",
 
@@ -1451,7 +1609,9 @@
                 heading: settings.headingColour,
                 paragraph: settings.paragraphColour,
                 link: settings.linkColour,
-                linkHover: settings.linkHoverColour
+                linkHover: settings.linkHoverColour,
+                badgeBackground: settings.badgeBackgroundColour,
+                badgeText: settings.badgeTextColour
             };
 
             return colourForTarget[target];
@@ -1497,6 +1657,13 @@
             };
 
             return {
+                badge: join([
+                    "one-col-badge",
+                    { rectangle: "", rounded: "rounded-md", pill: "rounded-full" }[settings.badgeShape],
+                    settings.badgeBold ? "font-bold" : "",
+                    "bg-" + settings.badgeBackgroundColour,
+                    "text-" + settings.badgeTextColour
+                ]),
                 section: join(["one-col", settings.centre ? "one-col-centre" : "", "bg-" + settings.backgroundColour]),
                 heading: join(["text-" + settings.headingColour, settings.h2Bold ? "font-bold" : "", settings.h2Italic ? "italic" : "", headingSizes[settings.headingSize]]),
                 paragraph: join(["text-" + settings.paragraphColour, textSizes[settings.textSize]]),
@@ -1516,6 +1683,12 @@
             sectionPreview.className = classes.section;
 
             sectionHeading.className = classes.heading;
+
+            sectionBadge.className = classes.badge;
+
+            sectionBadge.hidden = !settings.badgeEnabled;
+
+            badgeOptions.hidden = !settings.badgeEnabled;
 
             sectionParagraphs.forEach(function(paragraph) {
                 paragraph.className = classes.paragraph;
@@ -1570,7 +1743,9 @@
                 heading: "H2 colour: ",
                 paragraph: "Paragraph colour: ",
                 link: "Link colour: ",
-                linkHover: "Link hover colour: "
+                linkHover: "Link hover colour: ",
+                badgeBackground: "Badge background: ",
+            badgeText: "Badge text: "
             };
 
             activeColourDescription.textContent =
@@ -1591,6 +1766,12 @@
 
 
         function isTargetDisabled(target) {
+
+            // Badge colours only while the badge is shown.
+
+            if (target === "badgeBackground" || target === "badgeText") {
+                return !settings.badgeEnabled;
+            }
 
             // H2 and link colours are unavailable while those are switched off.
 
@@ -1631,7 +1812,9 @@
                 heading: "headingColour",
                 paragraph: "paragraphColour",
                 link: "linkColour",
-                linkHover: "linkHoverColour"
+                linkHover: "linkHoverColour",
+                badgeBackground: "badgeBackgroundColour",
+                badgeText: "badgeTextColour"
             };
 
             settings[settingForTarget[settings.activeColourTarget]] = colourName;
@@ -1664,6 +1847,10 @@
             settings.linkColour = preset.link;
 
             settings.linkHoverColour = preset.linkHover;
+
+            settings.badgeBackgroundColour = preset.badgeBackground;
+
+            settings.badgeTextColour = preset.badgeText;
 
             updateColourStyles();
 
@@ -1722,6 +1909,8 @@
         function updateSection() {
 
             settings.showHeading = showHeading.checked;
+
+            settings.badgeEnabled = showBadge.checked;
 
             settings.showLink = showLink.checked;
 
@@ -1903,6 +2092,11 @@
 
             const classes = getBlockClasses();
 
+            const badgeHTML = settings.badgeEnabled
+                ? `
+        <span class="${classes.badge}">${escapeHTML(sectionBadge.innerText.trim())}</span>`
+                : "";
+
             const headingHTML = settings.showHeading
                 ? `
         <h2 class="${classes.heading}">${escapeHTML(sectionHeading.innerText.trim())}</h2>`
@@ -1927,7 +2121,7 @@
 
             return `<!-- One-column section -->
 <section class="${classes.section}">
-    <div class="one-col-content">${headingHTML}${imageHTML}${paragraphHTML}
+    <div class="one-col-content">${badgeHTML}${headingHTML}${imageHTML}${paragraphHTML}
     </div>
 </section>
 `;
@@ -2191,6 +2385,22 @@
 
         showLink.addEventListener("change", updateSection);
 
+        showBadge.addEventListener("change", updateSection);
+
+        document.querySelectorAll('input[name="badge-shape"]').forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.badgeShape = event.target.value;
+                updateSection();
+            });
+        });
+
+        document.querySelectorAll('input[name="badge-weight"]').forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.badgeBold = event.target.value === "bold";
+                updateSection();
+            });
+        });
+
         showImage.addEventListener("change", updateSection);
 
         imageFormatOptions.forEach(function(option) {
@@ -2231,7 +2441,7 @@
 
         document.addEventListener("keydown", handleEscapeKey);
 
-        [sectionHeading, ...sectionParagraphs].forEach(function(element) {
+        [sectionBadge, sectionHeading, ...sectionParagraphs].forEach(function(element) {
 
             element.addEventListener("paste", handlePlainTextPaste);
 
