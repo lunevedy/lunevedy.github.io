@@ -115,54 +115,70 @@
 
             /* Rounded cards: slightly smaller rounded corners on the image */
             .four-col-bordered .four-col-card.rounded-xl img,
-            .four-col-bordered .four-col-card.rounded-xl .four-col-image-link {
+            .four-col-bordered .four-col-card.rounded-xl .four-col-image {
                 @apply rounded-lg;
             }
 
-            /* H3 links: always underlined to show they are clickable.
-               Their colours are classes in the HTML.
-               Thickness and offset are in em, so they scale with the text. */
-            .four-col-card h3 a {
-                @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
-            }
-
-            .four-col-card h3 a:focus-visible {
-                outline: 2px solid currentColor;
-                outline-offset: 3px;
-                border-radius: 2px;
-            }
-
-            /* Image links: on hover or keyboard focus the image zooms in
-               slightly within its frame and darkens a little. */
-            .four-col-image-link {
+            /* The image sits in a frame, so it can zoom within it on hover. */
+            .four-col-image {
                 @apply block overflow-hidden;
             }
 
-            .four-col-image-link img {
+            .four-col-image img,
+            .four-col-icon {
                 transition: transform 300ms ease-out, filter 300ms ease-out;
             }
 
-            .four-col-image-link:hover img,
-            .four-col-image-link:focus-visible img {
+            /* Whole card is a link: the button's clickable area stretches
+               over the card. Hovering anywhere on it (or tabbing to the
+               button) zooms and darkens the image, or enlarges the icon. */
+            .four-col-card:has(.four-col-button) {
+                @apply relative;
+            }
+
+            .four-col-button::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+
+            .four-col-card:has(.four-col-button:hover) .four-col-image img,
+            .four-col-card:has(.four-col-button:focus-visible) .four-col-image img {
                 transform: scale(1.05);
                 filter: brightness(0.85);
             }
 
-            /* Focus ring drawn inside the image, so rounded cards cannot clip it */
-            .four-col-image-link:focus-visible {
-                outline: 3px solid white;
-                outline-offset: -6px;
+            .four-col-card:has(.four-col-button:hover) .four-col-icon,
+            .four-col-card:has(.four-col-button:focus-visible) .four-col-icon {
+                transform: scale(1.1);
             }
 
-            /* Reduced motion: keep the darkening, drop the zoom */
+            /* Bordered cards also lift slightly. Cards without a shadow
+               get a soft one while lifted. */
+            .four-col-bordered .four-col-card {
+                transition: translate 300ms ease-out, box-shadow 300ms ease-out;
+            }
+
+            .four-col-bordered .four-col-card:has(.four-col-button:hover),
+            .four-col-bordered .four-col-card:has(.four-col-button:focus-visible) {
+                translate: 0 -4px;
+            }
+
+            .four-col-bordered .four-col-card:not([class*="shadow"]):has(.four-col-button:hover),
+            .four-col-bordered .four-col-card:not([class*="shadow"]):has(.four-col-button:focus-visible) {
+                box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2);
+            }
+
+            /* Reduced motion: keep the darkening and shadow, drop the
+               zoom and lift */
             @media (prefers-reduced-motion: reduce) {
-                .four-col-image-link img {
-                    transition: filter 300ms ease-out;
+                .four-col-card .four-col-image img,
+                .four-col-card .four-col-icon {
+                    transform: none !important;
                 }
 
-                .four-col-image-link:hover img,
-                .four-col-image-link:focus-visible img {
-                    transform: none;
+                .four-col-bordered .four-col-card {
+                    translate: none !important;
                 }
             }
 
@@ -229,7 +245,7 @@
         /* ---------- Home link (back to the list of generators) ---------- */
 
         .home-link {
-            @apply mb-3 inline-flex items-center gap-1 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
+            @apply mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
         }
 
         .home-link:focus-visible {
@@ -735,6 +751,41 @@
             @apply grid-cols-3;
         }
 
+        /* Preview only: the card-wide link area would cover the editable
+           text and icons, so it is switched off here. */
+        #section-preview .four-col-button::after {
+            display: none;
+        }
+
+        /* Preview only: show the card hover effect anywhere on the card */
+        #section-preview .four-col-card:has(:not([hidden]) > .four-col-button):hover .four-col-image img {
+            transform: scale(1.05);
+            filter: brightness(0.85);
+        }
+
+        #section-preview .four-col-card:has(:not([hidden]) > .four-col-button):hover .four-col-icon {
+            transform: scale(1.1);
+        }
+
+        #section-preview.four-col-bordered .four-col-card:has(:not([hidden]) > .four-col-button):hover {
+            translate: 0 -4px;
+        }
+
+        #section-preview.four-col-bordered .four-col-card:not([class*="shadow"]):has(:not([hidden]) > .four-col-button):hover {
+            box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #section-preview .four-col-card .four-col-image img,
+            #section-preview .four-col-card .four-col-icon {
+                transform: none !important;
+            }
+
+            #section-preview.four-col-bordered .four-col-card {
+                translate: none !important;
+            }
+        }
+
         .segmented-4 {
             @apply grid-cols-4;
         }
@@ -864,7 +915,7 @@
         <aside class="app-sidebar">
 
             <header>
-                <a class="home-link" href="index.html">← Home</a>
+                <a class="home-link" href="index.html"><svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Home</a>
                 <h1 class="app-title">Four-Column Section Generator</h1>
 
                 <p class="app-description">
@@ -960,33 +1011,6 @@
                 </div>
 
                 </div>
-
-            </section>
-
-            <!-- Links -->
-            <section aria-labelledby="links-heading">
-
-                <h2 id="links-heading" class="controls-heading">
-                    Links
-                </h2>
-
-                <div class="controls-row">
-
-                    <label class="control-label">
-                        <span>Link H3 headings</span>
-                        <input type="checkbox" role="switch" class="toggle-input" id="heading-links">
-                    </label>
-
-                    <label class="control-label">
-                        <span>Link images</span>
-                        <input type="checkbox" role="switch" class="toggle-input" id="image-links">
-                    </label>
-
-                </div>
-
-                <p class="controls-note">
-                    Links use href="#". When both are on, the image link is hidden from keyboard and screen-reader users, so each card has one link.
-                </p>
 
             </section>
 
@@ -1132,40 +1156,6 @@
                         <span class="colour-target-value">
                             <span class="colour-chip" data-colour="black"></span>
                             <span class="colour-target-name">black</span>
-                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                        </span>
-                    </button>
-
-                    <button
-                        type="button"
-                        class="colour-target"
-                        data-target="cardLink"
-                        aria-pressed="false"
-                        aria-expanded="false"
-                        aria-controls="palette-panel"
-                        hidden
-                    >
-                        <span>H3 link</span>
-                        <span class="colour-target-value">
-                            <span class="colour-chip" data-colour="blue-700"></span>
-                            <span class="colour-target-name">blue-700</span>
-                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                        </span>
-                    </button>
-
-                    <button
-                        type="button"
-                        class="colour-target"
-                        data-target="cardLinkHover"
-                        aria-pressed="false"
-                        aria-expanded="false"
-                        aria-controls="palette-panel"
-                        hidden
-                    >
-                        <span>H3 link hover</span>
-                        <span class="colour-target-value">
-                            <span class="colour-chip" data-colour="blue-900"></span>
-                            <span class="colour-target-name">blue-900</span>
                             <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                         </span>
                     </button>
@@ -1421,19 +1411,19 @@
 
                 <label class="size-control-label alt-label" for="image-alt-1">Image 1 (bakery) alt text</label>
 
-                <input type="text" id="image-alt-1" class="text-input alt-input" data-index="0" value="Bakery shop window with loaves of bread on wooden shelves and a bicycle parked outside">
+                <input type="text" id="image-alt-1" class="text-input alt-input" data-index="0" value="placeholder image">
 
                 <label class="size-control-label alt-label" for="image-alt-2">Image 2 (fashion) alt text</label>
 
-                <input type="text" id="image-alt-2" class="text-input alt-input" data-index="1" value="Smiling woman in sunglasses and a denim jacket against a bright yellow wall">
+                <input type="text" id="image-alt-2" class="text-input alt-input" data-index="1" value="placeholder image">
 
                 <label class="size-control-label alt-label" for="image-alt-3">Image 3 (course) alt text</label>
 
-                <input type="text" id="image-alt-3" class="text-input alt-input" data-index="2" value="Person working on a laptop at a wooden desk beside a window">
+                <input type="text" id="image-alt-3" class="text-input alt-input" data-index="2" value="placeholder image">
 
                 <label class="size-control-label alt-label" for="image-alt-4">Image 4 (travel) alt text</label>
 
-                <input type="text" id="image-alt-4" class="text-input alt-input" data-index="3" value="Blue-tiled Lisbon building with wrought-iron balconies and lit shopfronts at dusk">
+                <input type="text" id="image-alt-4" class="text-input alt-input" data-index="3" value="placeholder image">
 
                 <p class="controls-note">
                     Describe what each image shows. Leave empty if purely decorative. Repeated images share their alt text.
@@ -1712,6 +1702,22 @@
                 </div>
 
                 <div id="button-options" class="button-options" hidden>
+
+                    <p id="button-style-label" class="button-options-label">Style</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="button-style-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-style" value="solid" class="sr-only" checked>
+                            <span>Solid</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-style" value="outline" class="sr-only">
+                            <span>Outline</span>
+                        </label>
+
+                    </div>
 
                     <p id="button-shape-label" class="button-options-label">Shape</p>
 
@@ -2006,7 +2012,7 @@
                                 <img
                                     src="https://lunevedy.com/v2/assets/img/460x280-bakery.png"
                                     data-file="460x280-bakery.png"
-                                    alt="Bakery shop window with loaves of bread on wooden shelves and a bicycle parked outside"
+                                    alt="placeholder image"
                                     width="460"
                                     height="280"
                                     loading="lazy"
@@ -2056,7 +2062,7 @@
                                 <img
                                     src="https://lunevedy.com/v2/assets/img/460x280-fashion-yellow.png"
                                     data-file="460x280-fashion-yellow.png"
-                                    alt="Smiling woman in sunglasses and a denim jacket against a bright yellow wall"
+                                    alt="placeholder image"
                                     width="460"
                                     height="280"
                                     loading="lazy"
@@ -2106,7 +2112,7 @@
                                 <img
                                     src="https://lunevedy.com/v2/assets/img/460x280-student.png"
                                     data-file="460x280-student.png"
-                                    alt="Person working on a laptop at a wooden desk beside a window"
+                                    alt="placeholder image"
                                     width="460"
                                     height="280"
                                     loading="lazy"
@@ -2131,7 +2137,7 @@
                                         aria-label="Edit card 3 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Supercharge your web design career with the Lunevedy: JavaScript for Beginners training course.</p>
+                                    >Supercharge your web design career with the <i>Lunevedy: JavaScript for Beginners</i> training course.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2156,7 +2162,7 @@
                                 <img
                                     src="https://lunevedy.com/v2/assets/img/460x280-lisbon.jpg"
                                     data-file="460x280-lisbon.jpg"
-                                    alt="Blue-tiled Lisbon building with wrought-iron balconies and lit shopfronts at dusk"
+                                    alt="placeholder image"
                                     width="460"
                                     height="280"
                                     loading="lazy"
@@ -2206,7 +2212,7 @@
                                 <img
                                     src="https://lunevedy.com/v2/assets/img/460x280-bakery.png"
                                     data-file="460x280-bakery.png"
-                                    alt="Bakery shop window with loaves of bread on wooden shelves and a bicycle parked outside"
+                                    alt="placeholder image"
                                     width="460"
                                     height="280"
                                     loading="lazy"
@@ -2256,7 +2262,7 @@
                                 <img
                                     src="https://lunevedy.com/v2/assets/img/460x280-fashion-yellow.png"
                                     data-file="460x280-fashion-yellow.png"
-                                    alt="Smiling woman in sunglasses and a denim jacket against a bright yellow wall"
+                                    alt="placeholder image"
                                     width="460"
                                     height="280"
                                     loading="lazy"
@@ -2306,7 +2312,7 @@
                                 <img
                                     src="https://lunevedy.com/v2/assets/img/460x280-student.png"
                                     data-file="460x280-student.png"
-                                    alt="Person working on a laptop at a wooden desk beside a window"
+                                    alt="placeholder image"
                                     width="460"
                                     height="280"
                                     loading="lazy"
@@ -2331,7 +2337,7 @@
                                         aria-label="Edit card 7 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Supercharge your web design career with the Lunevedy: JavaScript for Beginners training course.</p>
+                                    >Supercharge your web design career with the <i>Lunevedy: JavaScript for Beginners</i> training course.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2356,7 +2362,7 @@
                                 <img
                                     src="https://lunevedy.com/v2/assets/img/460x280-lisbon.jpg"
                                     data-file="460x280-lisbon.jpg"
-                                    alt="Blue-tiled Lisbon building with wrought-iron balconies and lit shopfronts at dusk"
+                                    alt="placeholder image"
                                     width="460"
                                     height="280"
                                     loading="lazy"
@@ -2497,9 +2503,7 @@
 
         const borderOptions = document.getElementById("border-options");
 
-        const headingLinks = document.getElementById("heading-links");
 
-        const imageLinks = document.getElementById("image-links");
 
         // Every sidebar radio group except Light/Dark: sizes, card count, H2 weight and style.
         const optionRadios = document.querySelectorAll('.app-sidebar input[type="radio"]:not([name="appearance"])');
@@ -2753,7 +2757,6 @@
             light: {
                 background: "white", heading: "black", intro: "black",
                 cardHeading: "black", cardText: "black", cardBackground: "slate-100",
-                cardLink: "blue-700", cardLinkHover: "blue-900",
                 buttonBackground: "slate-900", buttonText: "white",
                 badgeBackground: "black", badgeText: "white",
                 cardBorder: "slate-300", cardShadow: "slate-900",
@@ -2762,7 +2765,6 @@
             dark: {
                 background: "slate-900", heading: "white", intro: "white",
                 cardHeading: "white", cardText: "white", cardBackground: "slate-800",
-                cardLink: "sky-300", cardLinkHover: "sky-100",
                 buttonBackground: "white", buttonText: "slate-900",
                 badgeBackground: "white", badgeText: "black",
                 cardBorder: "slate-600", cardShadow: "black",
@@ -2780,8 +2782,6 @@
             cardBorder: "Border colour: ",
             icon: "Icon colour: ",
             cardShadow: "Shadow colour: ",
-            cardLink: "H3 link colour: ",
-            cardLinkHover: "H3 link hover colour: ",
             buttonBackground: "Button background: ",
             buttonText: "Button text: ",
             badgeBackground: "Badge background: ",
@@ -2826,13 +2826,13 @@
 
             cardShadow: "none",
 
-            headingLinks: headingLinks.checked,
 
-            imageLinks: imageLinks.checked,
 
             showButton: showButton.checked,
 
             buttonShape: "rounded",
+
+            buttonStyle: "solid",
 
             buttonIconEnabled: showButtonIcon.checked,
 
@@ -3021,7 +3021,11 @@
                 return !settings.cardBorders || settings.cardShadow === "none";
             }
 
-            if (target === "buttonBackground" || target === "buttonText") {
+            if (target === "buttonText") {
+                return !settings.showButton || settings.buttonStyle === "outline";
+            }
+
+            if (target === "buttonBackground") {
                 return !settings.showButton;
             }
 
@@ -3043,16 +3047,6 @@
                 button.setAttribute("aria-pressed", String(isActive));
 
                 button.disabled = isTargetDisabled(target);
-
-                // H3 links replace the H3 colour row with two link rows.
-
-                if (target === "cardHeading") {
-                    button.hidden = settings.headingLinks;
-                }
-
-                if (target === "cardLink" || target === "cardLinkHover") {
-                    button.hidden = !settings.headingLinks;
-                }
 
                 button.querySelector(".colour-chip").dataset.colour = targetColour;
 
@@ -3287,14 +3281,12 @@
 
             cardLinkParts.forEach(function(part) {
                 part.image.hidden = showIcons;
-                part.imageLink.hidden = showIcons;
+                part.frame.hidden = showIcons;
             });
 
             iconOptions.hidden = !showIcons;
 
-            // Image links and alt text don't apply to icons.
-
-            imageLinks.disabled = showIcons;
+            // Alt text doesn't apply to icons.
 
             altInputs.forEach(function(input) {
                 input.disabled = showIcons;
@@ -3433,15 +3425,26 @@
                 heading: join(["text-" + c.heading, settings.h2Bold ? "font-bold" : "", settings.h2Italic ? "italic" : "", settings.headingSize === "larger" ? "text-5xl md:text-6xl" : ""]),
                 intro: join(["text-" + c.intro, settings.introSize === "larger" ? "text-2xl" : ""]),
                 card: join(["four-col-card", settings.cardBackground ? "bg-" + c.cardBackground : "", ...getBorderClasses()]),
-                cardHeading: join([settings.headingLinks ? "" : "text-" + c.cardHeading, settings.h3Bold ? "font-bold" : "", settings.h3Italic ? "italic" : ""]),
-                cardLink: join(["text-" + c.cardLink, "hover:text-" + c.cardLinkHover]),
+                cardHeading: join(["text-" + c.cardHeading, settings.h3Bold ? "font-bold" : "", settings.h3Italic ? "italic" : ""]),
                 cardText: "text-" + c.cardText,
                 button: join([
                     "four-col-button",
                     { rectangle: "", rounded: "rounded-lg", pill: "rounded-full" }[settings.buttonShape],
-                    "bg-" + c.buttonBackground,
-                    "text-" + c.buttonText,
-                    "hover:bg-" + getHoverColour(c.buttonBackground)
+                    // Solid: filled background. Outline: transparent background,
+                    // with the border and text in the button colour.
+                    ...(settings.buttonStyle === "outline"
+                        ? [
+                            "bg-transparent",
+                            "border-" + c.buttonBackground,
+                            "text-" + c.buttonBackground,
+                            "hover:border-" + getHoverColour(c.buttonBackground),
+                            "hover:text-" + getHoverColour(c.buttonBackground)
+                        ]
+                        : [
+                            "bg-" + c.buttonBackground,
+                            "text-" + c.buttonText,
+                            "hover:bg-" + getHoverColour(c.buttonBackground)
+                        ])
                 ])
             };
 
@@ -3472,8 +3475,6 @@
 
                 part.heading.className = classes.cardHeading;
 
-                part.headingLink.className = classes.cardLink;
-
                 part.card.querySelector(".four-col-card-body p").className = classes.cardText;
 
             });
@@ -3483,6 +3484,8 @@
             cardButtonLinks.forEach(function(button) {
 
                 button.className = classes.button;
+    
+
 
                 button.parentElement.hidden = !settings.showButton;
 
@@ -3496,6 +3499,17 @@
 
 
             updateCardIcons();
+
+            // Outline buttons have one colour (border and text), so the
+            // background row becomes "Button colour" and the text row hides.
+
+            const buttonColourRow = document.querySelector('.colour-target[data-target="buttonBackground"]');
+
+            buttonColourRow.querySelector("span").textContent =
+                settings.buttonStyle === "outline" ? "Button colour" : "Button background";
+
+            document.querySelector('.colour-target[data-target="buttonText"]').hidden =
+                settings.buttonStyle === "outline";
         }
 
 
@@ -3514,25 +3528,9 @@
 
             borderOptions.hidden = !settings.cardBorders;
 
-            settings.headingLinks = headingLinks.checked;
-
-            settings.imageLinks = imageLinks.checked;
-
             settings.showButton = showButton.checked;
 
             settings.buttonIconEnabled = showButtonIcon.checked;
-
-            updateLinks();
-
-            // Keep the palette on a visible row when the H3 rows swap.
-
-            if (settings.headingLinks && settings.activeColourTarget === "cardHeading") {
-                settings.activeColourTarget = "cardLink";
-            }
-
-            if (!settings.headingLinks && settings.activeColourTarget.startsWith("cardLink")) {
-                settings.activeColourTarget = "cardHeading";
-            }
 
             settings.h3Bold = h3Bold.checked;
 
@@ -3574,94 +3572,30 @@
 
 
         // -----------------------------------------
-        // Links: wrap or unwrap the existing elements,
-        // so edited text and settings are kept.
+        // Card parts. Each image sits in a frame (for the hover zoom).
         // -----------------------------------------
 
         const cardLinkParts = Array.from(columnCards).map(function(card) {
 
-            const imageLink = document.createElement("a");
+            const image = card.querySelector("img");
 
-            imageLink.href = "#";
+            const frame = document.createElement("div");
 
-            imageLink.className = "four-col-image-link";
+            frame.className = "four-col-image";
+
+            card.insertBefore(frame, image);
+
+            frame.appendChild(image);
 
             return {
                 card: card,
-                image: card.querySelector("img"),
+                image: image,
+                frame: frame,
                 heading: card.querySelector("h3"),
-                headingText: card.querySelector(".heading-text"),
-                imageLink: imageLink,
-                headingLink: document.createElement("a")
+                headingText: card.querySelector(".heading-text")
             };
 
         });
-
-        cardLinkParts.forEach(function(part) {
-            part.headingLink.href = "#";
-        });
-
-
-        function getImageLinkAccessibility(part) {
-
-            // Both links on: the H3 link is the real one, so the image link
-            // is skipped by keyboard and screen readers. Image link alone:
-            // it is named by the alt text, or by the H3 if the alt is empty.
-
-            if (settings.headingLinks) {
-                return { tabindex: "-1", "aria-hidden": "true" };
-            }
-
-            if (part.image.alt.trim() === "") {
-                return { "aria-label": part.headingText.innerText.trim() };
-            }
-
-            return {};
-
-        }
-
-
-        function updateLinks() {
-
-            cardLinkParts.forEach(function(part) {
-
-                // Image link
-
-                if (settings.imageLinks && part.image.parentNode !== part.imageLink) {
-                    part.card.insertBefore(part.imageLink, part.image);
-                    part.imageLink.appendChild(part.image);
-                }
-
-                if (!settings.imageLinks && part.image.parentNode === part.imageLink) {
-                    part.card.insertBefore(part.image, part.imageLink);
-                    part.imageLink.remove();
-                }
-
-                ["tabindex", "aria-hidden", "aria-label"].forEach(function(name) {
-                    part.imageLink.removeAttribute(name);
-                });
-
-                const accessibility = getImageLinkAccessibility(part);
-
-                Object.keys(accessibility).forEach(function(name) {
-                    part.imageLink.setAttribute(name, accessibility[name]);
-                });
-
-                // H3 link
-
-                if (settings.headingLinks && part.headingText.parentNode !== part.headingLink) {
-                    part.heading.appendChild(part.headingLink);
-                    part.headingLink.appendChild(part.headingText);
-                }
-
-                if (!settings.headingLinks && part.headingText.parentNode === part.headingLink) {
-                    part.heading.appendChild(part.headingText);
-                    part.headingLink.remove();
-                }
-
-            });
-
-        }
 
 
         function preventPreviewNavigation(event) {
@@ -3691,6 +3625,8 @@
                 settings.h2Bold = value === "bold";
             } else if (name === "h2-style") {
                 settings.h2Italic = value === "italic";
+            } else if (name === "button-style") {
+                settings.buttonStyle = value;
             } else if (name === "button-shape") {
                 settings.buttonShape = value;
             } else if (name === "card-illustration") {
@@ -3739,8 +3675,6 @@
                 image.alt = event.target.value;
             });
 
-            updateLinks();
-
             updateFallbackHTML();
 
         }
@@ -3785,16 +3719,57 @@
         }
 
 
+        // Each line break in the H2 becomes a <br> that only works on
+        // md screens and wider; on phones the heading wraps naturally
+        // (the space before it keeps the words apart).
+        function getHeadingWithBreaks(heading) {
+
+            return heading.innerText
+                .split("\n")
+                .map((line) => escapeHTML(line.trim()))
+                .filter((line) => line !== "")
+                .join(' <br class="max-md:hidden">');
+
+        }
+
+
         function preventLineBreak(event) {
 
             // Each heading and paragraph stays a single block of text.
+            // In the H2 only, Shift+Enter adds a line break (<br>).
 
             if (event.key === "Enter") {
                 event.preventDefault();
+
+                if (event.shiftKey && event.currentTarget === sectionHeading) {
+                    document.execCommand("insertLineBreak");
+                }
             }
 
         }
 
+
+        // Card text keeps any <i> or <em> (italic) words; everything
+        // else is exported as plain text.
+        function getTextWithItalics(element) {
+
+            let html = "";
+
+            element.childNodes.forEach((node) => {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    html += escapeHTML(node.textContent);
+                } else if (node.nodeName === "I" || node.nodeName === "EM") {
+                    html += "<i>" + escapeHTML(node.textContent) + "</i>";
+                } else if (node.nodeName === "BR") {
+                    html += " ";
+                } else {
+                    html += escapeHTML(node.textContent);
+                }
+            });
+
+            return html.replace(/\s+/g, " ").trim();
+
+        }
 
         function escapeHTML(text) {
 
@@ -3826,7 +3801,7 @@
             const introHTML = settings.showIntro
                 ? `
     <div class="four-col-intro">${badgeHTML}
-        <h2 class="${classes.heading}">${escapeHTML(sectionHeading.innerText.trim())}</h2>
+        <h2 class="${classes.heading}">${getHeadingWithBreaks(sectionHeading)}</h2>
         <p class="${classes.intro}">${escapeHTML(sectionIntroText.innerText.trim())}</p>
     </div>
 `
@@ -3840,20 +3815,16 @@
 
                 const headingText = escapeHTML(part.headingText.innerText.trim());
 
-                const imageAttributes = Object.entries(getImageLinkAccessibility(part)).map(function([name, value]) {
-                    return ` ${name}="${escapeHTML(value)}"`;
-                }).join("");
-
-                const imageHTML = `<img src="${exportedImageFolder}${part.image.dataset.file}" alt="${escapeHTML(settings.imageAlts[card.dataset.imageIndex].trim())}" width="460" height="280" loading="lazy" decoding="async">`;
+                const imageHTML = `<img src="${exportedImageFolder}${part.image.dataset.file}" alt="${escapeHTML(settings.imageAlts[card.dataset.imageIndex].trim())}" loading="lazy" decoding="async">`;
 
                 const headingClass = classes.cardHeading ? ` class="${classes.cardHeading}"` : "";
 
                 return `
         <article class="${classes.card}">
-            ${settings.illustration === "icon" ? getCardIconSVG(settings.cardIcons[index], getCardIconClasses()) : settings.imageLinks ? `<a class="four-col-image-link" href="#"${imageAttributes}>${imageHTML}</a>` : imageHTML}
+            ${settings.illustration === "icon" ? getCardIconSVG(settings.cardIcons[index], getCardIconClasses()) : `<div class="four-col-image">${imageHTML}</div>`}
             <div class="four-col-card-body">
-                <h3${headingClass}>${settings.headingLinks ? `<a href="#" class="${classes.cardLink}">${headingText}</a>` : headingText}</h3>
-                <p class="${classes.cardText}">${escapeHTML(card.querySelector(".four-col-card-body p").innerText.trim())}</p>${getCardButtonHTML(card, classes)}
+                <h3${headingClass}>${headingText}</h3>
+                <p class="${classes.cardText}">${getTextWithItalics(card.querySelector(".four-col-card-body p"))}</p>${getCardButtonHTML(card, classes)}
             </div>
         </article>`;
 
@@ -4105,7 +4076,7 @@ ${cardsHTML}
 
         sectionPreview.addEventListener("click", preventPreviewNavigation);
 
-        [showIntro, showBadge, cardBackground, cardBorders, headingLinks, imageLinks, showButton, showButtonIcon, h3Bold, h3Italic].forEach(function(control) {
+        [showIntro, showBadge, cardBackground, cardBorders, showButton, showButtonIcon, h3Bold, h3Italic].forEach(function(control) {
             control.addEventListener("change", updateSection);
         });
 
@@ -4135,10 +4106,7 @@ ${cardsHTML}
 
             element.addEventListener("keydown", preventLineBreak);
 
-            element.addEventListener("input", function() {
-                updateLinks();
-                updateFallbackHTML();
-            });
+            element.addEventListener("input", updateFallbackHTML);
 
         });
 

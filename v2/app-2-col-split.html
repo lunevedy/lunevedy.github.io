@@ -152,7 +152,7 @@
         /* ---------- Home link (back to the list of generators) ---------- */
 
         .home-link {
-            @apply mb-3 inline-flex items-center gap-1 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
+            @apply mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
         }
 
         .home-link:focus-visible {
@@ -729,7 +729,7 @@
         <aside class="app-sidebar">
 
             <header>
-                <a class="home-link" href="index.html">← Home</a>
+                <a class="home-link" href="index.html"><svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Home</a>
                 <h1 class="app-title">Split Section Generator</h1>
 
                 <p class="app-description">
@@ -845,7 +845,7 @@
 
                     <label class="size-control-label" for="image-alt">Alt text</label>
 
-                    <input type="text" id="image-alt" class="text-input" value="Placeholder image">
+                    <input type="text" id="image-alt" class="text-input" value="placeholder image">
 
                     <p class="controls-note">
                         Describe what the image shows. Leave empty if it is purely decorative.
@@ -1177,6 +1177,22 @@
 
                 <div id="button-options" class="button-options" hidden>
 
+                    <p id="button-style-label" class="button-options-label">Style</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="button-style-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-style" value="solid" class="sr-only" checked>
+                            <span>Solid</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-style" value="outline" class="sr-only">
+                            <span>Outline</span>
+                        </label>
+
+                    </div>
+
                     <p id="button-shape-label" class="button-options-label">Shape</p>
 
                     <div class="segmented segmented-3" role="radiogroup" aria-labelledby="button-shape-label">
@@ -1484,7 +1500,7 @@
                                     id="section-image"
                                     class="split-image"
                                     src="https://lunevedy.com/v2/assets/img/1200x900.jpg"
-                                    alt="Placeholder image"
+                                    alt="placeholder image"
                                     width="1200"
                                     height="900"
                                     loading="lazy"
@@ -1800,6 +1816,8 @@
 
             buttonShape: "rounded",
 
+            buttonStyle: "solid",
+
             buttonIconEnabled: showButtonIcon.checked,
 
             buttonIcon: "arrow-right",
@@ -2103,9 +2121,21 @@
                 button: join([
                     "split-button",
                     { rectangle: "", rounded: "rounded-lg", pill: "rounded-full" }[settings.buttonShape],
-                    "bg-" + settings.buttonBackgroundColour,
-                    "text-" + settings.buttonTextColour,
-                    "hover:bg-" + getHoverColour(settings.buttonBackgroundColour)
+                    // Solid: filled background. Outline: transparent background,
+                    // with the border and text in the button colour.
+                    ...(settings.buttonStyle === "outline"
+                        ? [
+                            "bg-transparent",
+                            "border-" + settings.buttonBackgroundColour,
+                            "text-" + settings.buttonBackgroundColour,
+                            "hover:border-" + getHoverColour(settings.buttonBackgroundColour),
+                            "hover:text-" + getHoverColour(settings.buttonBackgroundColour)
+                        ]
+                        : [
+                            "bg-" + settings.buttonBackgroundColour,
+                            "text-" + settings.buttonTextColour,
+                            "hover:bg-" + getHoverColour(settings.buttonBackgroundColour)
+                        ])
                 ])
             };
 
@@ -2138,6 +2168,8 @@
 
             sectionButton.className = classes.button;
 
+
+
             sectionButtons.hidden = !settings.showButton;
 
             buttonOptions.hidden = !settings.showButton;
@@ -2159,6 +2191,17 @@
                 }
             }
 
+
+            // Outline buttons have one colour (border and text), so the
+            // background row becomes "Button colour" and the text row hides.
+
+            const buttonColourRow = document.querySelector('.colour-target[data-target="buttonBackground"]');
+
+            buttonColourRow.querySelector("span").textContent =
+                settings.buttonStyle === "outline" ? "Button colour" : "Button background";
+
+            document.querySelector('.colour-target[data-target="buttonText"]').hidden =
+                settings.buttonStyle === "outline";
         }
 
 
@@ -2235,7 +2278,11 @@
                 return !settings.showLink;
             }
 
-            if (target === "buttonBackground" || target === "buttonText") {
+            if (target === "buttonText") {
+                return !settings.showButton || settings.buttonStyle === "outline";
+            }
+
+            if (target === "buttonBackground") {
                 return !settings.showButton;
             }
 
@@ -2522,12 +2569,31 @@
         }
 
 
+        // Each line break in the H2 becomes a <br> that only works on
+        // md screens and wider; on phones the heading wraps naturally
+        // (the space before it keeps the words apart).
+        function getHeadingWithBreaks(heading) {
+
+            return heading.innerText
+                .split("\n")
+                .map((line) => escapeHTML(line.trim()))
+                .filter((line) => line !== "")
+                .join(' <br class="max-md:hidden">');
+
+        }
+
+
         function preventLineBreak(event) {
 
             // Each heading and paragraph stays a single block of text.
+            // In the H2 only, Shift+Enter adds a line break (<br>).
 
             if (event.key === "Enter") {
                 event.preventDefault();
+
+                if (event.shiftKey && event.currentTarget === sectionHeading) {
+                    document.execCommand("insertLineBreak");
+                }
             }
 
         }
@@ -2562,13 +2628,13 @@
 
             const headingHTML = settings.showHeading
                 ? `
-            <h2 class="${classes.heading}">${escapeHTML(sectionHeading.innerText.trim())}</h2>`
+            <h2 class="${classes.heading}">${getHeadingWithBreaks(sectionHeading)}</h2>`
                 : "";
 
             const imageFile = imageFiles[settings.imageFormat];
 
             const imageHTML = `
-            <img class="${classes.image}" src="${exportedImageFolder}${imageFile.name}" alt="${escapeHTML(settings.imageAlt.trim())}" width="${imageFile.width}" height="${imageFile.height}" loading="lazy" decoding="async">`;
+            <img class="${classes.image}" src="${exportedImageFolder}${imageFile.name}" alt="${escapeHTML(settings.imageAlt.trim())}" loading="lazy" decoding="async">`;
 
             // Only the visible paragraphs, with their latest text.
 
@@ -2937,6 +3003,18 @@
         showButton.addEventListener("change", updateSection);
 
         showButtonIcon.addEventListener("change", updateSection);
+
+        document.querySelectorAll('input[name="button-style"]').forEach(function(option) {
+
+            option.addEventListener("change", function(event) {
+
+                settings.buttonStyle = event.target.value;
+
+                updateSection();
+
+            });
+
+        });
 
         buttonShapeOptions.forEach(function(option) {
 

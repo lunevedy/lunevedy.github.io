@@ -16,7 +16,7 @@
         /* ---------- Home link (back to the list of generators) ---------- */
 
         .home-link {
-            @apply mb-3 inline-flex items-center gap-1 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
+            @apply mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
         }
 
         .home-link:focus-visible {
@@ -99,20 +99,6 @@
 
         .controls-note {
             @apply mt-2 text-xs leading-snug text-slate-500;
-        }
-
-        .path-warning {
-            @apply mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs leading-snug text-amber-800;
-        }
-
-        .path-warning[hidden],
-        .preload-options[hidden],
-        .custom-path[hidden] {
-            display: none;
-        }
-
-        .preload-options {
-            @apply pb-3;
         }
 
         /* Native checkbox restyled as a toggle switch */
@@ -283,11 +269,11 @@
         <aside class="app-sidebar">
 
             <header>
-                <a class="home-link" href="index.html">← Home</a>
+                <a class="home-link" href="index.html"><svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Home</a>
                 <h1 class="app-title">Starter Page Generator</h1>
 
                 <p class="app-description">
-                    Create the page that your hero and section blocks are pasted into.
+                    Create the web page that your CSS and HTML will be pasted into.
                     Save it in your project-folder.
                 </p>
             </header>
@@ -327,59 +313,6 @@
 
             </section>
 
-            <!-- Preload -->
-            <section aria-labelledby="preload-heading">
-
-                <h2 id="preload-heading" class="controls-heading">
-                    Hero image preload
-                </h2>
-
-                <div class="controls-row">
-                    <label class="control-label">
-                        <span>Preload an image</span>
-                        <input type="checkbox" role="switch" class="toggle-input" id="preload-image" checked>
-                    </label>
-                </div>
-
-                <div id="preload-options" class="preload-options">
-
-                    <div class="segmented" role="radiogroup" aria-label="Image to preload">
-
-                        <label class="segmented-option">
-                            <input type="radio" name="preload-choice" value="image" class="sr-only" checked>
-                            <span>Hero image</span>
-                        </label>
-
-                        <label class="segmented-option">
-                            <input type="radio" name="preload-choice" value="poster" class="sr-only">
-                            <span>Video poster</span>
-                        </label>
-
-                        <label class="segmented-option">
-                            <input type="radio" name="preload-choice" value="custom" class="sr-only">
-                            <span>Custom</span>
-                        </label>
-
-                    </div>
-
-                    <div id="custom-path" class="field custom-path" hidden>
-                        <div class="field-label-row">
-                            <label class="field-label" for="custom-path-input">Image path</label>
-                        </div>
-                        <input type="text" id="custom-path-input" class="text-input" value="assets/img/" spellcheck="false">
-                    </div>
-
-                    <p class="controls-note">
-                        The presets are hosted sample images. For your own images,
-                        use a path relative to your project-folder, starting with assets/.
-                    </p>
-
-                    <p id="path-warning" class="path-warning" role="status" hidden></p>
-
-                </div>
-
-            </section>
-
             <!-- Page structure -->
             <section aria-labelledby="structure-heading">
 
@@ -400,15 +333,14 @@
                     </label>
 
                     <label class="control-label">
-                        <span>Page contains video</span>
-                        <input type="checkbox" role="switch" class="toggle-input" id="contains-video">
+                        <span>Use Google Fonts</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="use-google-fonts">
                     </label>
 
                 </div>
 
                 <p class="controls-note">
                     The nav and footer start empty, ready to be filled in later.
-                    Turn on “Page contains video” to add a place for the video script.
                 </p>
 
             </section>
@@ -497,23 +429,12 @@
 
         const descriptionCount = document.getElementById("description-count");
 
-        const preloadImage = document.getElementById("preload-image");
-
-        const preloadOptions = document.getElementById("preload-options");
-
-        const preloadChoices = document.querySelectorAll('input[name="preload-choice"]');
-
-        const customPath = document.getElementById("custom-path");
-
-        const customPathInput = document.getElementById("custom-path-input");
-
-        const pathWarning = document.getElementById("path-warning");
-
         const includeNav = document.getElementById("include-nav");
 
         const includeFooter = document.getElementById("include-footer");
 
-        const containsVideo = document.getElementById("contains-video");
+        const useGoogleFonts = document.getElementById("use-google-fonts");
+
 
         const codeView = document.getElementById("code-view");
 
@@ -528,12 +449,6 @@
         const fallbackContainer = document.getElementById("fallback-container");
 
         const fallbackTextarea = document.getElementById("fallback-html");
-
-        // Preset preload URLs: the hosted sample hero image and video poster.
-        const preloadPaths = {
-            image: "https://lunevedy.com/v2/assets/img/hero-image.jpg",
-            poster: "https://lunevedy.com/v2/assets/videos/hero-poster.jpg"
-        };
 
         // Remembers the timers that reset the button labels.
         const feedbackTimers = new Map();
@@ -551,17 +466,11 @@
 
             description: pageDescription.value,
 
-            preload: preloadImage.checked,
-
-            preloadChoice: "image",
-
-            customPath: customPathInput.value,
-
             includeNav: includeNav.checked,
 
             includeFooter: includeFooter.checked,
 
-            containsVideo: containsVideo.checked
+            useGoogleFonts: useGoogleFonts.checked
 
         };
 
@@ -598,55 +507,6 @@
         }
 
 
-        function getPreloadPath() {
-
-            if (settings.preloadChoice === "custom") {
-                return settings.customPath.trim();
-            }
-
-            return preloadPaths[settings.preloadChoice];
-
-        }
-
-
-        function getPathWarning(path) {
-
-            // Common relative-URL mistakes, explained in plain words.
-
-            if (path === "" || path.endsWith("/")) {
-                return "Add the image file name to the end of the path.";
-            }
-
-            // Full web addresses (such as the hosted sample images) are fine,
-            // as long as they end with an image file extension.
-
-            if (/^https?:\/\//i.test(path)) {
-                return /\.(jpe?g|png|webp|avif|gif|svg)$/i.test(path)
-                    ? ""
-                    : "The address should end with an image file extension, such as .jpg, .png or .webp.";
-            }
-
-            if (path.includes("\\")) {
-                return "Use forward slashes (/) in web paths, not backslashes (\\).";
-            }
-
-            if (path.startsWith("/") || /^[a-z]:/i.test(path) || path.startsWith("file:")) {
-                return "Use a relative path such as assets/img/photo.jpg, not a path from the root of your computer.";
-            }
-
-            if (!path.startsWith("assets/")) {
-                return "Images for this course live in the assets folder, so the path should start with assets/.";
-            }
-
-            if (!/\.(jpe?g|png|webp|avif|gif|svg)$/i.test(path)) {
-                return "The path should end with an image file extension, such as .jpg, .png or .webp.";
-            }
-
-            return "";
-
-        }
-
-
         // -----------------------------------------
         // 4. Generate the starter page
         // -----------------------------------------
@@ -655,34 +515,30 @@
 
             const fileName = getSafeFileName();
 
-            const preloadHTML = settings.preload
-                ? `
-    <!-- Preload the hero image so it appears as soon as possible -->
-    <link rel="preload" as="image" href="${escapeHTML(getPreloadPath())}">
-`
-                : "";
-
             const navHTML = settings.includeNav
                 ? `
     <nav>
-        <!-- Navigation will go here later -->
+        <!-- Logo and navigation menu goes here -->
     </nav>
+`
+                : "";
+
+            const googleFontsHTML = settings.useGoogleFonts
+                ? `
+    <!-- Paste Google Fonts code here -->
+
+
 `
                 : "";
 
             const footerHTML = settings.includeFooter
                 ? `
     <footer>
-        <!-- Footer content will go here later -->
+        <!-- Footer content goes here -->
     </footer>
 `
                 : "";
 
-            const videoScriptHTML = settings.containsVideo
-                ? `
-    <!-- Paste the video script here -->
-`
-                : "";
 
             return `<!DOCTYPE html>
 <html lang="en">
@@ -708,26 +564,25 @@
     <title>${escapeHTML(settings.title.trim())}</title>
 
     <meta name="description" content="${escapeHTML(settings.description.trim())}">
-${preloadHTML}
-    <!-- Tailwind CSS (include once per page) -->
+
+    <!-- Preload any large hero or poster image file so it appears as soon as possible. -->
+    <!-- See the sample syntax below:
+    <link rel="preload" as="image" href="assets/img/big-image.jpg"> -->
+
+    <!-- Link to Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>
 
-    <!--
-        All the page's CSS goes in this one style element.
-        Paste each block type's CSS once, even if you use that block type several times.
-    -->
     <style type="text/tailwindcss">
 
-        /* Paste CSS styles here */
+        /* Paste all CSS styles here */
 
 
     </style>
-</head>
+${googleFontsHTML}</head>
 
 <body>
 ${navHTML}
     <!--
-        1. HERO
         Paste your hero block here (it starts with <header class="hero">).
         Use one hero per page: it contains the page's only h1.
     -->
@@ -736,14 +591,13 @@ ${navHTML}
     <main>
 
         <!--
-            2. SECTIONS
-            Paste section blocks here, in the order you want them.
+            Paste section blocks here, one after the other.
             Sections use h2 headings; cards inside them use h3.
         -->
 
 
     </main>
-${footerHTML}${videoScriptHTML}
+${footerHTML}
 </body>
 </html>
 `;
@@ -772,31 +626,15 @@ ${footerHTML}${videoScriptHTML}
 
             settings.description = pageDescription.value;
 
-            settings.preload = preloadImage.checked;
-
-            settings.customPath = customPathInput.value;
-
             settings.includeNav = includeNav.checked;
 
             settings.includeFooter = includeFooter.checked;
 
-            settings.containsVideo = containsVideo.checked;
+            settings.useGoogleFonts = useGoogleFonts.checked;
 
             updateCounter(titleCount, settings.title.trim().length, 60);
 
             updateCounter(descriptionCount, settings.description.trim().length, 155);
-
-            // Preload choices only matter when preloading is on.
-
-            preloadOptions.hidden = !settings.preload;
-
-            customPath.hidden = settings.preloadChoice !== "custom";
-
-            const warning = settings.preload ? getPathWarning(getPreloadPath()) : "";
-
-            pathWarning.textContent = warning;
-
-            pathWarning.hidden = warning === "";
 
             const html = generateHTML();
 
@@ -805,19 +643,6 @@ ${footerHTML}${videoScriptHTML}
             codeFilename.textContent = "project-folder/" + getSafeFileName();
 
             fallbackTextarea.value = html;
-
-        }
-
-
-        function handlePreloadChoice(event) {
-
-            settings.preloadChoice = event.target.value;
-
-            updateApp();
-
-            if (settings.preloadChoice === "custom") {
-                customPathInput.focus();
-            }
 
         }
 
@@ -976,16 +801,12 @@ ${footerHTML}${videoScriptHTML}
         // 7. Event listeners
         // -----------------------------------------
 
-        [fileNameInput, pageTitle, pageDescription, customPathInput].forEach(function(input) {
+        [fileNameInput, pageTitle, pageDescription].forEach(function(input) {
             input.addEventListener("input", updateApp);
         });
 
-        [preloadImage, includeNav, includeFooter, containsVideo].forEach(function(control) {
+        [includeNav, includeFooter, useGoogleFonts].forEach(function(control) {
             control.addEventListener("change", updateApp);
-        });
-
-        preloadChoices.forEach(function(choice) {
-            choice.addEventListener("change", handlePreloadChoice);
         });
 
         downloadButton.addEventListener("click", downloadHTML);

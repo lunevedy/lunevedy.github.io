@@ -86,6 +86,34 @@
                 @apply mt-0;
             }
 
+            /* Buttons: links styled as buttons, after the text. Their style,
+               shape and colours are classes in the HTML. */
+            .one-col-buttons {
+                @apply mt-8 flex flex-wrap gap-4 md:gap-x-6;
+            }
+
+            .one-col-centre .one-col-buttons {
+                @apply justify-center;
+            }
+
+            .one-col-button {
+                @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+            }
+
+            /* Optional icon after the button text */
+            .one-col-button-icon {
+                @apply size-5 shrink-0 transition-transform duration-200;
+            }
+
+            /* Arrows nudge in their direction on hover */
+            .one-col-button:hover .one-col-icon-nudge-right {
+                @apply motion-safe:translate-x-0.75;
+            }
+
+            .one-col-button:hover .one-col-icon-nudge-up-right {
+                @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+            }
+
         }
 
     </style>
@@ -98,7 +126,7 @@
         /* ---------- Home link (back to the list of generators) ---------- */
 
         .home-link {
-            @apply mb-3 inline-flex items-center gap-1 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
+            @apply mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
         }
 
         .home-link:focus-visible {
@@ -573,6 +601,36 @@
             outline-offset: 2px;
         }
 
+        /* Icon picker: one box per icon */
+        .icon-picker {
+            @apply grid grid-cols-6 gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .icon-option {
+            @apply flex h-9 cursor-pointer items-center justify-center rounded-md text-slate-500 hover:text-slate-900;
+        }
+
+        .icon-option svg {
+            @apply size-5;
+        }
+
+        .icon-option-none {
+            @apply text-xs font-medium;
+        }
+
+        .icon-option:has(input:checked) {
+            @apply bg-white text-slate-900 shadow-sm;
+        }
+
+        .icon-option:has(input:focus-visible) {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .button-group-title {
+            @apply mt-5 border-t border-slate-200 pt-4 text-sm font-semibold text-slate-800;
+        }
+
         .segmented-3 {
             @apply grid-cols-3;
         }
@@ -648,7 +706,7 @@
         <aside class="app-sidebar">
 
             <header>
-                <a class="home-link" href="index.html">← Home</a>
+                <a class="home-link" href="index.html"><svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Home</a>
                 <h1 class="app-title">Section Block Generator</h1>
 
                 <p class="app-description">
@@ -764,7 +822,7 @@
 
                     <label class="size-control-label" for="image-alt">Alt text</label>
 
-                    <input type="text" id="image-alt" class="text-input" value="Placeholder image, 1920 by 1080 pixels">
+                    <input type="text" id="image-alt" class="text-input" value="placeholder image">
 
                     <p class="controls-note">
                         Describe what the image shows. Leave empty if it is purely decorative.
@@ -1071,6 +1129,348 @@
 
             </details>
 
+            <!-- Buttons: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Buttons</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    Buttons after the text
+                </legend>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show buttons</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-buttons">
+                    </label>
+
+                </div>
+
+                <div id="button-options" class="button-options" hidden>
+
+                    <p id="button-count-label" class="button-options-label">Number of buttons</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="button-count-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-count" value="1" class="sr-only">
+                            <span>One button</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-count" value="2" class="sr-only" checked>
+                            <span>Two buttons</span>
+                        </label>
+
+                    </div>
+
+                    <p id="button-shape-label" class="button-options-label">Shape (both buttons)</p>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="button-shape-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="rectangle" class="sr-only">
+                            <span>Rectangle</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="rounded" class="sr-only" checked>
+                            <span>Rounded</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="pill" class="sr-only">
+                            <span>Pill</span>
+                        </label>
+
+                    </div>
+
+                    <div id="primary-button-group">
+
+                    <p class="button-group-title">Primary button</p>
+
+                    <p id="primary-style-label" class="button-options-label">Style</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="primary-style-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="primary-style" value="solid" class="sr-only" checked>
+                            <span>Solid</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="primary-style" value="outline" class="sr-only">
+                            <span>Outline</span>
+                        </label>
+
+                    </div>
+
+                    <p id="primary-icon-label" class="button-options-label">Icon</p>
+
+                    <div class="icon-picker" role="radiogroup" aria-labelledby="primary-icon-label">
+
+                            <label class="icon-option icon-option-none" title="No icon">
+                                <input type="radio" name="primary-icon" value="none" class="sr-only">
+                                <span>None</span>
+                            </label>
+
+                            <label class="icon-option" title="Right arrow">
+                                <input type="radio" name="primary-icon" value="arrow-right" class="sr-only" checked>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                                <span class="sr-only">Right arrow</span>
+                            </label>
+
+                            <label class="icon-option" title="Right arrow in a circle">
+                                <input type="radio" name="primary-icon" value="arrow-right-circle" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z"/></svg>
+                                <span class="sr-only">Right arrow in a circle</span>
+                            </label>
+
+                            <label class="icon-option" title="Tick">
+                                <input type="radio" name="primary-icon" value="check" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                                <span class="sr-only">Tick</span>
+                            </label>
+
+                            <label class="icon-option" title="Tick in a circle">
+                                <input type="radio" name="primary-icon" value="check-circle" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"/></svg>
+                                <span class="sr-only">Tick in a circle</span>
+                            </label>
+
+                            <label class="icon-option" title="Shopping cart">
+                                <input type="radio" name="primary-icon" value="shopping-cart" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                                <span class="sr-only">Shopping cart</span>
+                            </label>
+
+                            <label class="icon-option" title="Envelope">
+                                <input type="radio" name="primary-icon" value="envelope" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                                <span class="sr-only">Envelope</span>
+                            </label>
+
+                            <label class="icon-option" title="Play">
+                                <input type="radio" name="primary-icon" value="play" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/></svg>
+                                <span class="sr-only">Play</span>
+                            </label>
+
+                            <label class="icon-option" title="Phone">
+                                <input type="radio" name="primary-icon" value="phone" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                                <span class="sr-only">Phone</span>
+                            </label>
+
+                            <label class="icon-option" title="Calendar">
+                                <input type="radio" name="primary-icon" value="calendar" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+                                <span class="sr-only">Calendar</span>
+                            </label>
+
+                            <label class="icon-option" title="Download">
+                                <input type="radio" name="primary-icon" value="download" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                                <span class="sr-only">Download</span>
+                            </label>
+
+                            <label class="icon-option" title="External link">
+                                <input type="radio" name="primary-icon" value="external-link" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                <span class="sr-only">External link</span>
+                            </label>
+
+                    </div>
+
+                    <p class="button-options-label">Colours</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose the primary button colours">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="primaryBackground"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Button background</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="slate-900"></span>
+                                <span class="colour-target-name">slate-900</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="primaryText"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Button text</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="white"></span>
+                                <span class="colour-target-name">white</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                    </div>
+
+                    <div id="secondary-button-group">
+
+                    <p class="button-group-title">Secondary button</p>
+
+                    <p id="secondary-style-label" class="button-options-label">Style</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="secondary-style-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="secondary-style" value="solid" class="sr-only">
+                            <span>Solid</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="secondary-style" value="outline" class="sr-only" checked>
+                            <span>Outline</span>
+                        </label>
+
+                    </div>
+
+                    <p id="secondary-icon-label" class="button-options-label">Icon</p>
+
+                    <div class="icon-picker" role="radiogroup" aria-labelledby="secondary-icon-label">
+
+                            <label class="icon-option icon-option-none" title="No icon">
+                                <input type="radio" name="secondary-icon" value="none" class="sr-only" checked>
+                                <span>None</span>
+                            </label>
+
+                            <label class="icon-option" title="Right arrow">
+                                <input type="radio" name="secondary-icon" value="arrow-right" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                                <span class="sr-only">Right arrow</span>
+                            </label>
+
+                            <label class="icon-option" title="Right arrow in a circle">
+                                <input type="radio" name="secondary-icon" value="arrow-right-circle" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z"/></svg>
+                                <span class="sr-only">Right arrow in a circle</span>
+                            </label>
+
+                            <label class="icon-option" title="Tick">
+                                <input type="radio" name="secondary-icon" value="check" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                                <span class="sr-only">Tick</span>
+                            </label>
+
+                            <label class="icon-option" title="Tick in a circle">
+                                <input type="radio" name="secondary-icon" value="check-circle" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"/></svg>
+                                <span class="sr-only">Tick in a circle</span>
+                            </label>
+
+                            <label class="icon-option" title="Shopping cart">
+                                <input type="radio" name="secondary-icon" value="shopping-cart" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                                <span class="sr-only">Shopping cart</span>
+                            </label>
+
+                            <label class="icon-option" title="Envelope">
+                                <input type="radio" name="secondary-icon" value="envelope" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                                <span class="sr-only">Envelope</span>
+                            </label>
+
+                            <label class="icon-option" title="Play">
+                                <input type="radio" name="secondary-icon" value="play" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/></svg>
+                                <span class="sr-only">Play</span>
+                            </label>
+
+                            <label class="icon-option" title="Phone">
+                                <input type="radio" name="secondary-icon" value="phone" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                                <span class="sr-only">Phone</span>
+                            </label>
+
+                            <label class="icon-option" title="Calendar">
+                                <input type="radio" name="secondary-icon" value="calendar" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+                                <span class="sr-only">Calendar</span>
+                            </label>
+
+                            <label class="icon-option" title="Download">
+                                <input type="radio" name="secondary-icon" value="download" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                                <span class="sr-only">Download</span>
+                            </label>
+
+                            <label class="icon-option" title="External link">
+                                <input type="radio" name="secondary-icon" value="external-link" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                <span class="sr-only">External link</span>
+                            </label>
+
+                    </div>
+
+                    <p class="button-options-label">Colours</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose the secondary button colours">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="secondaryBackground"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Button background</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="slate-900"></span>
+                                <span class="colour-target-name">slate-900</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="secondaryText"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Button text</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="white"></span>
+                                <span class="colour-target-name">white</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
         </aside>
 
         <!-- Pop-out colour palette (opened from the Colours rows) -->
@@ -1139,7 +1539,7 @@
                     </h2>
 
                     <p class="editing-instruction">
-                        Click the badge, heading or a paragraph to edit the text.
+                        Click the badge, heading, a paragraph or a button to edit the text.
                     </p>
                 </div>
 
@@ -1183,7 +1583,7 @@
                                 id="section-image"
                                 class="one-col-image"
                                 src="https://lunevedy.com/v2/assets/img/1920x1080.jpg"
-                                alt="Placeholder image, 1920 by 1080 pixels"
+                                alt="placeholder image"
                                 width="1920"
                                 height="1080"
                                 loading="lazy"
@@ -1228,6 +1628,25 @@
                                 spellcheck="false"
                                 hidden
                             >Leverage agile frameworks to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway heading towards a streamlined cloud solution. User-generated content in real-time will have multiple touchpoints.</p>
+
+                            <div id="section-buttons" class="one-col-buttons" hidden>
+                                <a href="#" id="primary-button" class="one-col-button"><span
+                                    id="primary-button-text"
+                                    contenteditable="true"
+                                    role="textbox"
+                                    aria-label="Edit primary button text"
+                                    aria-multiline="false"
+                                    spellcheck="false"
+                                >Order now</span></a>
+                                <a href="#" id="secondary-button" class="one-col-button"><span
+                                    id="secondary-button-text"
+                                    contenteditable="true"
+                                    role="textbox"
+                                    aria-label="Edit secondary button text"
+                                    aria-multiline="false"
+                                    spellcheck="false"
+                                >Learn more</span></a>
+                            </div>
 
                         </div>
 
@@ -1311,6 +1730,81 @@
         const badgeOptions = document.getElementById("badge-options");
 
         const sectionParagraphs = document.querySelectorAll(".one-col-content p");
+
+        const sectionButtons = document.getElementById("section-buttons");
+
+        const showButtons = document.getElementById("show-buttons");
+
+        const buttonOptions = document.getElementById("button-options");
+
+        // The two preview buttons, with their editable text.
+        const previewButtons = {
+            primary: { link: document.getElementById("primary-button"), text: document.getElementById("primary-button-text") },
+            secondary: { link: document.getElementById("secondary-button"), text: document.getElementById("secondary-button-text") }
+        };
+
+        // Tailwind shades, lightest first (used for hover colours).
+        const shadeOrder = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+
+        // Button icons from Heroicons (MIT licence, heroicons.com).
+        // Each icon follows the button's text colour.
+        const buttonIcons = {
+            "arrow-right": {
+                label: "Right arrow",
+                nudge: "right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3\"/>"
+            },
+            "arrow-right-circle": {
+                label: "Right arrow in a circle",
+                nudge: "right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z\"/>"
+            },
+            "check": {
+                label: "Tick",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m4.5 12.75 6 6 9-13.5\"/>"
+            },
+            "check-circle": {
+                label: "Tick in a circle",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z\"/>"
+            },
+            "shopping-cart": {
+                label: "Shopping cart",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z\"/>"
+            },
+            "envelope": {
+                label: "Envelope",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75\"/>"
+            },
+            "play": {
+                label: "Play",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z\"/>"
+            },
+            "phone": {
+                label: "Phone",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z\"/>"
+            },
+            "calendar": {
+                label: "Calendar",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5\"/>"
+            },
+            "download": {
+                label: "Download",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3\"/>"
+            },
+            "external-link": {
+                label: "External link",
+                nudge: "up-right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25\"/>"
+            }
+        };
 
         const appearanceOptions = document.querySelectorAll('input[name="appearance"]');
 
@@ -1421,8 +1915,8 @@
         const specialColours = ["black", "white"];
 
         const appearancePresets = {
-            light: { background: "white", heading: "black", paragraph: "black", link: "blue-700", linkHover: "blue-900", badgeBackground: "black", badgeText: "white" },
-            dark: { background: "slate-900", heading: "white", paragraph: "white", link: "sky-300", linkHover: "sky-100", badgeBackground: "white", badgeText: "black" }
+            light: { background: "white", heading: "black", paragraph: "black", link: "blue-700", linkHover: "blue-900", badgeBackground: "black", badgeText: "white", primaryBackground: "slate-900", primaryText: "white", secondaryBackground: "slate-900", secondaryText: "white" },
+            dark: { background: "slate-900", heading: "white", paragraph: "white", link: "sky-300", linkHover: "sky-100", badgeBackground: "white", badgeText: "black", primaryBackground: "white", primaryText: "slate-900", secondaryBackground: "white", secondaryText: "slate-900" }
         };
 
         const maximumParagraphs = 4;
@@ -1433,6 +1927,26 @@
         // -----------------------------------------
 
         const settings = {
+
+            buttonsEnabled: false,
+
+            buttonCount: 2,
+
+            buttonShape: "rounded",
+
+            // Per button: style, icon and colours.
+            buttons: {
+                primary: { style: "solid", icon: "arrow-right" },
+                secondary: { style: "outline", icon: "none" }
+            },
+
+            primaryBackgroundColour: appearancePresets.light.primaryBackground,
+
+            primaryTextColour: appearancePresets.light.primaryText,
+
+            secondaryBackgroundColour: appearancePresets.light.secondaryBackground,
+
+            secondaryTextColour: appearancePresets.light.secondaryText,
 
             badgeEnabled: false,
 
@@ -1611,7 +2125,11 @@
                 link: settings.linkColour,
                 linkHover: settings.linkHoverColour,
                 badgeBackground: settings.badgeBackgroundColour,
-                badgeText: settings.badgeTextColour
+                badgeText: settings.badgeTextColour,
+                primaryBackground: settings.primaryBackgroundColour,
+                primaryText: settings.primaryTextColour,
+                secondaryBackground: settings.secondaryBackgroundColour,
+                secondaryText: settings.secondaryTextColour
             };
 
             return colourForTarget[target];
@@ -1631,6 +2149,106 @@
             // Colours are Tailwind classes on the block's elements.
 
             applyBlockClasses();
+
+        }
+
+
+        function getHoverColour(colour) {
+
+            // One shade lighter for hover. The lightest shades (and white)
+            // have nothing lighter, so they go one shade darker instead.
+
+            if (colour === "white") {
+                return "slate-200";
+            }
+
+            if (colour === "black") {
+                return "slate-800";
+            }
+
+            const match = colour.match(/^([a-z]+)-(\d+)$/);
+
+            if (!match) {
+                return colour;
+            }
+
+            const index = shadeOrder.indexOf(match[2]);
+
+            return match[1] + "-" + shadeOrder[index > 0 ? index - 1 : 1];
+
+        }
+
+
+        function getButtonClasses(which) {
+
+            // Solid: filled background. Outline: transparent background,
+            // with the border and text in the button colour.
+
+            const colour = settings[which + "BackgroundColour"];
+
+            const shape = { rectangle: "", rounded: "rounded-lg", pill: "rounded-full" }[settings.buttonShape];
+
+            const look = settings.buttons[which].style === "outline"
+                ? ["bg-transparent", "border-" + colour, "text-" + colour, "hover:border-" + getHoverColour(colour), "hover:text-" + getHoverColour(colour)]
+                : ["bg-" + colour, "text-" + settings[which + "TextColour"], "hover:bg-" + getHoverColour(colour)];
+
+            return ["one-col-button", shape].concat(look).filter(Boolean).join(" ");
+
+        }
+
+
+        function getIconSVG(name) {
+
+            // The full SVG for an icon, with its nudge class if it has one.
+
+            const icon = buttonIcons[name];
+
+            const nudgeClass = icon.nudge ? " one-col-icon-nudge-" + icon.nudge : "";
+
+            return `<svg class="one-col-button-icon${nudgeClass}" ${icon.svg}</svg>`;
+
+        }
+
+
+        function setPreviewIcon(button, name) {
+
+            // Only change the icon when it differs, so hover effects aren't interrupted.
+
+            if (button.dataset.icon === name) {
+                return;
+            }
+
+            button.dataset.icon = name;
+
+            const oldIcon = button.querySelector(".one-col-button-icon");
+
+            if (oldIcon) {
+                oldIcon.remove();
+            }
+
+            if (name !== "none") {
+                button.insertAdjacentHTML("beforeend", getIconSVG(name));
+            }
+
+        }
+
+
+        function getButtonHTML(which) {
+
+            // A button link, with its icon after the text when there is one.
+
+            const text = escapeHTML(previewButtons[which].text.innerText.trim());
+
+            const icon = settings.buttons[which].icon;
+
+            if (icon === "none") {
+                return `<a href="#" class="${getButtonClasses(which)}">${text}</a>`;
+            }
+
+            return `<a href="#" class="${getButtonClasses(which)}">
+                ${text}
+                ${getIconSVG(icon)}
+            </a>`;
 
         }
 
@@ -1709,6 +2327,35 @@
                 }
             }
 
+
+            // Buttons: hidden while switched off; their text and choices are kept.
+
+            sectionButtons.hidden = !settings.buttonsEnabled;
+
+            buttonOptions.hidden = !settings.buttonsEnabled;
+
+            ["primary", "secondary"].forEach(function(which) {
+
+                const button = previewButtons[which].link;
+
+                button.className = getButtonClasses(which);
+
+                setPreviewIcon(button, settings.buttons[which].icon);
+
+                // Outline buttons have one colour (border and text).
+
+                const outline = settings.buttons[which].style === "outline";
+
+                document.querySelector(`.colour-target[data-target="${which}Background"] span`).textContent =
+                    outline ? "Button colour" : "Button background";
+
+                document.querySelector(`.colour-target[data-target="${which}Text"]`).hidden = outline;
+
+            });
+
+            previewButtons.secondary.link.hidden = settings.buttonCount < 2;
+
+            document.getElementById("secondary-button-group").hidden = settings.buttonCount < 2;
         }
 
 
@@ -1745,7 +2392,11 @@
                 link: "Link colour: ",
                 linkHover: "Link hover colour: ",
                 badgeBackground: "Badge background: ",
-            badgeText: "Badge text: "
+            badgeText: "Badge text: ",
+                primaryBackground: "Primary button: ",
+                primaryText: "Primary button text: ",
+                secondaryBackground: "Secondary button: ",
+                secondaryText: "Secondary button text: "
             };
 
             activeColourDescription.textContent =
@@ -1766,6 +2417,18 @@
 
 
         function isTargetDisabled(target) {
+
+            // Button colours only while the buttons are shown; the second
+            // button's only with two buttons; text colours only when solid.
+
+            const buttonMatch = target.match(/^(primary|secondary)(Background|Text)$/);
+
+            if (buttonMatch) {
+                const which = buttonMatch[1];
+                return !settings.buttonsEnabled ||
+                    (which === "secondary" && settings.buttonCount < 2) ||
+                    (buttonMatch[2] === "Text" && settings.buttons[which].style === "outline");
+            }
 
             // Badge colours only while the badge is shown.
 
@@ -1814,7 +2477,11 @@
                 link: "linkColour",
                 linkHover: "linkHoverColour",
                 badgeBackground: "badgeBackgroundColour",
-                badgeText: "badgeTextColour"
+                badgeText: "badgeTextColour",
+                primaryBackground: "primaryBackgroundColour",
+                primaryText: "primaryTextColour",
+                secondaryBackground: "secondaryBackgroundColour",
+                secondaryText: "secondaryTextColour"
             };
 
             settings[settingForTarget[settings.activeColourTarget]] = colourName;
@@ -1851,6 +2518,14 @@
             settings.badgeBackgroundColour = preset.badgeBackground;
 
             settings.badgeTextColour = preset.badgeText;
+
+            settings.primaryBackgroundColour = preset.primaryBackground;
+
+            settings.primaryTextColour = preset.primaryText;
+
+            settings.secondaryBackgroundColour = preset.secondaryBackground;
+
+            settings.secondaryTextColour = preset.secondaryText;
 
             updateColourStyles();
 
@@ -1911,6 +2586,8 @@
             settings.showHeading = showHeading.checked;
 
             settings.badgeEnabled = showBadge.checked;
+
+            settings.buttonsEnabled = showButtons.checked;
 
             settings.showLink = showLink.checked;
 
@@ -2059,12 +2736,31 @@
         }
 
 
+        // Each line break in the H2 becomes a <br> that only works on
+        // md screens and wider; on phones the heading wraps naturally
+        // (the space before it keeps the words apart).
+        function getHeadingWithBreaks(heading) {
+
+            return heading.innerText
+                .split("\n")
+                .map((line) => escapeHTML(line.trim()))
+                .filter((line) => line !== "")
+                .join(' <br class="max-md:hidden">');
+
+        }
+
+
         function preventLineBreak(event) {
 
             // Each heading and paragraph stays a single block of text.
+            // In the H2 only, Shift+Enter adds a line break (<br>).
 
             if (event.key === "Enter") {
                 event.preventDefault();
+
+                if (event.shiftKey && event.currentTarget === sectionHeading) {
+                    document.execCommand("insertLineBreak");
+                }
             }
 
         }
@@ -2099,14 +2795,14 @@
 
             const headingHTML = settings.showHeading
                 ? `
-        <h2 class="${classes.heading}">${escapeHTML(sectionHeading.innerText.trim())}</h2>`
+        <h2 class="${classes.heading}">${getHeadingWithBreaks(sectionHeading)}</h2>`
                 : "";
 
             const imageFile = imageFiles[settings.imageFormat];
 
             const imageHTML = settings.showImage
                 ? `
-        <img class="${classes.image}" src="${exportedImageFolder}${imageFile.name}" alt="${escapeHTML(settings.imageAlt.trim())}" width="${imageFile.width}" height="${imageFile.height}" loading="lazy" decoding="async">`
+        <img class="${classes.image}" src="${exportedImageFolder}${imageFile.name}" alt="${escapeHTML(settings.imageAlt.trim())}" loading="lazy" decoding="async">`
                 : "";
 
             // Only the visible paragraphs, with their latest text.
@@ -2119,9 +2815,27 @@
                 })
                 .join("");
 
+            // Buttons are links: they take visitors somewhere.
+
+            let buttonsHTML = "";
+
+            if (settings.buttonsEnabled) {
+
+                const secondaryHTML = settings.buttonCount === 2
+                    ? `
+            ${getButtonHTML("secondary")}`
+                    : "";
+
+                buttonsHTML = `
+        <div class="one-col-buttons">
+            ${getButtonHTML("primary")}${secondaryHTML}
+        </div>`;
+
+            }
+
             return `<!-- One-column section -->
 <section class="${classes.section}">
-    <div class="one-col-content">${badgeHTML}${headingHTML}${imageHTML}${paragraphHTML}
+    <div class="one-col-content">${badgeHTML}${headingHTML}${imageHTML}${paragraphHTML}${buttonsHTML}
     </div>
 </section>
 `;
@@ -2385,6 +3099,36 @@
 
         showLink.addEventListener("change", updateSection);
 
+        showButtons.addEventListener("change", updateSection);
+
+        // Button choices: the radio group's name says which setting it changes.
+
+        document.querySelectorAll('#button-options input[type="radio"]').forEach(function(option) {
+
+            option.addEventListener("change", function(event) {
+
+                const [which, part] = event.target.name.split("-");
+
+                if (event.target.name === "button-count") {
+                    settings.buttonCount = Number(event.target.value);
+                } else if (event.target.name === "button-shape") {
+                    settings.buttonShape = event.target.value;
+                } else {
+                    settings.buttons[which][part] = event.target.value;
+                }
+
+                updateSection();
+
+            });
+
+        });
+
+        // The preview buttons are for editing, not following.
+
+        sectionButtons.addEventListener("click", function(event) {
+            event.preventDefault();
+        });
+
         showBadge.addEventListener("change", updateSection);
 
         document.querySelectorAll('input[name="badge-shape"]').forEach(function(option) {
@@ -2441,7 +3185,7 @@
 
         document.addEventListener("keydown", handleEscapeKey);
 
-        [sectionBadge, sectionHeading, ...sectionParagraphs].forEach(function(element) {
+        [sectionBadge, sectionHeading, ...sectionParagraphs, previewButtons.primary.text, previewButtons.secondary.text].forEach(function(element) {
 
             element.addEventListener("paste", handlePlainTextPaste);
 
