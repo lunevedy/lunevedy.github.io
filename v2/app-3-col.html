@@ -1106,6 +1106,23 @@
                     <button
                         type="button"
                         class="colour-target"
+                        data-target="headingHighlight"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                        hidden
+                    >
+                        <span>H2 highlight</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="blue-600"></span>
+                            <span class="colour-target-name">blue-600</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
                         data-target="intro"
                         aria-pressed="false"
                         aria-expanded="false"
@@ -1334,6 +1351,36 @@
                     </div>
 
                 </div>
+
+                    <label class="control-label">
+                        <span>Highlight last word(s)</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="h2-highlight">
+                    </label>
+
+                    <div id="h2-highlight-options" class="button-options" hidden>
+
+                        <p id="h2-highlight-words-label" class="button-options-label">Words to highlight</p>
+
+                        <div class="segmented segmented-3" role="radiogroup" aria-labelledby="h2-highlight-words-label">
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h2-highlight-words" value="1" class="sr-only" checked>
+                                <span>1</span>
+                            </label>
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h2-highlight-words" value="2" class="sr-only">
+                                <span>2</span>
+                            </label>
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h2-highlight-words" value="3" class="sr-only">
+                                <span>3</span>
+                            </label>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
@@ -2502,6 +2549,12 @@
 
         const sectionHeading = document.getElementById("section-heading");
 
+        const h2Highlight = document.getElementById("h2-highlight");
+
+        const h2HighlightOptions = document.getElementById("h2-highlight-options");
+
+        const h2HighlightWordOptions = document.querySelectorAll('input[name="h2-highlight-words"]');
+
         const sectionBadge = document.getElementById("section-badge");
 
         const showBadge = document.getElementById("show-badge");
@@ -2776,7 +2829,7 @@
         // H3, card text and column (card) background.
         const appearancePresets = {
             light: {
-                background: "white", heading: "black", intro: "black",
+                background: "white", heading: "black", headingHighlight: "blue-600", intro: "black",
                 cardHeading: "black", cardText: "black", cardBackground: "slate-100",
                 buttonBackground: "slate-900", buttonText: "white",
                 badgeBackground: "black", badgeText: "white",
@@ -2784,7 +2837,7 @@
                 icon: "blue-700"
             },
             dark: {
-                background: "slate-900", heading: "white", intro: "white",
+                background: "slate-900", heading: "white", headingHighlight: "blue-400", intro: "white",
                 cardHeading: "white", cardText: "white", cardBackground: "slate-800",
                 buttonBackground: "white", buttonText: "slate-900",
                 badgeBackground: "white", badgeText: "black",
@@ -2796,6 +2849,7 @@
         const targetLabels = {
             background: "Section background: ",
             heading: "H2 colour: ",
+            headingHighlight: "H2 highlight colour: ",
             intro: "Intro text colour: ",
             cardHeading: "H3 colour: ",
             cardText: "Card text colour: ",
@@ -2870,6 +2924,10 @@
             h2Bold: true,
 
             h2Italic: false,
+
+            highlightLastWord: false,
+
+            highlightWordCount: 1,
 
             h3Bold: h3Bold.checked,
 
@@ -3010,6 +3068,10 @@
 
         function isTargetDisabled(target) {
 
+            if (target === "headingHighlight") {
+                return !settings.highlightLastWord || isTargetDisabled("heading");
+            }
+
             // Badge colours only while the badge is shown.
 
             if (target === "badgeBackground" || target === "badgeText") {
@@ -3065,6 +3127,12 @@
                 button.setAttribute("aria-pressed", String(isActive));
 
                 button.disabled = isTargetDisabled(target);
+
+                // The H2 highlight row only when highlighting is on.
+
+                if (target === "headingHighlight") {
+                    button.hidden = !settings.highlightLastWord;
+                }
 
                 button.querySelector(".colour-chip").dataset.colour = targetColour;
 
@@ -3478,6 +3546,8 @@
 
             sectionHeading.className = classes.heading;
 
+            updateHeadingHighlight();
+
             sectionBadge.className = classes.badge;
 
             sectionBadge.hidden = !settings.badgeEnabled;
@@ -3531,6 +3601,18 @@
 
 
         function updateSection() {
+
+            settings.highlightLastWord = h2Highlight.checked;
+
+            settings.highlightWordCount = Number(
+                document.querySelector('input[name="h2-highlight-words"]:checked').value
+            );
+
+            h2HighlightOptions.hidden = !settings.highlightLastWord;
+
+            if (!settings.highlightLastWord && settings.activeColourTarget === "headingHighlight") {
+                settings.activeColourTarget = "heading";
+            }
 
             settings.showIntro = showIntro.checked;
 
@@ -3734,15 +3816,209 @@
         }
 
 
+        // -----------------------------------------
+        // H2 highlight: the last word(s) of the H2 in a coloured span
+        // -----------------------------------------
+
+        // The last word(s) of a line of the H2: everything before them,
+        // the words (with any punctuation between them), then any
+        // punctuation at the end. A word is letters and numbers, with
+        // ' or - inside. Short lines highlight as many words as they have.
+
+        function getLastWordsMatch(line) {
+
+            const word = "[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*";
+
+            for (let count = settings.highlightWordCount; count >= 1; count--) {
+                const words = word + ("[^\\p{L}\\p{N}\\n]+" + word).repeat(count - 1);
+                const match = line.match(
+                    new RegExp("^([\\s\\S]*?)(" + words + ")([^\\p{L}\\p{N}]*)$", "u")
+                );
+
+                if (match) {
+                    return match;
+                }
+            }
+
+            return null;
+
+        }
+
+
+        // Position in the H2's text (letters, spaces and line breaks).
+        function getHeadingTextOffset(node, offset) {
+
+            const range = document.createRange();
+            range.selectNodeContents(sectionHeading);
+            range.setEnd(node, offset);
+
+            return range.toString().length;
+
+        }
+
+
+        // Start and end of the last word(s), as positions in the H2's text.
+        function findLastWord() {
+
+            const walker = document.createTreeWalker(sectionHeading, NodeFilter.SHOW_TEXT);
+            let position = 0;
+            let found = null;
+
+            while (walker.nextNode()) {
+                const text = walker.currentNode.textContent;
+
+                // Only the last line with words in it counts.
+                const lines = text.split("\n");
+                let lineStart = text.length;
+
+                for (let i = lines.length - 1; i >= 0; i--) {
+                    lineStart -= lines[i].length;
+
+                    if (/[\p{L}\p{N}]/u.test(lines[i])) {
+                        break;
+                    }
+
+                    lineStart -= 1;
+                }
+
+                const match = lineStart >= 0 && getLastWordsMatch(text.slice(lineStart).split("\n")[0]);
+
+                if (match) {
+                    const start = position + lineStart + match[1].length;
+                    found = { start: start, end: start + match[2].length };
+                }
+
+                position += text.length;
+            }
+
+            return found;
+
+        }
+
+
+        // Put the cursor back at a position in the H2's text.
+        function setHeadingCaret(offset) {
+
+            const walker = document.createTreeWalker(sectionHeading, NodeFilter.SHOW_TEXT);
+            let position = 0;
+
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+
+                // A cursor at the very end goes after everything,
+                // including any line break.
+                if (offset < position + node.textContent.length) {
+                    window.getSelection().collapse(node, offset - position);
+                    return;
+                }
+
+                position += node.textContent.length;
+            }
+
+            window.getSelection().collapse(sectionHeading, sectionHeading.childNodes.length);
+
+        }
+
+
+        // Wrap the H2's last word(s) in a coloured span in the preview.
+        // It runs after every edit too, so the highlight follows the
+        // last word(s) as you type; the cursor is put back where it was.
+
+        function updateHeadingHighlight() {
+
+            // Remember the cursor while the H2 is being edited.
+
+            const selection = window.getSelection();
+            let caret = null;
+
+            if (
+                document.activeElement === sectionHeading &&
+                selection.rangeCount &&
+                sectionHeading.contains(selection.focusNode)
+            ) {
+                caret = getHeadingTextOffset(selection.focusNode, selection.focusOffset);
+            }
+
+            // Start again from plain text.
+
+            sectionHeading.querySelectorAll(".section-h2-highlight").forEach(function(span) {
+                span.replaceWith(document.createTextNode(span.textContent));
+            });
+
+            sectionHeading.normalize();
+
+            const word = settings.highlightLastWord ? findLastWord() : null;
+
+            if (word) {
+                const walker = document.createTreeWalker(sectionHeading, NodeFilter.SHOW_TEXT);
+                let position = 0;
+
+                while (walker.nextNode()) {
+                    const node = walker.currentNode;
+
+                    if (word.start < position + node.textContent.length) {
+                        const wordText = node.splitText(word.start - position);
+                        wordText.splitText(word.end - word.start);
+
+                        const span = document.createElement("span");
+                        span.className = "section-h2-highlight text-" + getHeadingHighlightColour();
+                        wordText.replaceWith(span);
+                        span.append(wordText);
+                        break;
+                    }
+
+                    position += node.textContent.length;
+                }
+            }
+
+            if (caret !== null) {
+                setHeadingCaret(caret);
+            }
+
+        }
+
+
+        // Exported H2 line with its last word(s) in a coloured span.
+
+        function highlightLastWord(line) {
+
+            const match = getLastWordsMatch(line);
+
+            if (!match) {
+                return escapeHTML(line);
+            }
+
+            return escapeHTML(match[1]) +
+                `<span class="text-${getHeadingHighlightColour()}">${escapeHTML(match[2])}</span>` +
+                escapeHTML(match[3]);
+
+        }
+
+
+        function getHeadingHighlightColour() {
+
+            return settings.colours.headingHighlight;
+
+        }
+
+
         // Each line break in the H2 becomes a <br> that only works on
         // md screens and wider; on phones the heading wraps naturally
-        // (the space before it keeps the words apart).
+        // (the space before it keeps the words apart). With highlighting
+        // on, the last word(s) go in a coloured span.
         function getHeadingWithBreaks(heading) {
 
-            return heading.innerText
+            const lines = heading.innerText
                 .split("\n")
-                .map((line) => escapeHTML(line.trim()))
-                .filter((line) => line !== "")
+                .map((line) => line.trim())
+                .filter((line) => line !== "");
+
+            return lines
+                .map((line, index) =>
+                    settings.highlightLastWord && index === lines.length - 1
+                        ? highlightLastWord(line)
+                        : escapeHTML(line)
+                )
                 .join(' <br class="max-md:hidden">');
 
         }
@@ -4124,6 +4400,15 @@ ${cardsHTML}
             element.addEventListener("input", updateFallbackHTML);
 
         });
+
+        h2Highlight.addEventListener("change", updateSection);
+
+        h2HighlightWordOptions.forEach(function(option) {
+            option.addEventListener("change", updateSection);
+        });
+
+        // Move the highlight to the last word(s) as the H2 is edited.
+        sectionHeading.addEventListener("input", updateHeadingHighlight);
 
         copyHtmlButton.addEventListener("click", function() {
             copyToClipboard("html");

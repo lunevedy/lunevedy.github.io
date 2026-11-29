@@ -43,13 +43,13 @@
             }
 
             .hero h1 {
-                @apply font-sans text-4xl font-normal leading-tight tracking-tight text-shadow-lg/30 md:text-6xl;
+                @apply font-sans text-4xl font-normal leading-[1.1] tracking-tight text-shadow-lg/30 md:text-6xl;
                 overflow-wrap: anywhere;
                 white-space: pre-wrap;
             }
 
             .hero h2 {
-                @apply mt-6 font-sans text-lg font-normal leading-relaxed text-shadow-lg/30 md:text-2xl;
+                @apply mt-8 font-sans text-lg font-normal leading-snug text-shadow-lg/30 md:text-2xl;
                 overflow-wrap: anywhere;
                 white-space: pre-wrap;
             }
@@ -1066,6 +1066,26 @@
 
                 <div class="controls-row">
 
+                    <div class="button-options">
+
+                        <p id="h1-size-label" class="button-options-label">Size</p>
+
+                        <div class="segmented" role="radiogroup" aria-labelledby="h1-size-label">
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h1-size" value="normal" class="sr-only" checked>
+                                <span>Normal</span>
+                            </label>
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h1-size" value="large" class="sr-only">
+                                <span>Large</span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
                     <label class="control-label">
                         <span>Serif font</span>
                         <input type="checkbox" role="switch" class="toggle-input" id="h1-serif">
@@ -1164,6 +1184,26 @@
                 </p>
 
                 <div class="controls-row">
+
+                    <div class="button-options">
+
+                        <p id="h2-size-label" class="button-options-label">Size</p>
+
+                        <div class="segmented" role="radiogroup" aria-labelledby="h2-size-label">
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h2-size" value="normal" class="sr-only" checked>
+                                <span>Normal</span>
+                            </label>
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h2-size" value="large" class="sr-only">
+                                <span>Large</span>
+                            </label>
+
+                        </div>
+
+                    </div>
 
                     <label class="control-label">
                         <span>Serif font</span>
@@ -2192,6 +2232,10 @@
 
             showSubheading: showSubheading.checked,
 
+            h1Large: false,
+
+            h2Large: false,
+
             h1Serif: h1Serif.checked,
 
             h2Serif: h2Serif.checked,
@@ -2528,8 +2572,16 @@
                 ]
                 : ["bg-" + settings.overlayColour];
 
+            // Large headings: utility classes in the HTML override the
+            // normal sizes in the block CSS.
+            const largeSizes = {
+                h1: "text-6xl md:text-8xl",
+                h2: "text-3xl md:text-5xl"
+            };
+
             function headingClasses(level) {
                 return [
+                    settings[level + "Large"] ? largeSizes[level] : "",
                     settings[level + "Serif"] ? "font-serif" : "",
                     settings[level + "Bold"] ? "font-bold" : "",
                     settings[level + "Italic"] ? "italic" : "",
@@ -3092,6 +3144,12 @@
             settings.minimumHeight = minimumHeight.checked;
 
             settings.showSubheading = showSubheading.checked;
+
+            settings.h1Large =
+                document.querySelector('input[name="h1-size"]:checked').value === "large";
+
+            settings.h2Large =
+                document.querySelector('input[name="h2-size"]:checked').value === "large";
 
             settings.h1Serif = h1Serif.checked;
 
@@ -4065,6 +4123,10 @@
         // -----------------------------------------
 
         h1Serif.addEventListener("change", updateHero);
+
+        document.querySelectorAll('input[name="h1-size"], input[name="h2-size"]').forEach(function(option) {
+            option.addEventListener("change", updateHero);
+        });
 
         h2Serif.addEventListener("change", updateHero);
 
