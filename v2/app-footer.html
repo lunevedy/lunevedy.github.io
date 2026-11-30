@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Footer Generator</title>
+
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Block CSS: copied by "Copy CSS". Structure only: colours, text
+         sizes and bold/italic are Tailwind classes in the footer's HTML,
+         which override these defaults because components rank below utilities. -->
+    <style type="text/tailwindcss" id="block-styles">
+
+        @layer components {
+
+            /* Footer: name, tagline, links and social icons, with a
+               copyright bar underneath. Centred unless site-footer-left
+               is added to the footer. */
+            .site-footer {
+                @apply w-full;
+            }
+
+            .site-footer-main {
+                @apply px-6 py-12 md:px-12 md:py-16;
+            }
+
+            .site-footer-inner {
+                @apply mx-auto flex w-full max-w-6xl flex-col items-center text-center;
+            }
+
+            .site-footer-left .site-footer-inner {
+                @apply items-start text-left;
+            }
+
+            .site-footer-name {
+                @apply text-3xl font-normal leading-tight tracking-tight md:text-4xl;
+                overflow-wrap: anywhere;
+            }
+
+            .site-footer-tagline {
+                @apply mt-3 text-lg leading-snug md:text-2xl;
+                overflow-wrap: anywhere;
+            }
+
+            /* Links: a list inside a nav, underlined in both states */
+            .site-footer-nav {
+                @apply mt-8;
+            }
+
+            .site-footer-links {
+                @apply flex flex-wrap justify-center gap-x-10 gap-y-3;
+            }
+
+            .site-footer-left .site-footer-links {
+                @apply justify-start;
+            }
+
+            .site-footer-link {
+                @apply text-lg underline decoration-[0.06em] underline-offset-[0.4em] transition-colors;
+            }
+
+            /* Social icons: each link has an aria-label, because an icon
+               on its own says nothing to a screen reader. */
+            .site-footer-social {
+                @apply mt-8 flex flex-wrap justify-center gap-6;
+            }
+
+            .site-footer-left .site-footer-social {
+                @apply justify-start;
+            }
+
+            .site-footer-social a {
+                @apply inline-flex transition-colors;
+            }
+
+            .site-footer-icon {
+                @apply size-8;
+            }
+
+            .site-footer-link:focus-visible,
+            .site-footer-social a:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 4px;
+                border-radius: 2px;
+            }
+
+            /* Whatever comes first starts at the top */
+            .site-footer-inner > :first-child {
+                @apply mt-0;
+            }
+
+            /* Copyright bar */
+            .site-footer-bottom {
+                @apply px-6 py-5 text-center text-base md:px-12;
+            }
+
+            .site-footer-bottom p {
+                @apply mx-auto max-w-6xl;
+            }
+
+            .site-footer-left .site-footer-bottom {
+                @apply text-left;
+            }
+
+        }
+
+    </style>
+
+    <!-- Palette swatch colours (editor only) -->
+    <style type="text/tailwindcss" id="palette-swatch-styles"></style>
+
+    <style type="text/tailwindcss" id="editor-styles">
+
+        /* ---------- Home link (back to the list of generators) ---------- */
+
+        .home-link {
+            @apply mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
+        }
+
+        .home-link:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* ---------- Page layout: sidebar + main area ---------- */
+
+        .app-container {
+            @apply min-h-screen bg-slate-100 text-slate-900;
+        }
+
+        .app-layout {
+            @apply grid min-h-screen grid-cols-[20rem_1fr];
+        }
+
+        .app-sidebar {
+            @apply sticky top-0 flex h-screen flex-col gap-8 overflow-y-auto border-r border-slate-200 bg-white px-6 py-6;
+        }
+
+        .app-main {
+            @apply min-w-0 px-8 py-6;
+        }
+
+        /* ---------- Sidebar header ---------- */
+
+        .app-title {
+            @apply text-xl font-bold tracking-tight;
+        }
+
+        .app-description {
+            @apply mt-1 text-sm leading-relaxed text-slate-600;
+        }
+
+        /* ---------- Settings ---------- */
+
+        .controls-heading {
+            @apply mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500;
+        }
+
+        .controls-row {
+            @apply flex flex-col divide-y divide-slate-100;
+        }
+
+        .control-label {
+            @apply flex cursor-pointer items-center justify-between gap-4 py-3 text-sm font-medium text-slate-700;
+        }
+
+        /* Native checkbox restyled as a toggle switch */
+        .toggle-input {
+            @apply relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 transition-colors;
+        }
+
+        .toggle-input::before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background-color: var(--color-white);
+            box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+            transition: transform 150ms ease;
+        }
+
+        .toggle-input:checked {
+            @apply bg-slate-900;
+        }
+
+        .toggle-input:checked::before {
+            transform: translateX(16px);
+        }
+
+        .toggle-input:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 3px;
+        }
+
+        /* Keep switches visible in Windows high-contrast mode */
+        @media (forced-colors: active) {
+            .toggle-input {
+                border: 1px solid CanvasText;
+            }
+            .toggle-input::before {
+                background-color: CanvasText;
+            }
+        }
+
+        /* ---------- Hero colour targets ---------- */
+
+        .colour-target {
+            @apply -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-50;
+        }
+
+        /* Highlight the target whose palette is open */
+        .colour-target[aria-expanded="true"] {
+            @apply bg-slate-100 text-slate-900;
+        }
+
+        .colour-target:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .colour-target:disabled {
+            @apply cursor-not-allowed opacity-40 hover:bg-transparent;
+        }
+
+        .colour-target-value {
+            @apply flex items-center gap-2 font-mono text-xs text-slate-500;
+        }
+
+        .colour-chip {
+            @apply h-5 w-5 shrink-0 rounded-md border border-slate-900/15;
+        }
+
+        .colour-target-arrow {
+            @apply h-4 w-4 shrink-0 text-slate-400;
+        }
+
+        /* ---------- Pop-out palette panel ---------- */
+
+        .palette-panel {
+            @apply fixed top-6 z-40 max-h-[calc(100vh-3rem)] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 shadow-xl;
+            left: calc(20rem + 1rem);
+        }
+
+        .palette-panel[hidden] {
+            display: none;
+        }
+
+        .palette-panel-header {
+            @apply mb-4 flex items-start justify-between gap-6;
+        }
+
+        .palette-panel-title {
+            @apply text-sm font-semibold text-slate-800;
+        }
+
+        .active-colour-description {
+            @apply mt-1 font-mono text-xs text-slate-600;
+        }
+
+        .palette-close {
+            @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900;
+        }
+
+        .palette-close svg {
+            @apply h-4 w-4;
+        }
+
+        .palette-close:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .palette-section-title {
+            @apply mb-2 mt-5 text-sm font-semibold text-slate-800;
+        }
+
+        .palette-viewport {
+            max-width: 100%;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: 6rem repeat(11, 2.25rem);
+            min-width: max-content;
+            gap: 4px;
+            padding: 8px;
+        }
+
+        .palette-column-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2rem;
+            color: #475569;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .palette-row-heading {
+            display: flex;
+            align-items: center;
+            padding-left: 4px;
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .palette-swatch {
+            width: 2.25rem;
+            height: 2.25rem;
+            border: 1px solid rgb(15 23 42 / 15%);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .palette-swatch:hover {
+            outline: 2px solid #64748b;
+            outline-offset: 1px;
+        }
+
+        .palette-swatch[aria-pressed="true"] {
+            outline: 3px solid #0f172a;
+            outline-offset: 2px;
+            box-shadow: inset 0 0 0 2px white;
+        }
+
+        .palette-swatch:focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: 3px;
+        }
+
+        .palette-special-grid {
+            display: grid;
+            grid-template-columns: 6rem repeat(2, 2.25rem);
+            gap: 4px;
+            width: max-content;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        /* ---------- H1 / H2 text-effect groups ---------- */
+
+        /* Collapsible wrapper */
+        .effects-section {
+            @apply -mt-4 border-t border-slate-200 pt-4;
+        }
+
+        .effects-summary {
+            @apply flex cursor-pointer list-none items-center justify-between rounded-md text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-slate-800;
+        }
+
+        /* Hide the browser's default triangle */
+        .effects-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .effects-summary:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 4px;
+        }
+
+        .effects-chevron {
+            @apply h-4 w-4 shrink-0 transition-transform;
+        }
+
+        .effects-section[open] .effects-chevron {
+            @apply rotate-180;
+        }
+
+        .effects-section[open] .effects-summary {
+            @apply mb-2 text-slate-800;
+        }
+
+        /* Dim the H2 heading while "Show subheading" is off */
+        .effects-section:has(.effects-group:disabled) .effects-summary {
+            @apply opacity-50;
+        }
+
+        .effects-group {
+            @apply min-w-0 border-0 p-0;
+        }
+
+        .effects-group:disabled {
+            @apply opacity-50;
+        }
+
+        .effects-group:disabled * {
+            cursor: not-allowed;
+        }
+
+        /* Only shown while the H2 group is disabled */
+        .effects-hint {
+            @apply hidden pb-1 text-xs text-slate-500;
+        }
+
+        .effects-group:disabled .effects-hint {
+            @apply block;
+        }
+
+        .spacing-control {
+            @apply flex flex-col gap-2 py-3;
+        }
+
+        .spacing-label-row {
+            @apply flex items-center justify-between gap-3;
+        }
+
+        .spacing-label {
+            @apply text-sm font-medium text-slate-700;
+        }
+
+        .spacing-value {
+            @apply rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-700 tabular-nums;
+        }
+
+        .spacing-slider {
+            @apply w-full cursor-pointer accent-slate-900;
+        }
+
+        .spacing-slider:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 4px;
+        }
+
+        /* ---------- Preview ---------- */
+
+        .preview-toolbar {
+            @apply mb-3 flex items-baseline justify-between gap-4;
+        }
+
+        .preview-label {
+            @apply text-sm font-semibold text-slate-800;
+        }
+
+        .editing-instruction {
+            @apply text-sm text-slate-500;
+        }
+
+        /* Fake browser window around the hero */
+        .browser-frame {
+            @apply overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm;
+        }
+
+        .browser-bar {
+            @apply flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5;
+        }
+
+        .browser-dots {
+            @apply flex gap-1.5;
+        }
+
+        .browser-dots span {
+            @apply h-3 w-3 rounded-full bg-slate-300;
+        }
+
+        .browser-address {
+            @apply flex-1 rounded-md bg-white px-3 py-1 text-xs text-slate-500 ring-1 ring-slate-200;
+        }
+
+        /* ---------- Editable text ---------- */
+
+        .site-footer [contenteditable="true"] {
+            cursor: text;
+            border-radius: 4px;
+        }
+
+        .site-footer [contenteditable="true"]:hover {
+            outline: 2px dashed #94a3b8;
+            outline-offset: 5px;
+        }
+
+        .site-footer [contenteditable="true"]:focus {
+            outline: 3px solid #3b82f6;
+            outline-offset: 5px;
+        }
+
+        /* Preview only: hidden parts take up no space */
+        .site-footer [hidden] {
+            display: none !important;
+        }
+
+        /* Preview only: the first visible part starts at the top */
+        .site-footer-inner > [hidden] + * {
+            margin-top: 0;
+        }
+
+        /* ---------- Button controls ---------- */
+
+        .button-options[hidden] {
+            display: none !important;
+        }
+
+        .button-options-label {
+            @apply mt-4 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500;
+        }
+
+        /* Icon picker: one box per icon */
+        .icon-picker {
+            @apply grid grid-cols-6 gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .icon-option {
+            @apply flex h-9 cursor-pointer items-center justify-center rounded-md text-slate-500 hover:text-slate-900;
+        }
+
+        .icon-option svg {
+            @apply size-5;
+        }
+
+        .icon-option-none {
+            @apply text-xs font-medium;
+        }
+
+        .icon-option:has(input:checked) {
+            @apply bg-white text-slate-900 shadow-sm;
+        }
+
+        .icon-option:has(input:focus-visible) {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* ---------- Copy buttons ---------- */
+
+        .action-buttons {
+            @apply fixed bottom-5 right-5 z-50 flex gap-3;
+        }
+
+        .action-button {
+            @apply inline-flex min-w-36 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500;
+        }
+
+        .action-button[hidden] {
+            display: none;
+        }
+
+        .action-button svg {
+            @apply h-4 w-4 shrink-0;
+        }
+
+        .action-button svg[hidden] {
+            display: none;
+        }
+
+        .action-primary {
+            @apply bg-slate-900 text-white hover:bg-slate-700;
+        }
+
+        .action-css {
+            @apply bg-blue-600 text-white hover:bg-blue-700;
+        }
+
+        .action-js {
+            @apply bg-violet-600 text-white hover:bg-violet-700;
+        }
+
+        .action-button:active {
+            transform: translateY(1px);
+        }
+
+        /* Shown briefly after a successful copy */
+        .action-success {
+            @apply bg-emerald-600 text-white ring-0 hover:bg-emerald-600;
+        }
+
+        /* ---------- Status and manual-copy fallback ---------- */
+
+        .status-message {
+            @apply mt-4 text-sm text-slate-700;
+        }
+
+        .fallback-container {
+            @apply mt-4;
+        }
+
+        .fallback-label {
+            @apply mb-2 block text-sm font-semibold text-slate-800;
+        }
+
+        .fallback-textarea {
+            @apply min-h-64 w-full rounded-xl border border-slate-300 bg-white p-4 font-mono text-xs leading-relaxed text-slate-800 focus-visible:outline-2 focus-visible:outline-blue-500;
+        }
+
+        .page-bottom-space {
+            @apply h-28;
+        }
+
+        /* ---------- Light / Dark switch ---------- */
+
+        .segmented {
+            @apply grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .segmented-option {
+            @apply cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium text-slate-600 hover:text-slate-900;
+        }
+
+        .segmented-option:has(input:checked) {
+            @apply bg-white text-slate-900 shadow-sm;
+        }
+
+        .segmented-option:has(input:focus-visible) {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .segmented-3 {
+            @apply grid-cols-3;
+        }
+
+        .size-control {
+            @apply py-3;
+        }
+
+        .size-control:has(input:disabled) {
+            @apply opacity-50;
+        }
+
+        .size-control:has(input:disabled) .segmented-option {
+            cursor: not-allowed;
+        }
+
+        .size-control-label {
+            @apply mb-2 block text-sm font-medium text-slate-700;
+        }
+
+        .text-input {
+            @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800;
+        }
+
+        .text-input:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 1px;
+        }
+
+        .image-options {
+            @apply m-0 min-w-0 border-0 p-0;
+        }
+
+        .image-options:disabled {
+            @apply opacity-50;
+        }
+
+        .image-options:disabled * {
+            cursor: not-allowed;
+        }
+
+        .controls-note {
+            @apply mt-2 text-xs text-slate-500;
+        }
+
+        /* ---------- Link count stepper ---------- */
+
+        .stepper {
+            @apply flex items-center gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .stepper-button {
+            @apply inline-flex h-7 w-7 items-center justify-center rounded-md text-base font-semibold text-slate-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
+        }
+
+        .stepper-button:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .stepper-value {
+            @apply w-6 text-center font-mono text-sm tabular-nums text-slate-800;
+        }
+
+    </style>
+</head>
+
+<body class="app-container">
+
+    <div class="app-layout">
+
+        <!-- Sidebar: app intro and settings -->
+        <aside class="app-sidebar">
+
+            <header>
+                <a class="home-link" href="index.html"><svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Home</a>
+                <h1 class="app-title">Footer Generator</h1>
+
+                <p class="app-description">
+                    Create a page footer with your name, links and social
+                    icons. Edit the text directly and copy your HTML when ready.
+                </p>
+            </header>
+
+            <!-- Light / Dark preset -->
+            <section aria-labelledby="appearance-heading">
+
+                <h2 id="appearance-heading" class="controls-heading">
+                    Appearance
+                </h2>
+
+                <div class="segmented" role="radiogroup" aria-labelledby="appearance-heading">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="appearance" value="light" class="sr-only">
+                            <span>Light</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="appearance" value="dark" class="sr-only" checked>
+                            <span>Dark</span>
+                        </label>
+
+                </div>
+
+                <p class="controls-note">
+                    Choosing Light or Dark resets all the colours.
+                </p>
+
+            </section>
+
+            <!-- Layout and content -->
+            <section aria-labelledby="controls-heading">
+
+                <h2 id="controls-heading" class="controls-heading">
+                    Footer settings
+                </h2>
+
+                <p id="alignment-label" class="button-options-label">Alignment</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="alignment-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="alignment" value="centre" class="sr-only" checked>
+                            <span>Centre</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="alignment" value="left" class="sr-only">
+                            <span>Left</span>
+                        </label>
+
+                    </div>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show tagline</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-tagline" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>Show links</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-links" checked>
+                    </label>
+
+                    <div class="control-label">
+                        <span id="link-count-label">Number of links</span>
+
+                        <div class="stepper" role="group" aria-labelledby="link-count-label">
+                            <button type="button" id="remove-link" class="stepper-button" aria-label="Remove a link">−</button>
+                            <output id="link-count" class="stepper-value" aria-live="polite">4</output>
+                            <button type="button" id="add-link" class="stepper-button" aria-label="Add a link">+</button>
+                        </div>
+                    </div>
+
+                    <label class="control-label">
+                        <span>Show social icons</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-social" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>Show copyright bar</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-bottom" checked>
+                    </label>
+
+                </div>
+
+            </section>
+
+            <!-- Text -->
+            <section aria-labelledby="text-heading">
+
+                <h2 id="text-heading" class="controls-heading">
+                    Text
+                </h2>
+
+                <div class="size-control">
+
+                    <span id="name-size-label" class="size-control-label">Name size</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="name-size-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="name-size" value="normal" class="sr-only" checked>
+                            <span>Normal</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="name-size" value="large" class="sr-only">
+                            <span>Large</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Name bold</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="name-bold" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>Name italic</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="name-italic">
+                    </label>
+
+                    <label class="control-label">
+                        <span>Tagline bold</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="tagline-bold">
+                    </label>
+
+                    <label class="control-label">
+                        <span>Tagline italic</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="tagline-italic" checked>
+                    </label>
+
+                </div>
+
+            </section>
+
+            <!-- Colours: each row opens the palette panel -->
+            <section aria-labelledby="colour-panel-title">
+
+                <h2 id="colour-panel-title" class="controls-heading">
+                    Colours
+                </h2>
+
+                <div class="colour-targets" role="group" aria-label="Choose which colour to change">
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="background"
+                        aria-pressed="true"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Background</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="black"></span>
+                            <span class="colour-target-name">black</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="name"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Name</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="white"></span>
+                            <span class="colour-target-name">white</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="tagline"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Tagline</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="slate-300"></span>
+                            <span class="colour-target-name">slate-300</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="link"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Links</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="sky-300"></span>
+                            <span class="colour-target-name">sky-300</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="linkHover"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Link hover</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="sky-100"></span>
+                            <span class="colour-target-name">sky-100</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="icon"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Social icons</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="sky-300"></span>
+                            <span class="colour-target-name">sky-300</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="iconHover"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Icon hover</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="sky-100"></span>
+                            <span class="colour-target-name">sky-100</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="bottomBackground"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Copyright bar</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="slate-800"></span>
+                            <span class="colour-target-name">slate-800</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="bottomText"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Copyright text</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="slate-200"></span>
+                            <span class="colour-target-name">slate-200</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Social icons: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Social icons</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset id="social-options" class="effects-group">
+
+                <legend class="sr-only">
+                    Social icons to show
+                </legend>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Facebook</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="social-facebook" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>Instagram</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="social-instagram" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>X</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="social-x" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>LinkedIn</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="social-linkedin" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>GitHub</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="social-github" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>YouTube</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="social-youtube">
+                    </label>
+
+                    <label class="control-label">
+                        <span>Email</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="social-email" checked>
+                    </label>
+
+                </div>
+
+                <div class="button-options">
+
+                    <p id="icon-size-label" class="button-options-label">Icon size</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="icon-size-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-size" value="normal" class="sr-only" checked>
+                            <span>Normal</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="icon-size" value="large" class="sr-only">
+                            <span>Large</span>
+                        </label>
+
+                    </div>
+
+                    <p class="controls-note">
+                        Each icon links to a placeholder address. Change it to your own page in VS Code.
+                    </p>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+        </aside>
+
+        <!-- Pop-out colour palette (opened from the Colours rows) -->
+        <div
+            id="palette-panel"
+            class="palette-panel"
+            role="dialog"
+            aria-labelledby="palette-panel-title"
+            hidden
+        >
+
+            <div class="palette-panel-header">
+
+                <div>
+                    <h2 id="palette-panel-title" class="palette-panel-title">
+                        Tailwind colour palette
+                    </h2>
+
+                    <p
+                        id="active-colour-description"
+                        class="active-colour-description"
+                        aria-live="polite"
+                    >
+                        Background colour: black
+                    </p>
+                </div>
+
+                <button type="button" id="palette-close" class="palette-close" aria-label="Close colour palette">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+
+            </div>
+
+            <div class="palette-viewport" tabindex="0" aria-label="Scrollable Tailwind colour palette">
+
+                <div
+                    id="palette-grid"
+                    class="palette-grid"
+                    role="group"
+                    aria-label="Tailwind colour families and shades"
+                ></div>
+
+            </div>
+
+            <h3 class="palette-section-title">
+                Black and white
+            </h3>
+
+            <div
+                id="palette-special-grid"
+                class="palette-special-grid"
+                role="group"
+                aria-label="Black and white colours"
+            ></div>
+
+        </div>
+
+        <!-- Main area: live preview -->
+        <main class="app-main">
+
+            <section aria-labelledby="preview-heading">
+
+                <div class="preview-toolbar">
+                    <h2 id="preview-heading" class="preview-label">
+                        Live preview
+                    </h2>
+
+                    <p class="editing-instruction">
+                        Click the name, tagline, a link or the copyright line to edit the text.
+                    </p>
+                </div>
+
+                <div class="browser-frame">
+
+                    <!-- Decorative browser bar -->
+                    <div class="browser-bar" aria-hidden="true">
+                        <div class="browser-dots"><span></span><span></span><span></span></div>
+                        <div class="browser-address">index.html</div>
+                    </div>
+
+                    <footer id="footer-preview" class="site-footer">
+
+                        <div id="footer-main" class="site-footer-main">
+
+                            <div class="site-footer-inner">
+
+                                <p
+                                    id="footer-name"
+                                    class="site-footer-name"
+                                    contenteditable="true"
+                                    role="textbox"
+                                    aria-label="Edit name"
+                                    aria-multiline="false"
+                                    spellcheck="false"
+                                >ABC Limited</p>
+
+                                <p
+                                    id="footer-tagline"
+                                    class="site-footer-tagline"
+                                    contenteditable="true"
+                                    role="textbox"
+                                    aria-label="Edit tagline"
+                                    aria-multiline="false"
+                                    spellcheck="false"
+                                >Awesome and affordable products</p>
+
+                                <nav id="footer-nav" class="site-footer-nav" aria-label="Footer">
+                                    <ul class="site-footer-links">
+
+                                    <li><a href="#" class="site-footer-link"><span
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit link 1"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Home</span></a></li>
+
+                                    <li><a href="#" class="site-footer-link"><span
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit link 2"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Products</span></a></li>
+
+                                    <li><a href="#" class="site-footer-link"><span
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit link 3"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Services</span></a></li>
+
+                                    <li><a href="#" class="site-footer-link"><span
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit link 4"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Legal &amp; Privacy</span></a></li>
+
+                                    <li hidden><a href="#" class="site-footer-link"><span
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit link 5"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Contact</span></a></li>
+                                    </ul>
+                                </nav>
+
+                                <ul id="footer-social" class="site-footer-social" aria-label="Social media">
+
+                                <li data-network="facebook"><a href="#" aria-label="Facebook"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></li>
+
+                                <li data-network="instagram"><a href="#" aria-label="Instagram"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></li>
+
+                                <li data-network="x"><a href="#" aria-label="X"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a></li>
+
+                                <li data-network="linkedin"><a href="#" aria-label="LinkedIn"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+
+                                <li data-network="github"><a href="#" aria-label="GitHub"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+
+                                <li data-network="youtube"><a href="#" aria-label="YouTube"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a></li>
+
+                                <li data-network="email"><a href="#" aria-label="Email"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                        <div id="footer-bottom" class="site-footer-bottom">
+                            <p
+                                id="footer-copyright"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Edit copyright line"
+                                aria-multiline="false"
+                                spellcheck="false"
+                            >Copyright © 2026 ABC Limited. All rights reserved.</p>
+                        </div>
+
+                    </footer>
+
+                </div>
+
+            </section>
+
+            <!-- Accessible copy status -->
+            <p
+                id="copy-status"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <!-- Manual copying fallback -->
+            <section
+                id="fallback-container"
+                class="fallback-container"
+                hidden
+                aria-labelledby="fallback-heading"
+            >
+
+                <label
+                    id="fallback-heading"
+                    class="fallback-label"
+                    for="fallback-html"
+                >
+                    Your footer HTML – select and copy manually
+                </label>
+
+                <textarea
+                    id="fallback-html"
+                    class="fallback-textarea"
+                    readonly
+                    spellcheck="false"
+                ></textarea>
+
+            </section>
+
+            <div class="page-bottom-space"></div>
+
+        </main>
+
+    </div>
+
+    <!-- Fixed copy buttons -->
+    <div class="action-buttons">
+
+        <button type="button" id="copy-css-button" class="action-button action-css">
+            <svg class="idle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
+            <svg class="done-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="button-label">Copy CSS</span>
+        </button>
+
+        <button type="button" id="copy-html-button" class="action-button action-primary">
+            <svg class="idle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+            <svg class="done-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="button-label">Copy HTML</span>
+        </button>
+
+    </div>
+
+
+    <script>
+
+        // -----------------------------------------
+        // 1. Find the page elements
+        // -----------------------------------------
+
+        const footerPreview = document.getElementById("footer-preview");
+
+        const footerMain = document.getElementById("footer-main");
+
+        const footerName = document.getElementById("footer-name");
+
+        const footerTagline = document.getElementById("footer-tagline");
+
+        const footerNav = document.getElementById("footer-nav");
+
+        const footerLinkItems = document.querySelectorAll("#footer-nav li");
+
+        const footerLinks = document.querySelectorAll("#footer-nav a");
+
+        const footerLinkTexts = document.querySelectorAll("#footer-nav [contenteditable]");
+
+        const footerSocial = document.getElementById("footer-social");
+
+        const footerSocialItems = document.querySelectorAll("#footer-social li");
+
+        const footerBottom = document.getElementById("footer-bottom");
+
+        const footerCopyright = document.getElementById("footer-copyright");
+
+        const appearanceOptions = document.querySelectorAll('input[name="appearance"]');
+
+        const alignmentOptions = document.querySelectorAll('input[name="alignment"]');
+
+        const showTagline = document.getElementById("show-tagline");
+
+        const showLinks = document.getElementById("show-links");
+
+        const showSocial = document.getElementById("show-social");
+
+        const showBottom = document.getElementById("show-bottom");
+
+        const removeLinkButton = document.getElementById("remove-link");
+
+        const addLinkButton = document.getElementById("add-link");
+
+        const linkCountValue = document.getElementById("link-count");
+
+        const nameSizeOptions = document.querySelectorAll('input[name="name-size"]');
+
+        const nameBold = document.getElementById("name-bold");
+
+        const nameItalic = document.getElementById("name-italic");
+
+        const taglineBold = document.getElementById("tagline-bold");
+
+        const taglineItalic = document.getElementById("tagline-italic");
+
+        const socialSwitches = document.querySelectorAll('[id^="social-"][type="checkbox"]');
+
+        const iconSizeOptions = document.querySelectorAll('input[name="icon-size"]');
+
+        // Tailwind shades, lightest first (used for the hover colour).
+        const shadeOrder = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+
+        // Social icons from Bootstrap Icons (MIT licence, icons.getbootstrap.com).
+        // Each icon follows its link's text colour.
+        const socialIcons = {
+            "facebook": {
+                "label": "Facebook",
+                "viewBox": "0 0 16 16",
+                "paths": "<path d=\"M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951\"/>"
+            },
+            "instagram": {
+                "label": "Instagram",
+                "viewBox": "0 0 16 16",
+                "paths": "<path d=\"M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334\"/>"
+            },
+            "x": {
+                "label": "X",
+                "viewBox": "0 0 16 16",
+                "paths": "<path d=\"M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z\"/>"
+            },
+            "linkedin": {
+                "label": "LinkedIn",
+                "viewBox": "0 0 16 16",
+                "paths": "<path d=\"M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z\"/>"
+            },
+            "github": {
+                "label": "GitHub",
+                "viewBox": "0 0 16 16",
+                "paths": "<path d=\"M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8\"/>"
+            },
+            "youtube": {
+                "label": "YouTube",
+                "viewBox": "0 0 16 16",
+                "paths": "<path d=\"M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z\"/>"
+            },
+            "email": {
+                "label": "Email",
+                "viewBox": "0 0 16 16",
+                "paths": "<path d=\"M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z\"/>"
+            }
+        };
+
+        // Placeholder addresses: students replace them with their own pages.
+        const socialLinks = {
+            facebook: "https://www.facebook.com/",
+            instagram: "https://www.instagram.com/",
+            x: "https://x.com/",
+            linkedin: "https://www.linkedin.com/",
+            github: "https://github.com/",
+            youtube: "https://www.youtube.com/",
+            email: "mailto:hello@example.com"
+        };
+
+        const minimumLinks = 2;
+
+        const maximumLinks = 5;
+
+        const colourTargetButtons = document.querySelectorAll(".colour-target");
+
+        const activeColourDescription = document.getElementById("active-colour-description");
+
+        const paletteGrid = document.getElementById("palette-grid");
+
+        const paletteSpecialGrid = document.getElementById("palette-special-grid");
+
+        const palettePanel = document.getElementById("palette-panel");
+
+        const paletteCloseButton = document.getElementById("palette-close");
+
+        const blockStyles = document.getElementById("block-styles");
+
+        const paletteSwatchStyles = document.getElementById("palette-swatch-styles");
+
+        const copyHtmlButton = document.getElementById("copy-html-button");
+
+        const copyCssButton = document.getElementById("copy-css-button");
+
+        const fallbackHeading = document.getElementById("fallback-heading");
+
+        // Remembers the timers that reset the copy button labels.
+        const feedbackTimers = new Map();
+
+        const copyStatus = document.getElementById("copy-status");
+
+        const fallbackContainer = document.getElementById("fallback-container");
+
+        const fallbackTextarea = document.getElementById("fallback-html");
+
+        // Remembers which colour row opened the palette.
+        let paletteOpener = null;
+
+
+        // -----------------------------------------
+        // 2. Tailwind colour palette and presets
+        // -----------------------------------------
+
+        const colourFamilies = [
+            "slate", "gray", "zinc", "neutral", "stone",
+            "red", "orange", "amber", "yellow", "lime",
+            "green", "emerald", "teal", "cyan", "sky",
+            "blue", "indigo", "violet", "purple", "fuchsia",
+            "pink", "rose"
+        ];
+
+        const colourShades = [
+            "50", "100", "200", "300", "400", "500",
+            "600", "700", "800", "900", "950"
+        ];
+
+        const specialColours = ["black", "white"];
+
+        const appearancePresets = {
+            light: {"background": "slate-50", "name": "slate-900", "tagline": "slate-600", "link": "blue-700", "linkHover": "blue-900", "icon": "slate-700", "iconHover": "blue-700", "bottomBackground": "slate-200", "bottomText": "slate-700"},
+            dark: {"background": "black", "name": "white", "tagline": "slate-300", "link": "sky-300", "linkHover": "sky-100", "icon": "sky-300", "iconHover": "sky-100", "bottomBackground": "slate-800", "bottomText": "slate-200"}
+        };
+
+        // Which setting each colour row changes, and how the palette names it.
+        const colourTargets = {
+            background: { setting: "backgroundColour", label: "Footer background: " },
+            name: { setting: "nameColour", label: "Name colour: " },
+            tagline: { setting: "taglineColour", label: "Tagline colour: " },
+            link: { setting: "linkColour", label: "Link colour: " },
+            linkHover: { setting: "linkHoverColour", label: "Link hover colour: " },
+            icon: { setting: "iconColour", label: "Social icon colour: " },
+            iconHover: { setting: "iconHoverColour", label: "Icon hover colour: " },
+            bottomBackground: { setting: "bottomBackgroundColour", label: "Copyright bar: " },
+            bottomText: { setting: "bottomTextColour", label: "Copyright text: " }
+        };
+
+
+        // -----------------------------------------
+        // 3. Store all settings in one object
+        // -----------------------------------------
+
+        const settings = {
+
+            appearance: "dark",
+
+            alignment: "centre",
+
+            showTagline: true,
+
+            showLinks: true,
+
+            linkCount: 4,
+
+            showSocial: true,
+
+            showBottom: true,
+
+            nameSize: "normal",
+
+            nameBold: true,
+
+            nameItalic: false,
+
+            taglineBold: false,
+
+            taglineItalic: true,
+
+            iconSize: "normal",
+
+            activeColourTarget: "background"
+
+        };
+
+        // Start with the dark colours.
+        Object.keys(colourTargets).forEach(function(target) {
+            settings[colourTargets[target].setting] = appearancePresets.dark[target];
+        });
+
+
+        // -----------------------------------------
+        // 4. Build the colour palette
+        // -----------------------------------------
+
+        function createPaletteSwatchStyles() {
+
+            const allColours = [];
+
+            colourFamilies.forEach(function(family) {
+                colourShades.forEach(function(shade) {
+                    allColours.push(family + "-" + shade);
+                });
+            });
+
+            allColours.push(...specialColours);
+
+            // One rule per colour, used by swatches and row chips.
+            const rules = allColours.map(function(colour) {
+                return `
+                    .palette-swatch[data-colour="${colour}"],
+                    .colour-chip[data-colour="${colour}"] {
+                        background-color: var(--color-${colour});
+                    }
+                `;
+            });
+
+            paletteSwatchStyles.textContent = rules.join("\n");
+
+        }
+
+
+        function createColourSwatch(colourName) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "palette-swatch";
+
+            button.dataset.colour = colourName;
+
+            button.setAttribute("aria-label", colourName.replace("-", " ") + " colour");
+
+            button.setAttribute("aria-pressed", "false");
+
+            button.title = colourName;
+
+            button.addEventListener("click", function() {
+                selectColour(colourName);
+            });
+
+            return button;
+
+        }
+
+
+        function buildColourPalette() {
+
+            // Shade headings across the top.
+
+            const cornerHeading = document.createElement("span");
+
+            cornerHeading.className = "palette-column-heading";
+
+            cornerHeading.textContent = "Colour";
+
+            paletteGrid.appendChild(cornerHeading);
+
+            colourShades.forEach(function(shade) {
+
+                const heading = document.createElement("span");
+
+                heading.className = "palette-column-heading";
+
+                heading.textContent = shade;
+
+                paletteGrid.appendChild(heading);
+
+            });
+
+            // One row per colour family.
+
+            colourFamilies.forEach(function(family) {
+
+                const rowHeading = document.createElement("span");
+
+                rowHeading.className = "palette-row-heading";
+
+                rowHeading.textContent = family.charAt(0).toUpperCase() + family.slice(1);
+
+                paletteGrid.appendChild(rowHeading);
+
+                colourShades.forEach(function(shade) {
+                    paletteGrid.appendChild(createColourSwatch(family + "-" + shade));
+                });
+
+            });
+
+            // Black and white on their own.
+
+            const specialHeading = document.createElement("span");
+
+            specialHeading.className = "palette-row-heading";
+
+            specialHeading.textContent = "Colour";
+
+            paletteSpecialGrid.appendChild(specialHeading);
+
+            specialColours.forEach(function(colourName) {
+                paletteSpecialGrid.appendChild(createColourSwatch(colourName));
+            });
+
+        }
+
+
+        // -----------------------------------------
+        // 5. Colours
+        // -----------------------------------------
+
+        function getTargetColour(target) {
+
+            return settings[colourTargets[target].setting];
+
+        }
+
+
+        function getActiveColour() {
+
+            return getTargetColour(settings.activeColourTarget);
+
+        }
+
+
+        function updateColourStyles() {
+
+            // Colours are Tailwind classes on the block's elements.
+
+            applyBlockClasses();
+
+        }
+
+
+        function getHoverColour(colour) {
+
+            // One shade lighter for hover. The lightest shades (and white)
+            // have nothing lighter, so they go one shade darker instead.
+
+            if (colour === "white") {
+                return "slate-200";
+            }
+
+            if (colour === "black") {
+                return "slate-800";
+            }
+
+            const match = colour.match(/^([a-z]+)-(\d+)$/);
+
+            if (!match) {
+                return colour;
+            }
+
+            const index = shadeOrder.indexOf(match[2]);
+
+            return match[1] + "-" + shadeOrder[index > 0 ? index - 1 : 1];
+
+        }
+
+
+        function getFooterClasses() {
+
+            // Every choice becomes a Tailwind class in the footer's HTML.
+
+            const join = function(list) {
+                return list.filter(Boolean).join(" ");
+            };
+
+            return {
+                footer: join(["site-footer", settings.alignment === "left" ? "site-footer-left" : ""]),
+                main: join(["site-footer-main", "bg-" + settings.backgroundColour]),
+                name: join([
+                    "site-footer-name",
+                    "text-" + settings.nameColour,
+                    settings.nameBold ? "font-bold" : "",
+                    settings.nameItalic ? "italic" : "",
+                    settings.nameSize === "large" ? "text-4xl md:text-5xl" : ""
+                ]),
+                tagline: join([
+                    "site-footer-tagline",
+                    "text-" + settings.taglineColour,
+                    settings.taglineBold ? "font-bold" : "",
+                    settings.taglineItalic ? "italic" : ""
+                ]),
+                link: join(["site-footer-link", "text-" + settings.linkColour, "hover:text-" + settings.linkHoverColour]),
+                socialLink: join(["text-" + settings.iconColour, "hover:text-" + settings.iconHoverColour]),
+                icon: join(["site-footer-icon", settings.iconSize === "large" ? "size-10" : ""]),
+                bottom: join(["site-footer-bottom", "bg-" + settings.bottomBackgroundColour]),
+                copyright: "text-" + settings.bottomTextColour
+            };
+
+        }
+
+
+        function applyBlockClasses() {
+
+            const classes = getFooterClasses();
+
+            footerPreview.className = classes.footer;
+
+            footerMain.className = classes.main;
+
+            footerName.className = classes.name;
+
+            footerTagline.className = classes.tagline;
+
+            footerLinks.forEach(function(link) {
+                link.className = classes.link;
+            });
+
+            footerSocialItems.forEach(function(item) {
+                item.querySelector("a").className = classes.socialLink;
+                item.querySelector("svg").setAttribute("class", classes.icon);
+            });
+
+            footerBottom.className = classes.bottom;
+
+            footerCopyright.className = classes.copyright;
+
+        }
+
+
+        function updateColourTargetButtons() {
+
+            colourTargetButtons.forEach(function(button) {
+
+                const target = button.dataset.target;
+
+                const isActive = target === settings.activeColourTarget;
+
+                const targetColour = getTargetColour(target);
+
+                button.setAttribute("aria-pressed", String(isActive));
+
+                button.disabled = isTargetDisabled(target);
+
+                // Show each target's current colour in its row.
+
+                button.querySelector(".colour-chip").dataset.colour = targetColour;
+
+                button.querySelector(".colour-target-name").textContent = targetColour;
+
+                // Mark the row whose palette is open.
+
+                button.setAttribute("aria-expanded", String(isActive && !palettePanel.hidden));
+
+            });
+
+            activeColourDescription.textContent =
+                colourTargets[settings.activeColourTarget].label + getActiveColour();
+
+        }
+
+
+        function updateSelectedSwatch() {
+
+            const selectedColour = getActiveColour();
+
+            document.querySelectorAll(".palette-swatch").forEach(function(swatch) {
+                swatch.setAttribute("aria-pressed", String(swatch.dataset.colour === selectedColour));
+            });
+
+        }
+
+
+        function isTargetDisabled(target) {
+
+            // Colours for switched-off parts are unavailable meanwhile.
+
+            if (target === "tagline") {
+                return !settings.showTagline;
+            }
+
+            if (target === "link" || target === "linkHover") {
+                return !settings.showLinks;
+            }
+
+            if (target === "icon" || target === "iconHover") {
+                return !settings.showSocial;
+            }
+
+            if (target === "bottomBackground" || target === "bottomText") {
+                return !settings.showBottom;
+            }
+
+            return false;
+
+        }
+
+
+        function selectColourTarget(target) {
+
+            if (isTargetDisabled(target)) {
+                return;
+            }
+
+            settings.activeColourTarget = target;
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+        }
+
+
+        function selectColour(colourName) {
+
+            settings[colourTargets[settings.activeColourTarget].setting] = colourName;
+
+            updateColourStyles();
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        function handleAppearanceChange(event) {
+
+            // Light or Dark resets all the colours.
+
+            settings.appearance = event.target.value;
+
+            const preset = appearancePresets[settings.appearance];
+
+            Object.keys(colourTargets).forEach(function(target) {
+                settings[colourTargets[target].setting] = preset[target];
+            });
+
+            updateColourStyles();
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        // -----------------------------------------
+        // 6. Footer settings
+        // -----------------------------------------
+
+        function updateFooter() {
+
+            settings.showTagline = showTagline.checked;
+
+            settings.showLinks = showLinks.checked;
+
+            settings.showSocial = showSocial.checked;
+
+            settings.showBottom = showBottom.checked;
+
+            settings.nameBold = nameBold.checked;
+
+            settings.nameItalic = nameItalic.checked;
+
+            settings.taglineBold = taglineBold.checked;
+
+            settings.taglineItalic = taglineItalic.checked;
+
+            // Hide switched-off parts without deleting them, so their text returns.
+
+            footerTagline.hidden = !settings.showTagline;
+
+            footerNav.hidden = !settings.showLinks;
+
+            footerSocial.hidden = !settings.showSocial;
+
+            footerBottom.hidden = !settings.showBottom;
+
+            taglineBold.disabled = !settings.showTagline;
+
+            taglineItalic.disabled = !settings.showTagline;
+
+            // Links: only the first few, set by the stepper.
+
+            footerLinkItems.forEach(function(item, index) {
+                item.hidden = index >= settings.linkCount;
+            });
+
+            linkCountValue.textContent = String(settings.linkCount);
+
+            removeLinkButton.disabled = !settings.showLinks || settings.linkCount <= minimumLinks;
+
+            addLinkButton.disabled = !settings.showLinks || settings.linkCount >= maximumLinks;
+
+            // Social icons: only the networks switched on.
+
+            footerSocialItems.forEach(function(item) {
+                item.hidden = !document.getElementById("social-" + item.dataset.network).checked;
+            });
+
+            document.getElementById("social-options").disabled = !settings.showSocial;
+
+            applyBlockClasses();
+
+            // If a switched-off colour row was selected, switch to Background.
+
+            if (isTargetDisabled(settings.activeColourTarget)) {
+                settings.activeColourTarget = "background";
+            }
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        function changeLinkCount(change) {
+
+            settings.linkCount = Math.min(maximumLinks, Math.max(minimumLinks, settings.linkCount + change));
+
+            updateFooter();
+
+        }
+
+
+        // -----------------------------------------
+        // 7. Keep edited text plain
+        // -----------------------------------------
+
+        function handlePlainTextPaste(event) {
+
+            event.preventDefault();
+
+            const pastedText = event.clipboardData.getData("text/plain");
+
+            const selection = window.getSelection();
+
+            if (!selection || selection.rangeCount === 0) {
+                return;
+            }
+
+            const range = selection.getRangeAt(0);
+
+            // Insert a text node instead of pasted HTML.
+
+            range.deleteContents();
+
+            const textNode = document.createTextNode(pastedText);
+
+            range.insertNode(textNode);
+
+            range.setStartAfter(textNode);
+
+            range.collapse(true);
+
+            selection.removeAllRanges();
+
+            selection.addRange(range);
+
+            event.currentTarget.dispatchEvent(new Event("input", { bubbles: true }));
+
+        }
+
+
+        function preventLineBreak(event) {
+
+            // Each piece of text stays on one line.
+
+            if (event.key === "Enter") {
+                event.preventDefault();
+            }
+
+        }
+
+
+        function escapeHTML(text) {
+
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+
+        }
+
+
+        // -----------------------------------------
+        // 8. Generate the footer HTML
+        // -----------------------------------------
+
+        function getText(element) {
+
+            return escapeHTML(element.innerText.trim());
+
+        }
+
+
+        function generateHTML() {
+
+            const classes = getFooterClasses();
+
+            const taglineHTML = settings.showTagline
+                ? `
+            <p class="${classes.tagline}">${getText(footerTagline)}</p>`
+                : "";
+
+            // Links: replace each # with the page it should open.
+
+            const linkItems = Array.from(footerLinkTexts).slice(0, settings.linkCount).map(function(text) {
+                return `
+                    <li><a href="#" class="${classes.link}">${getText(text)}</a></li>`;
+            }).join("");
+
+            const linksHTML = settings.showLinks
+                ? `
+            <nav class="site-footer-nav" aria-label="Footer">
+                <ul class="site-footer-links">${linkItems}
+                </ul>
+            </nav>`
+                : "";
+
+            // Social icons: replace each address with your own page.
+
+            const socialItems = Array.from(footerSocialItems).filter(function(item) {
+                return !item.hidden;
+            }).map(function(item) {
+                const network = item.dataset.network;
+                const icon = socialIcons[network];
+                return `
+                <li><a href="${socialLinks[network]}" aria-label="${icon.label}" class="${classes.socialLink}"><svg class="${classes.icon}" xmlns="http://www.w3.org/2000/svg" viewBox="${icon.viewBox}" fill="currentColor" aria-hidden="true">${icon.paths}</svg></a></li>`;
+            }).join("");
+
+            const socialHTML = settings.showSocial && socialItems
+                ? `
+            <ul class="site-footer-social" aria-label="Social media">${socialItems}
+            </ul>`
+                : "";
+
+            const bottomHTML = settings.showBottom
+                ? `
+    <div class="${classes.bottom}">
+        <p class="${classes.copyright}">${getText(footerCopyright)}</p>
+    </div>`
+                : "";
+
+            return `<!-- Footer: replaces the empty <footer> in the starter page -->
+<footer class="${classes.footer}">
+    <div class="${classes.main}">
+        <div class="site-footer-inner">
+            <p class="${classes.name}">${getText(footerName)}</p>${taglineHTML}${linksHTML}${socialHTML}
+        </div>
+    </div>${bottomHTML}
+</footer>
+`;
+
+        }
+
+
+        function updateFallbackHTML() {
+
+            // Keep the manual-copy box up to date with the latest settings.
+
+            fallbackTextarea.value = getCopyDetails(fallbackKind).text;
+
+        }
+
+
+        // -----------------------------------------
+        // 9. Pop-out palette panel
+        // -----------------------------------------
+
+        function openPalettePanel(button) {
+
+            palettePanel.hidden = false;
+
+            paletteOpener = button;
+
+            updateColourTargetButtons();
+
+            // Start keyboard users on the selected swatch.
+
+            const selectedSwatch =
+                palettePanel.querySelector('.palette-swatch[aria-pressed="true"]') ||
+                palettePanel.querySelector(".palette-swatch");
+
+            selectedSwatch.focus();
+
+        }
+
+
+        function closePalettePanel(returnFocus) {
+
+            if (palettePanel.hidden) {
+                return;
+            }
+
+            palettePanel.hidden = true;
+
+            updateColourTargetButtons();
+
+            if (returnFocus && paletteOpener) {
+                paletteOpener.focus();
+            }
+
+        }
+
+
+        function handleColourTargetClick(event) {
+
+            const button = event.currentTarget;
+
+            const target = button.dataset.target;
+
+            // Clicking the open row again closes the palette.
+
+            if (!palettePanel.hidden && settings.activeColourTarget === target) {
+                closePalettePanel(true);
+                return;
+            }
+
+            selectColourTarget(target);
+
+            openPalettePanel(button);
+
+        }
+
+
+        function handleOutsideClick(event) {
+
+            if (
+                !palettePanel.hidden &&
+                !palettePanel.contains(event.target) &&
+                !event.target.closest(".colour-target")
+            ) {
+                closePalettePanel(false);
+            }
+
+        }
+
+
+        function handleEscapeKey(event) {
+
+            if (event.key === "Escape") {
+                closePalettePanel(true);
+            }
+
+        }
+
+
+        // -----------------------------------------
+        // 10. Copy HTML to the clipboard
+        // -----------------------------------------
+
+        // Which text the manual-copy box shows if copying is unavailable.
+        let fallbackKind = "html";
+
+
+        function getCopyDetails(kind) {
+
+            // What each copy button copies, and what to tell the student.
+
+            if (kind === "css") {
+                return {
+                    button: copyCssButton,
+                    text: generateCSS(),
+                    success: "CSS copied—paste it into the <style> element in your page’s <head>. You only need it once per page.",
+                    fallbackLabel: "Your block CSS – select and copy manually"
+                };
+            }
+
+            return {
+                button: copyHtmlButton,
+                text: generateHTML(),
+                success: "HTML copied—paste it into your page in VS Code.",
+                fallbackLabel: "Your block HTML – select and copy manually"
+            };
+
+        }
+
+
+        function showCopiedFeedback(button) {
+
+            const label = button.querySelector(".button-label");
+
+            if (!button.dataset.label) {
+                button.dataset.label = label.textContent;
+            }
+
+            button.classList.add("action-success");
+
+            label.textContent = "Copied!";
+
+            button.querySelector(".idle-icon").hidden = true;
+
+            button.querySelector(".done-icon").hidden = false;
+
+            clearTimeout(feedbackTimers.get(button));
+
+            // Return the button to normal after two seconds.
+
+            feedbackTimers.set(button, setTimeout(function() {
+
+                button.classList.remove("action-success");
+
+                label.textContent = button.dataset.label;
+
+                button.querySelector(".idle-icon").hidden = false;
+
+                button.querySelector(".done-icon").hidden = true;
+
+            }, 2000));
+
+        }
+
+
+        async function copyToClipboard(kind) {
+
+            const details = getCopyDetails(kind);
+
+            copyStatus.textContent = "";
+
+            try {
+
+                if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                    throw new Error("Clipboard API unavailable");
+                }
+
+                await navigator.clipboard.writeText(details.text);
+
+                // Only report success after copying succeeds.
+
+                copyStatus.textContent = details.success;
+
+                fallbackContainer.hidden = true;
+
+                showCopiedFeedback(details.button);
+
+            } catch (error) {
+
+                // Offer a manual-copy alternative.
+
+                fallbackKind = kind;
+
+                fallbackHeading.textContent = details.fallbackLabel;
+
+                fallbackTextarea.value = details.text;
+
+                fallbackContainer.hidden = false;
+
+                copyStatus.textContent =
+                    "Automatic copying is unavailable. Select and copy the text below.";
+
+                fallbackTextarea.focus();
+
+                fallbackTextarea.select();
+
+            }
+
+        }
+
+
+        function generateCSS() {
+
+            // The footer's structural CSS, the same for every footer.
+            // Remove the shared indentation so it pastes neatly anywhere.
+
+            const lines = blockStyles.textContent.replace(/^\s*\n/, "").replace(/\s+$/, "").split("\n");
+
+            const indent = Math.min(...lines.filter(function(line) {
+                return line.trim() !== "";
+            }).map(function(line) {
+                return line.match(/^ */)[0].length;
+            }));
+
+            return "/* ===== Footer ===== */\n\n" + lines.map(function(line) {
+                return line.slice(indent);
+            }).join("\n") + "\n";
+
+        }
+
+
+        // -----------------------------------------
+        // 11. Event listeners
+        // -----------------------------------------
+
+        appearanceOptions.forEach(function(option) {
+            option.addEventListener("change", handleAppearanceChange);
+        });
+
+        alignmentOptions.forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.alignment = event.target.value;
+                updateFooter();
+            });
+        });
+
+        nameSizeOptions.forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.nameSize = event.target.value;
+                updateFooter();
+            });
+        });
+
+        iconSizeOptions.forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.iconSize = event.target.value;
+                updateFooter();
+            });
+        });
+
+        [showTagline, showLinks, showSocial, showBottom, nameBold, nameItalic, taglineBold, taglineItalic, ...socialSwitches].forEach(function(control) {
+            control.addEventListener("change", updateFooter);
+        });
+
+        removeLinkButton.addEventListener("click", function() {
+            changeLinkCount(-1);
+        });
+
+        addLinkButton.addEventListener("click", function() {
+            changeLinkCount(1);
+        });
+
+        colourTargetButtons.forEach(function(button) {
+            button.addEventListener("click", handleColourTargetClick);
+        });
+
+        paletteCloseButton.addEventListener("click", function() {
+            closePalettePanel(true);
+        });
+
+        document.addEventListener("pointerdown", handleOutsideClick);
+
+        document.addEventListener("keydown", handleEscapeKey);
+
+        // The preview links are for editing, not following.
+
+        footerPreview.addEventListener("click", function(event) {
+            if (event.target.closest("a")) {
+                event.preventDefault();
+            }
+        });
+
+        [footerName, footerTagline, ...footerLinkTexts, footerCopyright].forEach(function(element) {
+
+            element.addEventListener("paste", handlePlainTextPaste);
+
+            element.addEventListener("keydown", preventLineBreak);
+
+            element.addEventListener("input", updateFallbackHTML);
+
+        });
+
+        copyHtmlButton.addEventListener("click", function() {
+            copyToClipboard("html");
+        });
+
+        copyCssButton.addEventListener("click", function() {
+            copyToClipboard("css");
+        });
+
+
+        // -----------------------------------------
+        // 12. Initialise the application
+        // -----------------------------------------
+
+        createPaletteSwatchStyles();
+
+        buildColourPalette();
+
+        updateFooter();
+
+    </script>
+
+</body>
+</html>
