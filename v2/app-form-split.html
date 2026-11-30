@@ -1,0 +1,3419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Form Section Generator</title>
+
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Block CSS: copied by "Copy CSS". Structure only: each block's colours,
+         text sizes and bold/italic are Tailwind classes in its HTML, which
+         override these defaults because components rank below utilities. -->
+    <style type="text/tailwindcss" id="block-styles">
+
+        @layer components {
+
+            .form-split {
+                @apply w-full px-6 py-16 md:px-12 md:py-24;
+            }
+
+            /* Two columns from lg (1024px): text and image side by side,
+               vertically centred. Below lg they stack, image first. */
+            .form-split-grid {
+                @apply mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16;
+            }
+
+            /* Text column. In the HTML the text comes first (logical reading
+               order); CSS order controls where the image appears. */
+            .form-split-text {
+                @apply w-full text-lg;
+            }
+
+            .form-split-media {
+                @apply order-first lg:order-none;
+            }
+
+            /* "Image on left": add form-split-reverse to the section */
+            .form-split-reverse .form-split-media {
+                @apply lg:order-first;
+            }
+
+            .form-split h2 {
+                @apply text-3xl md:text-4xl font-normal leading-tight tracking-tight;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .form-split p {
+                @apply mt-5 leading-relaxed;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .form-split h2 + p {
+                @apply mt-3;
+            }
+
+            /* Whatever comes first starts at the top */
+            .form-split-text > :first-child {
+                @apply mt-0;
+            }
+
+            /* Image: fills its column at its natural 4:3 shape */
+            .form-split-image {
+                @apply block h-auto w-full;
+            }
+
+            /* "Image fills column": add form-split-fill to the section. The image
+               runs edge to edge and is cropped to fit (object-cover); the text
+               keeps its padding. On phones the image sits on top at 4:3. */
+            .form-split-fill {
+                @apply p-0 md:p-0;
+            }
+
+            .form-split-fill .form-split-grid {
+                @apply max-w-none items-stretch gap-0 lg:min-h-[480px] lg:gap-0;
+            }
+
+            .form-split-fill .form-split-text {
+                @apply max-w-xl self-center justify-self-center px-6 py-16 md:px-12 md:py-20 lg:px-16;
+            }
+
+            .form-split-fill .form-split-media {
+                @apply relative aspect-[4/3] lg:aspect-auto;
+            }
+
+            .form-split-fill .form-split-image {
+                @apply absolute inset-0 h-full w-full object-cover;
+            }
+
+            /* Form: labels above full-width fields. Colours, border width
+               and corners are classes in the HTML. */
+            .form-split-form {
+                @apply mt-8 flex flex-col gap-5;
+            }
+
+            .form-split-row {
+                @apply flex flex-col gap-2;
+            }
+
+            .form-split-row label {
+                @apply text-base font-semibold;
+            }
+
+            .form-split-field {
+                @apply w-full px-4 py-3 text-base transition-colors focus:outline-2 focus:outline-offset-2;
+            }
+
+            textarea.form-split-field {
+                @apply resize-y;
+            }
+
+            /* Send button: its shape and colours are classes in the HTML. */
+            .form-split-footer {
+                @apply mt-2 flex;
+            }
+
+            .form-split-button {
+                @apply inline-flex cursor-pointer items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold transition-colors duration-200 focus-visible:outline-offset-4;
+            }
+
+            /* Optional icon after the button text */
+            .form-split-button-icon {
+                @apply size-5 shrink-0 transition-transform duration-200;
+            }
+
+            /* Arrows nudge in their direction on hover */
+            .form-split-button:hover .form-split-icon-nudge-right {
+                @apply motion-safe:translate-x-0.75;
+            }
+
+            .form-split-button:hover .form-split-icon-nudge-up-right {
+                @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+            }
+
+
+            /* Badge: a short label above the H2. Its shape, weight and
+               colours are classes in the HTML. */
+            .form-split-badge {
+                @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .form-split .form-split-badge + * {
+                @apply mt-0;
+            }
+
+        }
+
+    </style>
+
+    <!-- Palette swatch colours (editor only) -->
+    <style type="text/tailwindcss" id="palette-swatch-styles"></style>
+
+    <style type="text/tailwindcss" id="editor-styles">
+
+        /* ---------- Home link (back to the list of generators) ---------- */
+
+        .home-link {
+            @apply mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-slate-500 hover:text-slate-900;
+        }
+
+        .home-link:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* ---------- Page layout: sidebar + main area ---------- */
+
+        .app-container {
+            @apply min-h-screen bg-slate-100 text-slate-900;
+        }
+
+        .app-layout {
+            @apply grid min-h-screen grid-cols-[20rem_1fr];
+        }
+
+        .app-sidebar {
+            @apply sticky top-0 flex h-screen flex-col gap-8 overflow-y-auto border-r border-slate-200 bg-white px-6 py-6;
+        }
+
+        .app-main {
+            @apply min-w-0 px-8 py-6;
+        }
+
+        /* ---------- Sidebar header ---------- */
+
+        .app-title {
+            @apply text-xl font-bold tracking-tight;
+        }
+
+        .app-description {
+            @apply mt-1 text-sm leading-relaxed text-slate-600;
+        }
+
+        /* ---------- Settings ---------- */
+
+        .controls-heading {
+            @apply mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500;
+        }
+
+        .controls-row {
+            @apply flex flex-col divide-y divide-slate-100;
+        }
+
+        .control-label {
+            @apply flex cursor-pointer items-center justify-between gap-4 py-3 text-sm font-medium text-slate-700;
+        }
+
+        /* Native checkbox restyled as a toggle switch */
+        .toggle-input {
+            @apply relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 transition-colors;
+        }
+
+        .toggle-input::before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background-color: var(--color-white);
+            box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+            transition: transform 150ms ease;
+        }
+
+        .toggle-input:checked {
+            @apply bg-slate-900;
+        }
+
+        .toggle-input:checked::before {
+            transform: translateX(16px);
+        }
+
+        .toggle-input:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 3px;
+        }
+
+        /* Keep switches visible in Windows high-contrast mode */
+        @media (forced-colors: active) {
+            .toggle-input {
+                border: 1px solid CanvasText;
+            }
+            .toggle-input::before {
+                background-color: CanvasText;
+            }
+        }
+
+        /* ---------- Hero colour targets ---------- */
+
+        .colour-target {
+            @apply -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-50;
+        }
+
+        /* Highlight the target whose palette is open */
+        .colour-target[aria-expanded="true"] {
+            @apply bg-slate-100 text-slate-900;
+        }
+
+        .colour-target:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .colour-target:disabled {
+            @apply cursor-not-allowed opacity-40 hover:bg-transparent;
+        }
+
+        .colour-target-value {
+            @apply flex items-center gap-2 font-mono text-xs text-slate-500;
+        }
+
+        .colour-chip {
+            @apply h-5 w-5 shrink-0 rounded-md border border-slate-900/15;
+        }
+
+        .colour-target-arrow {
+            @apply h-4 w-4 shrink-0 text-slate-400;
+        }
+
+        /* ---------- Pop-out palette panel ---------- */
+
+        .palette-panel {
+            @apply fixed top-6 z-40 max-h-[calc(100vh-3rem)] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 shadow-xl;
+            left: calc(20rem + 1rem);
+        }
+
+        .palette-panel[hidden] {
+            display: none;
+        }
+
+        .palette-panel-header {
+            @apply mb-4 flex items-start justify-between gap-6;
+        }
+
+        .palette-panel-title {
+            @apply text-sm font-semibold text-slate-800;
+        }
+
+        .active-colour-description {
+            @apply mt-1 font-mono text-xs text-slate-600;
+        }
+
+        .palette-close {
+            @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900;
+        }
+
+        .palette-close svg {
+            @apply h-4 w-4;
+        }
+
+        .palette-close:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .palette-section-title {
+            @apply mb-2 mt-5 text-sm font-semibold text-slate-800;
+        }
+
+        .palette-viewport {
+            max-width: 100%;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: 6rem repeat(11, 2.25rem);
+            min-width: max-content;
+            gap: 4px;
+            padding: 8px;
+        }
+
+        .palette-column-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2rem;
+            color: #475569;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .palette-row-heading {
+            display: flex;
+            align-items: center;
+            padding-left: 4px;
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .palette-swatch {
+            width: 2.25rem;
+            height: 2.25rem;
+            border: 1px solid rgb(15 23 42 / 15%);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .palette-swatch:hover {
+            outline: 2px solid #64748b;
+            outline-offset: 1px;
+        }
+
+        .palette-swatch[aria-pressed="true"] {
+            outline: 3px solid #0f172a;
+            outline-offset: 2px;
+            box-shadow: inset 0 0 0 2px white;
+        }
+
+        .palette-swatch:focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: 3px;
+        }
+
+        .palette-special-grid {
+            display: grid;
+            grid-template-columns: 6rem repeat(2, 2.25rem);
+            gap: 4px;
+            width: max-content;
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        /* ---------- H1 / H2 text-effect groups ---------- */
+
+        /* Collapsible wrapper */
+        .effects-section {
+            @apply -mt-4 border-t border-slate-200 pt-4;
+        }
+
+        .effects-summary {
+            @apply flex cursor-pointer list-none items-center justify-between rounded-md text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-slate-800;
+        }
+
+        /* Hide the browser's default triangle */
+        .effects-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .effects-summary:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 4px;
+        }
+
+        .effects-chevron {
+            @apply h-4 w-4 shrink-0 transition-transform;
+        }
+
+        .effects-section[open] .effects-chevron {
+            @apply rotate-180;
+        }
+
+        .effects-section[open] .effects-summary {
+            @apply mb-2 text-slate-800;
+        }
+
+        /* Dim the H2 heading while "Show subheading" is off */
+        .effects-section:has(.effects-group:disabled) .effects-summary {
+            @apply opacity-50;
+        }
+
+        .effects-group {
+            @apply min-w-0 border-0 p-0;
+        }
+
+        .effects-group:disabled {
+            @apply opacity-50;
+        }
+
+        .effects-group:disabled * {
+            cursor: not-allowed;
+        }
+
+        /* Only shown while the H2 group is disabled */
+        .effects-hint {
+            @apply hidden pb-1 text-xs text-slate-500;
+        }
+
+        .effects-group:disabled .effects-hint {
+            @apply block;
+        }
+
+        .spacing-control {
+            @apply flex flex-col gap-2 py-3;
+        }
+
+        .spacing-label-row {
+            @apply flex items-center justify-between gap-3;
+        }
+
+        .spacing-label {
+            @apply text-sm font-medium text-slate-700;
+        }
+
+        .spacing-value {
+            @apply rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-700 tabular-nums;
+        }
+
+        .spacing-slider {
+            @apply w-full cursor-pointer accent-slate-900;
+        }
+
+        .spacing-slider:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 4px;
+        }
+
+        /* ---------- Preview ---------- */
+
+        .preview-toolbar {
+            @apply mb-3 flex items-baseline justify-between gap-4;
+        }
+
+        .preview-label {
+            @apply text-sm font-semibold text-slate-800;
+        }
+
+        .editing-instruction {
+            @apply text-sm text-slate-500;
+        }
+
+        /* Fake browser window around the hero */
+        .browser-frame {
+            @apply overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm;
+        }
+
+        .browser-bar {
+            @apply flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5;
+        }
+
+        .browser-dots {
+            @apply flex gap-1.5;
+        }
+
+        .browser-dots span {
+            @apply h-3 w-3 rounded-full bg-slate-300;
+        }
+
+        .browser-address {
+            @apply flex-1 rounded-md bg-white px-3 py-1 text-xs text-slate-500 ring-1 ring-slate-200;
+        }
+
+        /* ---------- Editable headings ---------- */
+
+        .form-split [contenteditable="true"] {
+            cursor: text;
+        }
+
+        /* The badge keeps its own corner shape while being edited */
+        .form-split [contenteditable="true"]:not(.form-split-badge) {
+            border-radius: 4px;
+        }
+
+        .form-split [contenteditable="true"]:hover {
+            outline: 2px dashed #94a3b8;
+            outline-offset: 5px;
+        }
+
+        .form-split [contenteditable="true"]:focus {
+            outline: 3px solid #3b82f6;
+            outline-offset: 5px;
+        }
+
+        /* Preview only: hidden heading and paragraphs take up no space,
+           and the first paragraph after a hidden heading starts at the top. */
+        #section-form .form-split-field {
+            pointer-events: none;
+        }
+
+        .form-split [hidden] {
+            display: none !important;
+        }
+
+        /* ---------- Button controls ---------- */
+
+        .button-options[hidden] {
+            display: none !important;
+        }
+
+        .button-options-label {
+            @apply mt-4 mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500;
+        }
+
+        /* Icon picker: one box per icon */
+        .icon-picker {
+            @apply grid grid-cols-6 gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .icon-option {
+            @apply flex h-9 cursor-pointer items-center justify-center rounded-md text-slate-500 hover:text-slate-900;
+        }
+
+        .icon-option svg {
+            @apply size-5;
+        }
+
+        .icon-option-none {
+            @apply text-xs font-medium;
+        }
+
+        .icon-option:has(input:checked) {
+            @apply bg-white text-slate-900 shadow-sm;
+        }
+
+        .icon-option:has(input:focus-visible) {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .form-split h2[hidden] + p {
+            margin-top: 0;
+        }
+
+        /* ---------- Copy buttons ---------- */
+
+        .action-buttons {
+            @apply fixed bottom-5 right-5 z-50 flex gap-3;
+        }
+
+        .action-button {
+            @apply inline-flex min-w-36 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500;
+        }
+
+        .action-button[hidden] {
+            display: none;
+        }
+
+        .action-button svg {
+            @apply h-4 w-4 shrink-0;
+        }
+
+        .action-button svg[hidden] {
+            display: none;
+        }
+
+        .action-primary {
+            @apply bg-slate-900 text-white hover:bg-slate-700;
+        }
+
+        .action-css {
+            @apply bg-blue-600 text-white hover:bg-blue-700;
+        }
+
+        .action-js {
+            @apply bg-violet-600 text-white hover:bg-violet-700;
+        }
+
+        .action-button:active {
+            transform: translateY(1px);
+        }
+
+        /* Shown briefly after a successful copy */
+        .action-success {
+            @apply bg-emerald-600 text-white ring-0 hover:bg-emerald-600;
+        }
+
+        /* ---------- Status and manual-copy fallback ---------- */
+
+        .status-message {
+            @apply mt-4 text-sm text-slate-700;
+        }
+
+        .fallback-container {
+            @apply mt-4;
+        }
+
+        .fallback-label {
+            @apply mb-2 block text-sm font-semibold text-slate-800;
+        }
+
+        .fallback-textarea {
+            @apply min-h-64 w-full rounded-xl border border-slate-300 bg-white p-4 font-mono text-xs leading-relaxed text-slate-800 focus-visible:outline-2 focus-visible:outline-blue-500;
+        }
+
+        .page-bottom-space {
+            @apply h-28;
+        }
+
+        /* ---------- Light / Dark switch ---------- */
+
+        .segmented {
+            @apply grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .segmented-option {
+            @apply cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium text-slate-600 hover:text-slate-900;
+        }
+
+        .segmented-option:has(input:checked) {
+            @apply bg-white text-slate-900 shadow-sm;
+        }
+
+        .segmented-option:has(input:focus-visible) {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .segmented-3 {
+            @apply grid-cols-3;
+        }
+
+        .size-control {
+            @apply py-3;
+        }
+
+        .size-control:has(input:disabled) {
+            @apply opacity-50;
+        }
+
+        .size-control:has(input:disabled) .segmented-option {
+            cursor: not-allowed;
+        }
+
+        .size-control-label {
+            @apply mb-2 block text-sm font-medium text-slate-700;
+        }
+
+        .text-input {
+            @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800;
+        }
+
+        .text-input:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 1px;
+        }
+
+        .image-options {
+            @apply m-0 min-w-0 border-0 p-0;
+        }
+
+        .image-options:disabled {
+            @apply opacity-50;
+        }
+
+        .image-options:disabled * {
+            cursor: not-allowed;
+        }
+
+        .controls-note {
+            @apply mt-2 text-xs text-slate-500;
+        }
+
+        /* ---------- Paragraph stepper ---------- */
+
+        .stepper {
+            @apply flex items-center gap-1 rounded-lg bg-slate-100 p-1;
+        }
+
+        .stepper-button {
+            @apply inline-flex h-7 w-7 items-center justify-center rounded-md text-base font-semibold text-slate-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
+        }
+
+        .stepper-button:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        .stepper-value {
+            @apply w-6 text-center font-mono text-sm tabular-nums text-slate-800;
+        }
+
+    </style>
+</head>
+
+<body class="app-container">
+
+    <div class="app-layout">
+
+        <!-- Sidebar: app intro and settings -->
+        <aside class="app-sidebar">
+
+            <header>
+                <a class="home-link" href="index.html"><svg class="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Home</a>
+                <h1 class="app-title">Form Section Generator</h1>
+
+                <p class="app-description">
+                    Create a two-column section with a contact form beside
+                    an image. Edit the text directly and copy your HTML when ready.
+                </p>
+            </header>
+
+            <!-- Light / Dark preset -->
+            <section aria-labelledby="appearance-heading">
+
+                <h2 id="appearance-heading" class="controls-heading">
+                    Appearance
+                </h2>
+
+                <div class="segmented" role="radiogroup" aria-labelledby="appearance-heading">
+
+                    <label class="segmented-option">
+                        <input type="radio" name="appearance" value="light" class="sr-only" checked>
+                        <span>Light</span>
+                    </label>
+
+                    <label class="segmented-option">
+                        <input type="radio" name="appearance" value="dark" class="sr-only">
+                        <span>Dark</span>
+                    </label>
+
+                </div>
+
+                <p class="controls-note">
+                    Choosing Light or Dark resets all the colours.
+                </p>
+
+            </section>
+
+            <!-- Layout and content -->
+            <section aria-labelledby="controls-heading">
+
+                <h2 id="controls-heading" class="controls-heading">
+                    Section settings
+                </h2>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show heading</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-heading" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>Image on left</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="image-left" checked>
+                    </label>
+
+                </div>
+
+            </section>
+
+            <!-- Image -->
+            <section aria-labelledby="image-heading">
+
+                <h2 id="image-heading" class="controls-heading">
+                    Image
+                </h2>
+
+                <fieldset id="image-options" class="image-options">
+
+                    <legend class="sr-only">Image options</legend>
+
+                    <div class="controls-row">
+
+                        <label class="control-label">
+                            <span>Image fills column</span>
+                            <input type="checkbox" role="switch" class="toggle-input" id="image-fill">
+                        </label>
+
+                    </div>
+
+                    <div class="size-control">
+
+                        <span id="image-format-label" class="size-control-label">Format (4:3)</span>
+
+                        <div class="segmented" role="radiogroup" aria-labelledby="image-format-label">
+
+                            <label class="segmented-option">
+                                <input type="radio" name="image-format" value="jpg" class="sr-only" checked>
+                                <span>JPG</span>
+                            </label>
+
+                            <label class="segmented-option">
+                                <input type="radio" name="image-format" value="png" class="sr-only">
+                                <span>Transparent PNG</span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <label class="size-control-label" for="image-alt">Alt text</label>
+
+                    <input type="text" id="image-alt" class="text-input" value="placeholder image">
+
+                    <p class="controls-note">
+                        Describe what the image shows. Leave empty if it is purely decorative.
+                    </p>
+
+                </fieldset>
+
+            </section>
+
+            <!-- Text size -->
+            <section aria-labelledby="text-size-heading">
+
+                <h2 id="text-size-heading" class="controls-heading">
+                    Text size
+                </h2>
+
+                <div class="controls-row">
+
+                <div class="size-control">
+
+                    <span id="heading-size-label" class="size-control-label">H2</span>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="heading-size-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="heading-size" value="normal" class="sr-only" checked>
+                            <span>Normal</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="heading-size" value="large" class="sr-only">
+                            <span>Large</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="heading-size" value="xlarge" class="sr-only">
+                            <span>X-large</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="size-control">
+
+                    <span id="text-size-label" class="size-control-label">Paragraph</span>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="text-size-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="text-size" value="normal" class="sr-only" checked>
+                            <span>Normal</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="text-size" value="large" class="sr-only">
+                            <span>Large</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="text-size" value="xlarge" class="sr-only">
+                            <span>X-large</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                </div>
+
+            </section>
+
+            <!-- Colours: each row opens the palette panel -->
+            <section aria-labelledby="colour-panel-title">
+
+                <h2 id="colour-panel-title" class="controls-heading">
+                    Colours
+                </h2>
+
+                <div class="colour-targets" role="group" aria-label="Choose which colour to change">
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="background"
+                        aria-pressed="true"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Background</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="white"></span>
+                            <span class="colour-target-name">white</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="heading"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>H2</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="black"></span>
+                            <span class="colour-target-name">black</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="headingHighlight"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                        hidden
+                    >
+                        <span>H2 highlight</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="blue-600"></span>
+                            <span class="colour-target-name">blue-600</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="colour-target"
+                        data-target="paragraph"
+                        aria-pressed="false"
+                        aria-expanded="false"
+                        aria-controls="palette-panel"
+                    >
+                        <span>Paragraph</span>
+                        <span class="colour-target-value">
+                            <span class="colour-chip" data-colour="black"></span>
+                            <span class="colour-target-name">black</span>
+                            <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </button>
+
+
+
+                </div>
+
+            </section>
+
+            <!-- Badge: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Badge</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    Badge above the H2
+                </legend>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Show badge</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="show-badge">
+                    </label>
+
+                </div>
+
+                <div id="badge-options" class="button-options" hidden>
+
+                    <p id="badge-shape-label" class="button-options-label">Shape</p>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="badge-shape-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="rectangle" class="sr-only">
+                            <span>Rectangle</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="rounded" class="sr-only" checked>
+                            <span>Rounded</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-shape" value="pill" class="sr-only">
+                            <span>Pill</span>
+                        </label>
+
+                    </div>
+
+                    <p id="badge-weight-label" class="button-options-label">Text weight</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="badge-weight-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-weight" value="bold" class="sr-only" checked>
+                            <span>Bold</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="badge-weight" value="normal" class="sr-only">
+                            <span>Normal</span>
+                        </label>
+
+                    </div>
+
+                    <p class="button-options-label">Badge colours</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose which badge colour to change">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="badgeBackground"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Badge background</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="black"></span>
+                                <span class="colour-target-name">black</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="badgeText"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Badge text</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="white"></span>
+                                <span class="colour-target-name">white</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+            <!-- H2 effects: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>H2 text effects</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group" id="h2-effects">
+
+                <legend class="sr-only">
+                    H2 text effects
+                </legend>
+
+                <p class="effects-hint">
+                    Turn on “Show heading” to edit these.
+                </p>
+
+                <div class="controls-row">
+
+                    <label class="control-label">
+                        <span>Bold</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="h2-bold" checked>
+                    </label>
+
+                    <label class="control-label">
+                        <span>Italic</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="h2-italic">
+                    </label>
+
+                    <label class="control-label">
+                        <span>Highlight last word(s)</span>
+                        <input type="checkbox" role="switch" class="toggle-input" id="h2-highlight">
+                    </label>
+
+                    <div id="h2-highlight-options" class="button-options" hidden>
+
+                        <p id="h2-highlight-words-label" class="button-options-label">Words to highlight</p>
+
+                        <div class="segmented segmented-3" role="radiogroup" aria-labelledby="h2-highlight-words-label">
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h2-highlight-words" value="1" class="sr-only" checked>
+                                <span>1</span>
+                            </label>
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h2-highlight-words" value="2" class="sr-only">
+                                <span>2</span>
+                            </label>
+
+                            <label class="segmented-option">
+                                <input type="radio" name="h2-highlight-words" value="3" class="sr-only">
+                                <span>3</span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+            <!-- Form fields: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Form fields</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    Form field options
+                </legend>
+
+                <div class="button-options">
+
+                    <p id="field-border-label" class="button-options-label">Border thickness</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="field-border-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="field-border" value="1" class="sr-only" checked>
+                            <span>1px</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="field-border" value="2" class="sr-only">
+                            <span>2px</span>
+                        </label>
+
+                    </div>
+
+                    <p id="field-corners-label" class="button-options-label">Corners</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="field-corners-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="field-corners" value="square" class="sr-only">
+                            <span>Square</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="field-corners" value="rounded" class="sr-only" checked>
+                            <span>Rounded</span>
+                        </label>
+
+                    </div>
+
+                    <p class="button-options-label">Field colours</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose which form colour to change">
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="label"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Labels</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="black"></span>
+                                <span class="colour-target-name">black</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="fieldBackground"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Field background</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="white"></span>
+                                <span class="colour-target-name">white</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="fieldText"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Field text</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="black"></span>
+                                <span class="colour-target-name">black</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="fieldBorder"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Field border</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="slate-300"></span>
+                                <span class="colour-target-name">slate-300</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="fieldFocus"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Focus outline</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="blue-600"></span>
+                                <span class="colour-target-name">blue-600</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                    <p class="controls-note">
+                        The focus outline shows when a visitor clicks or tabs into a field.
+                    </p>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+            <!-- Button: collapsible -->
+            <details class="effects-section">
+
+                <summary class="effects-summary">
+                    <span>Send button</span>
+                    <svg class="effects-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+
+            <fieldset class="effects-group">
+
+                <legend class="sr-only">
+                    Send button
+                </legend>
+
+                <div id="button-options" class="button-options">
+
+                    <p id="button-style-label" class="button-options-label">Style</p>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="button-style-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-style" value="solid" class="sr-only" checked>
+                            <span>Solid</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-style" value="outline" class="sr-only">
+                            <span>Outline</span>
+                        </label>
+
+                    </div>
+
+                    <p id="button-shape-label" class="button-options-label">Shape</p>
+
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="button-shape-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="rectangle" class="sr-only">
+                            <span>Rectangle</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="rounded" class="sr-only" checked>
+                            <span>Rounded</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="button-shape" value="pill" class="sr-only">
+                            <span>Pill</span>
+                        </label>
+
+                    </div>
+
+                    <div class="controls-row">
+
+                        <label class="control-label">
+                            <span>Show icon</span>
+                            <input type="checkbox" role="switch" class="toggle-input" id="show-button-icon" checked>
+                        </label>
+
+                    </div>
+
+                    <div id="button-icon-options" class="button-options">
+
+                        <p id="button-icon-label" class="button-options-label">Icon</p>
+
+                        <div class="icon-picker" role="radiogroup" aria-labelledby="button-icon-label">
+
+                            <label class="icon-option icon-option-none" title="No icon">
+                                <input type="radio" name="button-icon" value="none" class="sr-only">
+                                <span>None</span>
+                            </label>
+
+                            <label class="icon-option" title="Right arrow">
+                                <input type="radio" name="button-icon" value="arrow-right" class="sr-only" checked>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                                <span class="sr-only">Right arrow</span>
+                            </label>
+
+                            <label class="icon-option" title="Right arrow in a circle">
+                                <input type="radio" name="button-icon" value="arrow-right-circle" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z"/></svg>
+                                <span class="sr-only">Right arrow in a circle</span>
+                            </label>
+
+                            <label class="icon-option" title="Tick">
+                                <input type="radio" name="button-icon" value="check" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                                <span class="sr-only">Tick</span>
+                            </label>
+
+                            <label class="icon-option" title="Tick in a circle">
+                                <input type="radio" name="button-icon" value="check-circle" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"/></svg>
+                                <span class="sr-only">Tick in a circle</span>
+                            </label>
+
+                            <label class="icon-option" title="Shopping cart">
+                                <input type="radio" name="button-icon" value="shopping-cart" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                                <span class="sr-only">Shopping cart</span>
+                            </label>
+
+                            <label class="icon-option" title="Envelope">
+                                <input type="radio" name="button-icon" value="envelope" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                                <span class="sr-only">Envelope</span>
+                            </label>
+
+                            <label class="icon-option" title="Play">
+                                <input type="radio" name="button-icon" value="play" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/></svg>
+                                <span class="sr-only">Play</span>
+                            </label>
+
+                            <label class="icon-option" title="Phone">
+                                <input type="radio" name="button-icon" value="phone" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                                <span class="sr-only">Phone</span>
+                            </label>
+
+                            <label class="icon-option" title="Calendar">
+                                <input type="radio" name="button-icon" value="calendar" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+                                <span class="sr-only">Calendar</span>
+                            </label>
+
+                            <label class="icon-option" title="Download">
+                                <input type="radio" name="button-icon" value="download" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                                <span class="sr-only">Download</span>
+                            </label>
+
+                            <label class="icon-option" title="External link">
+                                <input type="radio" name="button-icon" value="external-link" class="sr-only">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                <span class="sr-only">External link</span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <p class="button-options-label">Button colours</p>
+
+                    <div class="colour-targets" role="group" aria-label="Choose which button colour to change">
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="buttonBackground"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Button background</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="slate-900"></span>
+                                <span class="colour-target-name">slate-900</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="colour-target"
+                            data-target="buttonText"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="palette-panel"
+                        >
+                            <span>Button text</span>
+                            <span class="colour-target-value">
+                                <span class="colour-chip" data-colour="white"></span>
+                                <span class="colour-target-name">white</span>
+                                <svg class="colour-target-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            </details>
+
+        </aside>
+
+        <!-- Pop-out colour palette (opened from the Colours rows) -->
+        <div
+            id="palette-panel"
+            class="palette-panel"
+            role="dialog"
+            aria-labelledby="palette-panel-title"
+            hidden
+        >
+
+            <div class="palette-panel-header">
+
+                <div>
+                    <h2 id="palette-panel-title" class="palette-panel-title">
+                        Tailwind colour palette
+                    </h2>
+
+                    <p
+                        id="active-colour-description"
+                        class="active-colour-description"
+                        aria-live="polite"
+                    >
+                        Background colour: white
+                    </p>
+                </div>
+
+                <button type="button" id="palette-close" class="palette-close" aria-label="Close colour palette">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+
+            </div>
+
+            <div class="palette-viewport" tabindex="0" aria-label="Scrollable Tailwind colour palette">
+
+                <div
+                    id="palette-grid"
+                    class="palette-grid"
+                    role="group"
+                    aria-label="Tailwind colour families and shades"
+                ></div>
+
+            </div>
+
+            <h3 class="palette-section-title">
+                Black and white
+            </h3>
+
+            <div
+                id="palette-special-grid"
+                class="palette-special-grid"
+                role="group"
+                aria-label="Black and white colours"
+            ></div>
+
+        </div>
+
+        <!-- Main area: live preview -->
+        <main class="app-main">
+
+            <section aria-labelledby="preview-heading">
+
+                <div class="preview-toolbar">
+                    <h2 id="preview-heading" class="preview-label">
+                        Live preview
+                    </h2>
+
+                    <p class="editing-instruction">
+                        Click the badge, heading, paragraph, a form label or the button to edit the text.
+                    </p>
+                </div>
+
+                <div class="browser-frame">
+
+                    <!-- Decorative browser bar -->
+                    <div class="browser-bar" aria-hidden="true">
+                        <div class="browser-dots"><span></span><span></span><span></span></div>
+                        <div class="browser-address">my-form-section.html</div>
+                    </div>
+
+                    <section
+                        id="section-preview"
+                        class="form-split bg-white"
+                    >
+
+                        <div class="form-split-grid">
+
+                        <!-- Text column -->
+                        <div class="form-split-text">
+
+                            <span
+                                id="section-badge"
+                                class="form-split-badge"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Edit badge text"
+                                aria-multiline="false"
+                                spellcheck="false"
+                                hidden
+                            >10% off all week</span>
+
+                            <h2
+                                id="section-heading"
+                                class="text-black font-bold"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Edit section heading"
+                                aria-multiline="false"
+                                spellcheck="false"
+                            >Nice section heading</h2>
+
+
+                            <p
+                                id="section-paragraph-1"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Edit paragraph"
+                                aria-multiline="false"
+                                spellcheck="false"
+                            >Have a question or want to work together? Send a message and I will get back to you within one working day.</p>
+
+                            <!-- Preview form: the labels are editable, so they are
+                                 not linked to the fields here (Copy HTML links them). -->
+                            <div id="section-form" class="form-split-form">
+
+                                <div class="form-split-row">
+                                    <label id="label-name" contenteditable="true" role="textbox" aria-label="Edit label" aria-multiline="false" spellcheck="false">Full Name</label>
+                                    <input id="field-name" type="text" class="form-split-field" tabindex="-1">
+                                </div>
+
+                                <div class="form-split-row">
+                                    <label id="label-email" contenteditable="true" role="textbox" aria-label="Edit label" aria-multiline="false" spellcheck="false">Email</label>
+                                    <input id="field-email" type="email" class="form-split-field" tabindex="-1">
+                                </div>
+
+                                <div class="form-split-row">
+                                    <label id="label-message" contenteditable="true" role="textbox" aria-label="Edit label" aria-multiline="false" spellcheck="false">How can I help you?</label>
+                                    <textarea id="field-message" rows="3" class="form-split-field" tabindex="-1"></textarea>
+                                </div>
+
+                                <div class="form-split-footer">
+                                    <div id="section-button" class="form-split-button"><span
+                                        id="section-button-text"
+                                        contenteditable="true"
+                                        role="textbox"
+                                        aria-label="Edit button text"
+                                        aria-multiline="false"
+                                        spellcheck="false"
+                                    >Send</span></div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Image column -->
+                        <div class="form-split-media">
+                                <img
+                                    id="section-image"
+                                    class="form-split-image"
+                                    src="https://lunevedy.com/v2/assets/img/1200x900.jpg"
+                                    alt="placeholder image"
+                                    width="1200"
+                                    height="900"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                        </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+            <!-- Accessible copy status -->
+            <p
+                id="copy-status"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <!-- Manual copying fallback -->
+            <section
+                id="fallback-container"
+                class="fallback-container"
+                hidden
+                aria-labelledby="fallback-heading"
+            >
+
+                <label
+                    id="fallback-heading"
+                    class="fallback-label"
+                    for="fallback-html"
+                >
+                    Your generated HTML – select and copy manually
+                </label>
+
+                <textarea
+                    id="fallback-html"
+                    class="fallback-textarea"
+                    readonly
+                    spellcheck="false"
+                ></textarea>
+
+            </section>
+
+            <div class="page-bottom-space"></div>
+
+        </main>
+
+    </div>
+
+    <!-- Fixed copy buttons -->
+    <div class="action-buttons">
+
+        <button type="button" id="copy-css-button" class="action-button action-css">
+            <svg class="idle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
+            <svg class="done-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="button-label">Copy CSS</span>
+        </button>
+
+        <button type="button" id="copy-html-button" class="action-button action-primary">
+            <svg class="idle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+            <svg class="done-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="button-label">Copy HTML</span>
+        </button>
+
+    </div>
+
+
+    <script>
+
+        // -----------------------------------------
+        // 1. Find the page elements
+        // -----------------------------------------
+
+        const sectionPreview = document.getElementById("section-preview");
+
+        const sectionHeading = document.getElementById("section-heading");
+
+        const h2Highlight = document.getElementById("h2-highlight");
+
+        const h2HighlightOptions = document.getElementById("h2-highlight-options");
+
+        const h2HighlightWordOptions = document.querySelectorAll('input[name="h2-highlight-words"]');
+
+        const sectionBadge = document.getElementById("section-badge");
+
+        const showBadge = document.getElementById("show-badge");
+
+        const badgeOptions = document.getElementById("badge-options");
+
+        const sectionParagraph = document.getElementById("section-paragraph-1");
+
+        const formLabels = document.querySelectorAll("#section-form label");
+
+        const formFields = document.querySelectorAll("#section-form .form-split-field");
+
+        const fieldBorderOptions = document.querySelectorAll('input[name="field-border"]');
+
+        const fieldCornerOptions = document.querySelectorAll('input[name="field-corners"]');
+
+        const appearanceOptions = document.querySelectorAll('input[name="appearance"]');
+
+        const showHeading = document.getElementById("show-heading");
+
+        const h2Effects = document.getElementById("h2-effects");
+
+
+        const sectionButton = document.getElementById("section-button");
+
+        const sectionButtonText = document.getElementById("section-button-text");
+
+        const buttonOptions = document.getElementById("button-options");
+
+        const buttonShapeOptions = document.querySelectorAll('input[name="button-shape"]');
+
+        const showButtonIcon = document.getElementById("show-button-icon");
+
+        const buttonIconOptions = document.getElementById("button-icon-options");
+
+        const buttonIconChoices = document.querySelectorAll('input[name="button-icon"]');
+
+        // Tailwind shades, lightest first (used for the hover colour).
+        const shadeOrder = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+
+        // Button icons from Heroicons (MIT licence, heroicons.com).
+        // Each icon follows the button's text colour.
+        const buttonIcons = {
+            "arrow-right": {
+                label: "Right arrow",
+                nudge: "right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3\"/>"
+            },
+            "arrow-right-circle": {
+                label: "Right arrow in a circle",
+                nudge: "right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z\"/>"
+            },
+            "check": {
+                label: "Tick",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m4.5 12.75 6 6 9-13.5\"/>"
+            },
+            "check-circle": {
+                label: "Tick in a circle",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z\"/>"
+            },
+            "shopping-cart": {
+                label: "Shopping cart",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z\"/>"
+            },
+            "envelope": {
+                label: "Envelope",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75\"/>"
+            },
+            "play": {
+                label: "Play",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z\"/>"
+            },
+            "phone": {
+                label: "Phone",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z\"/>"
+            },
+            "calendar": {
+                label: "Calendar",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5\"/>"
+            },
+            "download": {
+                label: "Download",
+                nudge: "",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3\"/>"
+            },
+            "external-link": {
+                label: "External link",
+                nudge: "up-right",
+                svg: "xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25\"/>"
+            }
+        };
+
+        const imageLeft = document.getElementById("image-left");
+
+        const imageFill = document.getElementById("image-fill");
+
+        const imageFormatOptions = document.querySelectorAll('input[name="image-format"]');
+
+        const imageAlt = document.getElementById("image-alt");
+
+        const sectionImage = document.getElementById("section-image");
+
+        const sectionContent = document.querySelector(".form-split-text");
+
+        // Sample images are hosted online, so the same full URLs work
+        // in the preview and in pages saved on students' own computers.
+
+        const appImageFolder = "https://lunevedy.com/v2/assets/img/";
+
+        const exportedImageFolder = "https://lunevedy.com/v2/assets/img/";
+
+        // One entry per format: file name and its width and height.
+
+        const imageFiles = {
+            jpg: { name: "1200x900.jpg", width: 1200, height: 900 },
+            png: { name: "1200x900-trans.png", width: 1448, height: 1086 }
+        };
+
+        const headingSizeOptions = document.querySelectorAll('input[name="heading-size"]');
+
+        const textSizeOptions = document.querySelectorAll('input[name="text-size"]');
+
+        const h2Bold = document.getElementById("h2-bold");
+
+        const h2Italic = document.getElementById("h2-italic");
+
+        const colourTargetButtons = document.querySelectorAll(".colour-target");
+
+        const activeColourDescription = document.getElementById("active-colour-description");
+
+        const paletteGrid = document.getElementById("palette-grid");
+
+        const paletteSpecialGrid = document.getElementById("palette-special-grid");
+
+        const palettePanel = document.getElementById("palette-panel");
+
+        const paletteCloseButton = document.getElementById("palette-close");
+
+        const blockStyles = document.getElementById("block-styles");
+
+        const paletteSwatchStyles = document.getElementById("palette-swatch-styles");
+
+        const copyHtmlButton = document.getElementById("copy-html-button");
+
+        const copyCssButton = document.getElementById("copy-css-button");
+
+        const fallbackHeading = document.getElementById("fallback-heading");
+
+        // Remembers the timers that reset the copy button labels.
+        const feedbackTimers = new Map();
+
+
+
+
+        const copyStatus = document.getElementById("copy-status");
+
+        const fallbackContainer = document.getElementById("fallback-container");
+
+        const fallbackTextarea = document.getElementById("fallback-html");
+
+
+        // Remembers which colour row opened the palette.
+        let paletteOpener = null;
+
+
+        // -----------------------------------------
+        // 2. Tailwind colour palette and presets
+        // -----------------------------------------
+
+        const colourFamilies = [
+            "slate", "gray", "zinc", "neutral", "stone",
+            "red", "orange", "amber", "yellow", "lime",
+            "green", "emerald", "teal", "cyan", "sky",
+            "blue", "indigo", "violet", "purple", "fuchsia",
+            "pink", "rose"
+        ];
+
+        const colourShades = [
+            "50", "100", "200", "300", "400", "500",
+            "600", "700", "800", "900", "950"
+        ];
+
+        const specialColours = ["black", "white"];
+
+        const appearancePresets = {
+            light: { label: "black", fieldBackground: "white", fieldText: "black", fieldBorder: "slate-300", fieldFocus: "blue-600", background: "white", heading: "black", headingHighlight: "blue-600", paragraph: "black", buttonBackground: "slate-900", buttonText: "white", badgeBackground: "black", badgeText: "white" },
+            dark: { label: "white", fieldBackground: "slate-800", fieldText: "white", fieldBorder: "slate-600", fieldFocus: "sky-400", background: "slate-900", heading: "white", headingHighlight: "blue-400", paragraph: "white", buttonBackground: "white", buttonText: "slate-900", badgeBackground: "white", badgeText: "black" }
+        };
+
+
+        // -----------------------------------------
+        // 3. Store all settings in one object
+        // -----------------------------------------
+
+        const settings = {
+
+            badgeEnabled: false,
+
+            badgeShape: "rounded",
+
+            badgeBold: true,
+
+            badgeBackgroundColour: appearancePresets.light.badgeBackground,
+
+            badgeTextColour: appearancePresets.light.badgeText,
+
+            appearance: "light",
+
+            showHeading: showHeading.checked,
+
+
+            fieldBorder: "1",
+
+            fieldCorners: "rounded",
+
+            buttonShape: "rounded",
+
+            buttonStyle: "solid",
+
+            buttonIconEnabled: showButtonIcon.checked,
+
+            buttonIcon: "arrow-right",
+
+            imageLeft: imageLeft.checked,
+
+            imageFill: imageFill.checked,
+
+            imageFormat: "jpg",
+
+            imageAlt: imageAlt.value,
+
+            headingSize: "normal",
+
+            textSize: "normal",
+
+            h2Bold: h2Bold.checked,
+
+            h2Italic: h2Italic.checked,
+
+            highlightLastWord: false,
+
+            highlightWordCount: 1,
+
+            activeColourTarget: "background",
+
+            backgroundColour: appearancePresets.light.background,
+
+            headingColour: appearancePresets.light.heading,
+
+            headingHighlightColour: appearancePresets.light.headingHighlight,
+
+            paragraphColour: appearancePresets.light.paragraph,
+
+            labelColour: appearancePresets.light.label,
+
+            fieldBackgroundColour: appearancePresets.light.fieldBackground,
+
+            fieldTextColour: appearancePresets.light.fieldText,
+
+            fieldBorderColour: appearancePresets.light.fieldBorder,
+
+            fieldFocusColour: appearancePresets.light.fieldFocus,
+
+            buttonBackgroundColour: appearancePresets.light.buttonBackground,
+
+            buttonTextColour: appearancePresets.light.buttonText
+
+        };
+
+
+        // -----------------------------------------
+        // 4. Build the colour palette
+        // -----------------------------------------
+
+        function createPaletteSwatchStyles() {
+
+            const allColours = [];
+
+            colourFamilies.forEach(function(family) {
+                colourShades.forEach(function(shade) {
+                    allColours.push(family + "-" + shade);
+                });
+            });
+
+            allColours.push(...specialColours);
+
+            // One rule per colour, used by swatches and row chips.
+            const rules = allColours.map(function(colour) {
+                return `
+                    .palette-swatch[data-colour="${colour}"],
+                    .colour-chip[data-colour="${colour}"] {
+                        background-color: var(--color-${colour});
+                    }
+                `;
+            });
+
+            paletteSwatchStyles.textContent = rules.join("\n");
+
+        }
+
+
+        function createColourSwatch(colourName) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "palette-swatch";
+
+            button.dataset.colour = colourName;
+
+            button.setAttribute("aria-label", colourName.replace("-", " ") + " colour");
+
+            button.setAttribute("aria-pressed", "false");
+
+            button.title = colourName;
+
+            button.addEventListener("click", function() {
+                selectColour(colourName);
+            });
+
+            return button;
+
+        }
+
+
+        function buildColourPalette() {
+
+            // Shade headings across the top.
+
+            const cornerHeading = document.createElement("span");
+
+            cornerHeading.className = "palette-column-heading";
+
+            cornerHeading.textContent = "Colour";
+
+            paletteGrid.appendChild(cornerHeading);
+
+            colourShades.forEach(function(shade) {
+
+                const heading = document.createElement("span");
+
+                heading.className = "palette-column-heading";
+
+                heading.textContent = shade;
+
+                paletteGrid.appendChild(heading);
+
+            });
+
+            // One row per colour family.
+
+            colourFamilies.forEach(function(family) {
+
+                const rowHeading = document.createElement("span");
+
+                rowHeading.className = "palette-row-heading";
+
+                rowHeading.textContent = family.charAt(0).toUpperCase() + family.slice(1);
+
+                paletteGrid.appendChild(rowHeading);
+
+                colourShades.forEach(function(shade) {
+                    paletteGrid.appendChild(createColourSwatch(family + "-" + shade));
+                });
+
+            });
+
+            // Black and white on their own.
+
+            const specialHeading = document.createElement("span");
+
+            specialHeading.className = "palette-row-heading";
+
+            specialHeading.textContent = "Colour";
+
+            paletteSpecialGrid.appendChild(specialHeading);
+
+            specialColours.forEach(function(colourName) {
+                paletteSpecialGrid.appendChild(createColourSwatch(colourName));
+            });
+
+        }
+
+
+        // -----------------------------------------
+        // 5. Colours
+        // -----------------------------------------
+
+        function getTargetColour(target) {
+
+            const colourForTarget = {
+                background: settings.backgroundColour,
+                heading: settings.headingColour,
+                headingHighlight: settings.headingHighlightColour,
+                paragraph: settings.paragraphColour,
+                label: settings.labelColour,
+                fieldBackground: settings.fieldBackgroundColour,
+                fieldText: settings.fieldTextColour,
+                fieldBorder: settings.fieldBorderColour,
+                fieldFocus: settings.fieldFocusColour,
+                buttonBackground: settings.buttonBackgroundColour,
+                buttonText: settings.buttonTextColour,
+                badgeBackground: settings.badgeBackgroundColour,
+                badgeText: settings.badgeTextColour
+            };
+
+            return colourForTarget[target];
+
+        }
+
+
+        function getActiveColour() {
+
+            return getTargetColour(settings.activeColourTarget);
+
+        }
+
+
+        function updateColourStyles() {
+
+            // Colours are Tailwind classes on the block's elements.
+
+            applyBlockClasses();
+
+        }
+
+
+        function getHoverColour(colour) {
+
+            // One shade lighter for hover. The lightest shades (and white)
+            // have nothing lighter, so they go one shade darker instead.
+
+            if (colour === "white") {
+                return "slate-200";
+            }
+
+            if (colour === "black") {
+                return "slate-800";
+            }
+
+            const match = colour.match(/^([a-z]+)-(\d+)$/);
+
+            if (!match) {
+                return colour;
+            }
+
+            const index = shadeOrder.indexOf(match[2]);
+
+            return match[1] + "-" + shadeOrder[index > 0 ? index - 1 : 1];
+
+        }
+
+
+        function getButtonIcon() {
+
+            // The icon the button shows, or "none".
+
+            return settings.buttonIconEnabled ? settings.buttonIcon : "none";
+
+        }
+
+
+        function getIconSVG(name) {
+
+            // The full SVG for an icon, with its nudge class if it has one.
+
+            const icon = buttonIcons[name];
+
+            const nudgeClass = icon.nudge ? " form-split-icon-nudge-" + icon.nudge : "";
+
+            return `<svg class="form-split-button-icon${nudgeClass}" ${icon.svg}</svg>`;
+
+        }
+
+
+        function setPreviewIcon(name) {
+
+            // Only change the icon when it differs, so hover effects aren't interrupted.
+
+            if (sectionButton.dataset.icon === name) {
+                return;
+            }
+
+            sectionButton.dataset.icon = name;
+
+            const oldIcon = sectionButton.querySelector(".form-split-button-icon");
+
+            if (oldIcon) {
+                oldIcon.remove();
+            }
+
+            if (name !== "none") {
+                sectionButton.insertAdjacentHTML("beforeend", getIconSVG(name));
+            }
+
+        }
+
+
+        function getBlockClasses() {
+
+            // Every choice becomes a Tailwind class (or the form-split-reverse
+            // block class) in the HTML, so two form-split blocks can differ.
+
+            const headingSizes = {
+                normal: "",
+                large: "text-4xl md:text-5xl",
+                xlarge: "text-5xl md:text-6xl"
+            };
+
+            const textSizes = {
+                normal: "",
+                large: "text-xl",
+                xlarge: "text-2xl"
+            };
+
+            const join = function(list) {
+                return list.filter(Boolean).join(" ");
+            };
+
+            return {
+                badge: join([
+                    "form-split-badge",
+                    { rectangle: "", rounded: "rounded-md", pill: "rounded-full" }[settings.badgeShape],
+                    settings.badgeBold ? "font-bold" : "",
+                    "bg-" + settings.badgeBackgroundColour,
+                    "text-" + settings.badgeTextColour
+                ]),
+                section: join(["form-split", settings.imageLeft ? "form-split-reverse" : "", settings.imageFill ? "form-split-fill" : "", "bg-" + settings.backgroundColour]),
+                heading: join(["text-" + settings.headingColour, settings.h2Bold ? "font-bold" : "", settings.h2Italic ? "italic" : "", headingSizes[settings.headingSize]]),
+                paragraph: join(["text-" + settings.paragraphColour, textSizes[settings.textSize]]),
+                label: "text-" + settings.labelColour,
+                field: join([
+                    "form-split-field",
+                    settings.fieldBorder === "2" ? "border-2" : "border",
+                    settings.fieldCorners === "rounded" ? "rounded-lg" : "",
+                    "bg-" + settings.fieldBackgroundColour,
+                    "text-" + settings.fieldTextColour,
+                    "border-" + settings.fieldBorderColour,
+                    "focus:outline-" + settings.fieldFocusColour
+                ]),
+                image: "form-split-image",
+                button: join([
+                    "form-split-button",
+                    { rectangle: "", rounded: "rounded-lg", pill: "rounded-full" }[settings.buttonShape],
+                    // Solid: filled background. Outline: transparent background,
+                    // with the border and text in the button colour.
+                    ...(settings.buttonStyle === "outline"
+                        ? [
+                            "bg-transparent",
+                            "border-" + settings.buttonBackgroundColour,
+                            "text-" + settings.buttonBackgroundColour,
+                            "hover:border-" + getHoverColour(settings.buttonBackgroundColour),
+                            "hover:text-" + getHoverColour(settings.buttonBackgroundColour)
+                        ]
+                        : [
+                            "bg-" + settings.buttonBackgroundColour,
+                            "text-" + settings.buttonTextColour,
+                            "hover:bg-" + getHoverColour(settings.buttonBackgroundColour)
+                        ])
+                ])
+            };
+
+        }
+
+
+        function applyBlockClasses() {
+
+            // The preview uses exactly the classes that Copy HTML exports.
+
+            const classes = getBlockClasses();
+
+            sectionPreview.className = classes.section;
+
+            sectionHeading.className = classes.heading;
+
+            updateHeadingHighlight();
+
+            sectionBadge.className = classes.badge;
+
+            sectionBadge.hidden = !settings.badgeEnabled;
+
+            badgeOptions.hidden = !settings.badgeEnabled;
+
+            sectionParagraph.className = classes.paragraph;
+
+            formLabels.forEach(function(label) {
+                label.className = classes.label;
+            });
+
+            formFields.forEach(function(field) {
+                field.className = classes.field;
+            });
+
+            sectionImage.className = classes.image;
+
+            // Send button
+
+            sectionButton.className = classes.button;
+
+            buttonIconOptions.hidden = !settings.buttonIconEnabled;
+
+            setPreviewIcon(getButtonIcon());
+
+            // Outline buttons have one colour (border and text), so the
+            // background row becomes "Button colour" and the text row hides.
+
+            const buttonColourRow = document.querySelector('.colour-target[data-target="buttonBackground"]');
+
+            buttonColourRow.querySelector("span").textContent =
+                settings.buttonStyle === "outline" ? "Button colour" : "Button background";
+
+            document.querySelector('.colour-target[data-target="buttonText"]').hidden =
+                settings.buttonStyle === "outline";
+        }
+
+
+        function updateColourTargetButtons() {
+
+            colourTargetButtons.forEach(function(button) {
+
+                const target = button.dataset.target;
+
+                const isActive = target === settings.activeColourTarget;
+
+                const targetColour = getTargetColour(target);
+
+                button.setAttribute("aria-pressed", String(isActive));
+
+                button.disabled = isTargetDisabled(target);
+
+                // The H2 highlight row only when highlighting is on.
+
+                if (target === "headingHighlight") {
+                    button.hidden = !settings.highlightLastWord;
+                }
+
+                // Show each target's current colour in its row.
+
+                button.querySelector(".colour-chip").dataset.colour = targetColour;
+
+                button.querySelector(".colour-target-name").textContent = targetColour;
+
+                // Mark the row whose palette is open.
+
+                button.setAttribute("aria-expanded", String(isActive && !palettePanel.hidden));
+
+            });
+
+            const targetLabels = {
+                background: "Background colour: ",
+                heading: "H2 colour: ",
+                headingHighlight: "H2 highlight colour: ",
+                paragraph: "Paragraph colour: ",
+                label: "Label colour: ",
+                fieldBackground: "Field background: ",
+                fieldText: "Field text: ",
+                fieldBorder: "Field border: ",
+                fieldFocus: "Focus outline: ",
+                buttonBackground: "Button background: ",
+                buttonText: "Button text: ",
+                badgeBackground: "Badge background: ",
+            badgeText: "Badge text: "
+            };
+
+            activeColourDescription.textContent =
+                targetLabels[settings.activeColourTarget] + getActiveColour();
+
+        }
+
+
+        function updateSelectedSwatch() {
+
+            const selectedColour = getActiveColour();
+
+            document.querySelectorAll(".palette-swatch").forEach(function(swatch) {
+                swatch.setAttribute("aria-pressed", String(swatch.dataset.colour === selectedColour));
+            });
+
+        }
+
+
+        function isTargetDisabled(target) {
+
+            if (target === "headingHighlight") {
+                return !settings.highlightLastWord || isTargetDisabled("heading");
+            }
+
+            // Badge colours only while the badge is shown.
+
+            if (target === "badgeBackground" || target === "badgeText") {
+                return !settings.badgeEnabled;
+            }
+
+            // H2 colours are unavailable while the heading is switched off.
+
+            if (target === "heading") {
+                return !settings.showHeading;
+            }
+
+            if (target === "buttonText") {
+                return settings.buttonStyle === "outline";
+            }
+
+            return false;
+
+        }
+
+
+        function selectColourTarget(target) {
+
+            if (isTargetDisabled(target)) {
+                return;
+            }
+
+            settings.activeColourTarget = target;
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+        }
+
+
+        function selectColour(colourName) {
+
+            // Which setting each colour row changes.
+
+            const settingForTarget = {
+                background: "backgroundColour",
+                heading: "headingColour",
+                headingHighlight: "headingHighlightColour",
+                paragraph: "paragraphColour",
+                label: "labelColour",
+                fieldBackground: "fieldBackgroundColour",
+                fieldText: "fieldTextColour",
+                fieldBorder: "fieldBorderColour",
+                fieldFocus: "fieldFocusColour",
+                buttonBackground: "buttonBackgroundColour",
+                buttonText: "buttonTextColour",
+                badgeBackground: "badgeBackgroundColour",
+                badgeText: "badgeTextColour"
+            };
+
+            settings[settingForTarget[settings.activeColourTarget]] = colourName;
+
+            updateColourStyles();
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        function handleAppearanceChange(event) {
+
+            // Light or Dark resets all the colours.
+
+            settings.appearance = event.target.value;
+
+            const preset = appearancePresets[settings.appearance];
+
+            settings.backgroundColour = preset.background;
+
+            settings.headingColour = preset.heading;
+
+            settings.headingHighlightColour = preset.headingHighlight;
+
+            settings.paragraphColour = preset.paragraph;
+
+            settings.labelColour = preset.label;
+
+            settings.fieldBackgroundColour = preset.fieldBackground;
+
+            settings.fieldTextColour = preset.fieldText;
+
+            settings.fieldBorderColour = preset.fieldBorder;
+
+            settings.fieldFocusColour = preset.fieldFocus;
+
+            settings.badgeBackgroundColour = preset.badgeBackground;
+
+            settings.badgeTextColour = preset.badgeText;
+
+            settings.buttonBackgroundColour = preset.buttonBackground;
+
+            settings.buttonTextColour = preset.buttonText;
+
+            updateColourStyles();
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        // -----------------------------------------
+        // 6. Layout and H2 effects
+        // -----------------------------------------
+
+        function updateSection() {
+
+            settings.highlightLastWord = h2Highlight.checked;
+
+            settings.highlightWordCount = Number(
+                document.querySelector('input[name="h2-highlight-words"]:checked').value
+            );
+
+            h2HighlightOptions.hidden = !settings.highlightLastWord;
+
+            if (!settings.highlightLastWord && settings.activeColourTarget === "headingHighlight") {
+                settings.activeColourTarget = "heading";
+            }
+
+            settings.showHeading = showHeading.checked;
+
+            settings.badgeEnabled = showBadge.checked;
+
+            settings.buttonIconEnabled = showButtonIcon.checked;
+
+            settings.imageLeft = imageLeft.checked;
+
+            settings.imageFill = imageFill.checked;
+
+
+            settings.h2Bold = h2Bold.checked;
+
+            settings.h2Italic = h2Italic.checked;
+
+
+            applyBlockClasses();
+
+            // Hide the heading without deleting it, so its text returns.
+            // Disable its controls meanwhile; their settings are kept.
+
+            sectionHeading.hidden = !settings.showHeading;
+
+            h2Effects.disabled = !settings.showHeading;
+
+            headingSizeOptions.forEach(function(option) {
+                option.disabled = !settings.showHeading;
+            });
+
+            updateImage();
+
+            // If a switched-off colour row was selected, switch to Background.
+
+            if (isTargetDisabled(settings.activeColourTarget)) {
+                settings.activeColourTarget = "background";
+            }
+
+            updateColourTargetButtons();
+
+            updateSelectedSwatch();
+
+            updateFallbackHTML();
+
+        }
+
+
+        function updateImage() {
+
+            // Swap the image file and keep its size attributes accurate.
+
+            const imageFile = imageFiles[settings.imageFormat];
+
+            sectionImage.src = appImageFolder + imageFile.name;
+
+            sectionImage.width = imageFile.width;
+
+            sectionImage.height = imageFile.height;
+
+            sectionImage.alt = settings.imageAlt;
+        }
+
+
+        function handleImageFormatChange(event) {
+
+            settings.imageFormat = event.target.value;
+
+            updateImage();
+
+            updateFallbackHTML();
+
+        }
+
+
+        function handleImageAltInput() {
+
+            settings.imageAlt = imageAlt.value;
+
+            updateImage();
+
+            updateFallbackHTML();
+
+        }
+
+
+        function handleHeadingSizeChange(event) {
+
+            settings.headingSize = event.target.value;
+
+            updateSection();
+
+        }
+
+
+        function handleTextSizeChange(event) {
+
+            settings.textSize = event.target.value;
+
+            updateSection();
+
+        }
+
+
+        // -----------------------------------------
+        // 7. Keep edited text plain
+        // -----------------------------------------
+
+        function handlePlainTextPaste(event) {
+
+            event.preventDefault();
+
+            const pastedText = event.clipboardData.getData("text/plain");
+
+            const selection = window.getSelection();
+
+            if (!selection || selection.rangeCount === 0) {
+                return;
+            }
+
+            const range = selection.getRangeAt(0);
+
+            // Insert a text node instead of pasted HTML.
+
+            range.deleteContents();
+
+            const textNode = document.createTextNode(pastedText);
+
+            range.insertNode(textNode);
+
+            range.setStartAfter(textNode);
+
+            range.collapse(true);
+
+            selection.removeAllRanges();
+
+            selection.addRange(range);
+
+            event.currentTarget.dispatchEvent(new Event("input", { bubbles: true }));
+
+        }
+
+
+        // -----------------------------------------
+        // H2 highlight: the last word(s) of the H2 in a coloured span
+        // -----------------------------------------
+
+        // The last word(s) of a line of the H2: everything before them,
+        // the words (with any punctuation between them), then any
+        // punctuation at the end. A word is letters and numbers, with
+        // ' or - inside. Short lines highlight as many words as they have.
+
+        function getLastWordsMatch(line) {
+
+            const word = "[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*";
+
+            for (let count = settings.highlightWordCount; count >= 1; count--) {
+                const words = word + ("[^\\p{L}\\p{N}\\n]+" + word).repeat(count - 1);
+                const match = line.match(
+                    new RegExp("^([\\s\\S]*?)(" + words + ")([^\\p{L}\\p{N}]*)$", "u")
+                );
+
+                if (match) {
+                    return match;
+                }
+            }
+
+            return null;
+
+        }
+
+
+        // Position in the H2's text (letters, spaces and line breaks).
+        function getHeadingTextOffset(node, offset) {
+
+            const range = document.createRange();
+            range.selectNodeContents(sectionHeading);
+            range.setEnd(node, offset);
+
+            return range.toString().length;
+
+        }
+
+
+        // Start and end of the last word(s), as positions in the H2's text.
+        function findLastWord() {
+
+            const walker = document.createTreeWalker(sectionHeading, NodeFilter.SHOW_TEXT);
+            let position = 0;
+            let found = null;
+
+            while (walker.nextNode()) {
+                const text = walker.currentNode.textContent;
+
+                // Only the last line with words in it counts.
+                const lines = text.split("\n");
+                let lineStart = text.length;
+
+                for (let i = lines.length - 1; i >= 0; i--) {
+                    lineStart -= lines[i].length;
+
+                    if (/[\p{L}\p{N}]/u.test(lines[i])) {
+                        break;
+                    }
+
+                    lineStart -= 1;
+                }
+
+                const match = lineStart >= 0 && getLastWordsMatch(text.slice(lineStart).split("\n")[0]);
+
+                if (match) {
+                    const start = position + lineStart + match[1].length;
+                    found = { start: start, end: start + match[2].length };
+                }
+
+                position += text.length;
+            }
+
+            return found;
+
+        }
+
+
+        // Put the cursor back at a position in the H2's text.
+        function setHeadingCaret(offset) {
+
+            const walker = document.createTreeWalker(sectionHeading, NodeFilter.SHOW_TEXT);
+            let position = 0;
+
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+
+                // A cursor at the very end goes after everything,
+                // including any line break.
+                if (offset < position + node.textContent.length) {
+                    window.getSelection().collapse(node, offset - position);
+                    return;
+                }
+
+                position += node.textContent.length;
+            }
+
+            window.getSelection().collapse(sectionHeading, sectionHeading.childNodes.length);
+
+        }
+
+
+        // Wrap the H2's last word(s) in a coloured span in the preview.
+        // It runs after every edit too, so the highlight follows the
+        // last word(s) as you type; the cursor is put back where it was.
+
+        function updateHeadingHighlight() {
+
+            // Remember the cursor while the H2 is being edited.
+
+            const selection = window.getSelection();
+            let caret = null;
+
+            if (
+                document.activeElement === sectionHeading &&
+                selection.rangeCount &&
+                sectionHeading.contains(selection.focusNode)
+            ) {
+                caret = getHeadingTextOffset(selection.focusNode, selection.focusOffset);
+            }
+
+            // Start again from plain text.
+
+            sectionHeading.querySelectorAll(".section-h2-highlight").forEach(function(span) {
+                span.replaceWith(document.createTextNode(span.textContent));
+            });
+
+            sectionHeading.normalize();
+
+            const word = settings.highlightLastWord ? findLastWord() : null;
+
+            if (word) {
+                const walker = document.createTreeWalker(sectionHeading, NodeFilter.SHOW_TEXT);
+                let position = 0;
+
+                while (walker.nextNode()) {
+                    const node = walker.currentNode;
+
+                    if (word.start < position + node.textContent.length) {
+                        const wordText = node.splitText(word.start - position);
+                        wordText.splitText(word.end - word.start);
+
+                        const span = document.createElement("span");
+                        span.className = "section-h2-highlight text-" + getHeadingHighlightColour();
+                        wordText.replaceWith(span);
+                        span.append(wordText);
+                        break;
+                    }
+
+                    position += node.textContent.length;
+                }
+            }
+
+            if (caret !== null) {
+                setHeadingCaret(caret);
+            }
+
+        }
+
+
+        // Exported H2 line with its last word(s) in a coloured span.
+
+        function highlightLastWord(line) {
+
+            const match = getLastWordsMatch(line);
+
+            if (!match) {
+                return escapeHTML(line);
+            }
+
+            return escapeHTML(match[1]) +
+                `<span class="text-${getHeadingHighlightColour()}">${escapeHTML(match[2])}</span>` +
+                escapeHTML(match[3]);
+
+        }
+
+
+        function getHeadingHighlightColour() {
+
+            return settings.headingHighlightColour;
+
+        }
+
+
+        // Each line break in the H2 becomes a <br> that only works on
+        // md screens and wider; on phones the heading wraps naturally
+        // (the space before it keeps the words apart). With highlighting
+        // on, the last word(s) go in a coloured span.
+        function getHeadingWithBreaks(heading) {
+
+            const lines = heading.innerText
+                .split("\n")
+                .map((line) => line.trim())
+                .filter((line) => line !== "");
+
+            return lines
+                .map((line, index) =>
+                    settings.highlightLastWord && index === lines.length - 1
+                        ? highlightLastWord(line)
+                        : escapeHTML(line)
+                )
+                .join(' <br class="max-md:hidden">');
+
+        }
+
+
+        function preventLineBreak(event) {
+
+            // Each heading and paragraph stays a single block of text.
+            // In the H2 only, Shift+Enter adds a line break (<br>).
+
+            if (event.key === "Enter") {
+                event.preventDefault();
+
+                if (event.shiftKey && event.currentTarget === sectionHeading) {
+                    document.execCommand("insertLineBreak");
+                }
+            }
+
+        }
+
+
+        function escapeHTML(text) {
+
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+
+        }
+
+
+        // -----------------------------------------
+        // 8. Generate the block HTML
+        // -----------------------------------------
+
+        function generateHTML() {
+
+            // The block only: paste it into your page. Its CSS comes from Copy CSS.
+
+            const classes = getBlockClasses();
+
+            const badgeHTML = settings.badgeEnabled
+                ? `
+            <span class="${classes.badge}">${escapeHTML(sectionBadge.innerText.trim())}</span>`
+                : "";
+
+            const headingHTML = settings.showHeading
+                ? `
+            <h2 class="${classes.heading}">${getHeadingWithBreaks(sectionHeading)}</h2>`
+                : "";
+
+            const imageFile = imageFiles[settings.imageFormat];
+
+            const imageHTML = `
+            <img class="${classes.image}" src="${exportedImageFolder}${imageFile.name}" alt="${escapeHTML(settings.imageAlt.trim())}" loading="lazy" decoding="async">`;
+
+            const paragraphHTML = `
+            <p class="${classes.paragraph}">${escapeHTML(sectionParagraph.innerText.trim())}</p>`;
+
+            // The form. Replace your-form-id with the ID Formspree gives you.
+
+            const labelText = function(id) {
+                return escapeHTML(document.getElementById(id).innerText.trim());
+            };
+
+            const buttonText = escapeHTML(sectionButtonText.innerText.trim());
+
+            const iconName = getButtonIcon();
+
+            const buttonInner = iconName === "none"
+                ? `<span>${buttonText}</span>`
+                : `<span>${buttonText}</span>
+                        ${getIconSVG(iconName)}`;
+
+            const formHTML = `
+            <form id="email-form" method="post" action="https://formspree.io/f/your-form-id" class="form-split-form">
+                <div class="form-split-row">
+                    <label for="full_name" class="${classes.label}">${labelText("label-name")}</label>
+                    <input type="text" name="full_name" id="full_name" autocomplete="name" required class="${classes.field}">
+                </div>
+                <div class="form-split-row">
+                    <label for="email_address" class="${classes.label}">${labelText("label-email")}</label>
+                    <input type="email" name="email_address" id="email_address" autocomplete="email" required class="${classes.field}">
+                </div>
+                <div class="form-split-row">
+                    <label for="form_message" class="${classes.label}">${labelText("label-message")}</label>
+                    <textarea name="form_message" id="form_message" rows="3" required class="${classes.field}"></textarea>
+                </div>
+                <div class="form-split-footer">
+                    <button type="submit" class="${classes.button}">
+                        ${buttonInner}
+                    </button>
+                </div>
+            </form>`;
+
+            return `<!-- Form section -->
+<section class="${classes.section}">
+    <div class="form-split-grid">
+
+        <div class="form-split-text">${badgeHTML}${headingHTML}${paragraphHTML}${formHTML}
+        </div>
+
+        <div class="form-split-media">${imageHTML}
+        </div>
+
+    </div>
+</section>
+`;
+
+        }
+
+
+        function updateFallbackHTML() {
+
+            // Keep the manual-copy box up to date with the latest settings.
+
+            fallbackTextarea.value = getCopyDetails(fallbackKind).text;
+
+        }
+
+
+        // -----------------------------------------
+        // 9. Pop-out palette panel
+        // -----------------------------------------
+
+        function openPalettePanel(button) {
+
+            palettePanel.hidden = false;
+
+            paletteOpener = button;
+
+            updateColourTargetButtons();
+
+            // Start keyboard users on the selected swatch.
+
+            const selectedSwatch =
+                palettePanel.querySelector('.palette-swatch[aria-pressed="true"]') ||
+                palettePanel.querySelector(".palette-swatch");
+
+            selectedSwatch.focus();
+
+        }
+
+
+        function closePalettePanel(returnFocus) {
+
+            if (palettePanel.hidden) {
+                return;
+            }
+
+            palettePanel.hidden = true;
+
+            updateColourTargetButtons();
+
+            if (returnFocus && paletteOpener) {
+                paletteOpener.focus();
+            }
+
+        }
+
+
+        function handleColourTargetClick(event) {
+
+            const button = event.currentTarget;
+
+            const target = button.dataset.target;
+
+            // Clicking the open row again closes the palette.
+
+            if (!palettePanel.hidden && settings.activeColourTarget === target) {
+                closePalettePanel(true);
+                return;
+            }
+
+            selectColourTarget(target);
+
+            openPalettePanel(button);
+
+        }
+
+
+        function handleOutsideClick(event) {
+
+            if (
+                !palettePanel.hidden &&
+                !palettePanel.contains(event.target) &&
+                !event.target.closest(".colour-target")
+            ) {
+                closePalettePanel(false);
+            }
+
+        }
+
+
+        function handleEscapeKey(event) {
+
+            if (event.key === "Escape") {
+                closePalettePanel(true);
+            }
+
+        }
+
+
+        // -----------------------------------------
+        // 10. Copy HTML to the clipboard
+        // -----------------------------------------
+
+        // Which text the manual-copy box shows if copying is unavailable.
+        let fallbackKind = "html";
+
+
+        function getCopyDetails(kind) {
+
+            // What each copy button copies, and what to tell the student.
+
+            if (kind === "css") {
+                return {
+                    button: copyCssButton,
+                    text: generateCSS(),
+                    success: "CSS copied—paste it into the <style> element in your page’s <head>. You only need it once per block type.",
+                    fallbackLabel: "Your block CSS – select and copy manually"
+                };
+            }
+
+            return {
+                button: copyHtmlButton,
+                text: generateHTML(),
+                success: "HTML copied—paste it into your page in VS Code.",
+                fallbackLabel: "Your block HTML – select and copy manually"
+            };
+
+        }
+
+
+        function showCopiedFeedback(button) {
+
+            const label = button.querySelector(".button-label");
+
+            if (!button.dataset.label) {
+                button.dataset.label = label.textContent;
+            }
+
+            button.classList.add("action-success");
+
+            label.textContent = "Copied!";
+
+            button.querySelector(".idle-icon").hidden = true;
+
+            button.querySelector(".done-icon").hidden = false;
+
+            clearTimeout(feedbackTimers.get(button));
+
+            // Return the button to normal after two seconds.
+
+            feedbackTimers.set(button, setTimeout(function() {
+
+                button.classList.remove("action-success");
+
+                label.textContent = button.dataset.label;
+
+                button.querySelector(".idle-icon").hidden = false;
+
+                button.querySelector(".done-icon").hidden = true;
+
+            }, 2000));
+
+        }
+
+
+        async function copyToClipboard(kind) {
+
+            const details = getCopyDetails(kind);
+
+            copyStatus.textContent = "";
+
+            try {
+
+                if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                    throw new Error("Clipboard API unavailable");
+                }
+
+                await navigator.clipboard.writeText(details.text);
+
+                // Only report success after copying succeeds.
+
+                copyStatus.textContent = details.success;
+
+                fallbackContainer.hidden = true;
+
+                showCopiedFeedback(details.button);
+
+            } catch (error) {
+
+                // Offer a manual-copy alternative.
+
+                fallbackKind = kind;
+
+                fallbackHeading.textContent = details.fallbackLabel;
+
+                fallbackTextarea.value = details.text;
+
+                fallbackContainer.hidden = false;
+
+                copyStatus.textContent =
+                    "Automatic copying is unavailable. Select and copy the text below.";
+
+                fallbackTextarea.focus();
+
+                fallbackTextarea.select();
+
+            }
+
+        }
+
+
+        function generateCSS() {
+
+            // The block's structural CSS, the same for every block of this type.
+            // Remove the shared indentation so it pastes neatly anywhere.
+
+            const lines = blockStyles.textContent.replace(/^\s*\n/, "").replace(/\s+$/, "").split("\n");
+
+            const indent = Math.min(...lines.filter(function(line) {
+                return line.trim() !== "";
+            }).map(function(line) {
+                return line.match(/^ */)[0].length;
+            }));
+
+            return "/* ===== Form section ===== */\n\n" + lines.map(function(line) {
+                return line.slice(indent);
+            }).join("\n") + "\n";
+
+        }
+
+
+        // -----------------------------------------
+        // 11. Event listeners
+        // -----------------------------------------
+
+        appearanceOptions.forEach(function(option) {
+            option.addEventListener("change", handleAppearanceChange);
+        });
+
+        showHeading.addEventListener("change", updateSection);
+
+
+        showBadge.addEventListener("change", updateSection);
+
+        document.querySelectorAll('input[name="badge-shape"]').forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.badgeShape = event.target.value;
+                updateSection();
+            });
+        });
+
+        document.querySelectorAll('input[name="badge-weight"]').forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.badgeBold = event.target.value === "bold";
+                updateSection();
+            });
+        });
+
+        imageLeft.addEventListener("change", updateSection);
+
+        imageFill.addEventListener("change", updateSection);
+
+        imageFormatOptions.forEach(function(option) {
+            option.addEventListener("change", handleImageFormatChange);
+        });
+
+        imageAlt.addEventListener("input", handleImageAltInput);
+
+        headingSizeOptions.forEach(function(option) {
+            option.addEventListener("change", handleHeadingSizeChange);
+        });
+
+        textSizeOptions.forEach(function(option) {
+            option.addEventListener("change", handleTextSizeChange);
+        });
+
+        h2Bold.addEventListener("change", updateSection);
+
+        h2Italic.addEventListener("change", updateSection);
+
+        colourTargetButtons.forEach(function(button) {
+            button.addEventListener("click", handleColourTargetClick);
+        });
+
+        paletteCloseButton.addEventListener("click", function() {
+            closePalettePanel(true);
+        });
+
+        document.addEventListener("pointerdown", handleOutsideClick);
+
+        document.addEventListener("keydown", handleEscapeKey);
+
+        fieldBorderOptions.forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.fieldBorder = event.target.value;
+                updateSection();
+            });
+        });
+
+        fieldCornerOptions.forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.fieldCorners = event.target.value;
+                updateSection();
+            });
+        });
+
+        showButtonIcon.addEventListener("change", updateSection);
+
+        document.querySelectorAll('input[name="button-style"]').forEach(function(option) {
+
+            option.addEventListener("change", function(event) {
+
+                settings.buttonStyle = event.target.value;
+
+                updateSection();
+
+            });
+
+        });
+
+        buttonShapeOptions.forEach(function(option) {
+
+            option.addEventListener("change", function(event) {
+
+                settings.buttonShape = event.target.value;
+
+                updateSection();
+
+            });
+
+        });
+
+        buttonIconChoices.forEach(function(option) {
+
+            option.addEventListener("change", function(event) {
+
+                settings.buttonIcon = event.target.value;
+
+                updateSection();
+
+            });
+
+        });
+
+        [sectionBadge, sectionHeading, sectionParagraph, ...formLabels, sectionButtonText].forEach(function(element) {
+
+            element.addEventListener("paste", handlePlainTextPaste);
+
+            element.addEventListener("keydown", preventLineBreak);
+
+            element.addEventListener("input", updateFallbackHTML);
+
+        });
+
+        h2Highlight.addEventListener("change", updateSection);
+
+        h2HighlightWordOptions.forEach(function(option) {
+            option.addEventListener("change", updateSection);
+        });
+
+        // Move the highlight to the last word(s) as the H2 is edited.
+        sectionHeading.addEventListener("input", updateHeadingHighlight);
+
+        copyHtmlButton.addEventListener("click", function() {
+            copyToClipboard("html");
+        });
+
+        copyCssButton.addEventListener("click", function() {
+            copyToClipboard("css");
+        });
+
+
+        // -----------------------------------------
+        // 12. Initialise the application
+        // -----------------------------------------
+
+        createPaletteSwatchStyles();
+
+        buildColourPalette();
+
+        updateColourStyles();
+
+        updateColourTargetButtons();
+
+        updateSelectedSwatch();
+
+        updateSection();
+
+    </script>
+
+</body>
+</html>
