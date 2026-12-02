@@ -18,13 +18,14 @@
         @layer components {
 
             .one-col {
-                @apply w-full px-6 py-16 md:px-12 md:py-24;
+                @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
             }
 
-            /* Single column, at most 112ch wide (about 1270px, measured
-               at 18px text) from the md breakpoint. */
+            /* Single column with a maximum width from md up.
+               text-lg sets the size of 1ch for the max widths
+               (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
             .one-col-content {
-                @apply mx-auto w-full text-lg md:max-w-[112ch];
+                @apply mx-auto w-full text-lg md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
             }
 
             .one-col-centre {
@@ -32,15 +33,33 @@
             }
 
             .one-col h2 {
-                @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
+                @apply font-light tracking-tight;
+                @apply text-4xl md:text-5xl xl:text-6xl;
+                @apply leading-12 md:leading-tight;
                 overflow-wrap: anywhere;
                 white-space: pre-wrap;
             }
 
+            /* Larger heading: add one-col-large */
+            .one-col h2.one-col-large {
+                @apply text-5xl md:text-6xl xl:text-7xl;
+                @apply leading-13 md:leading-16 xl:leading-20;
+            }
+
             .one-col p {
-                @apply mt-5 text-xl leading-relaxed md:text-2xl;
+                @apply mt-5 leading-relaxed;
+                @apply text-lg md:text-xl xl:text-2xl;
                 overflow-wrap: anywhere;
                 white-space: pre-wrap;
+            }
+
+            /* Larger paragraphs: add one-col-large or one-col-x-large */
+            .one-col p.one-col-large {
+                @apply leading-normal text-xl md:text-2xl xl:text-3xl;
+            }
+
+            .one-col p.one-col-x-large {
+                @apply leading-snug text-2xl md:text-3xl xl:text-4xl;
             }
 
             .one-col h2 + p {
@@ -802,6 +821,26 @@
 
                     <div class="size-control">
 
+                        <span id="image-position-label" class="size-control-label">Position</span>
+
+                        <div class="segmented" role="radiogroup" aria-labelledby="image-position-label">
+
+                            <label class="segmented-option">
+                                <input type="radio" name="image-position" value="above" class="sr-only" checked>
+                                <span>Above text</span>
+                            </label>
+
+                            <label class="segmented-option">
+                                <input type="radio" name="image-position" value="below" class="sr-only">
+                                <span>Below paragraph 1</span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="size-control">
+
                         <span id="image-format-label" class="size-control-label">Format (1920 × 1080)</span>
 
                         <div class="segmented" role="radiogroup" aria-labelledby="image-format-label">
@@ -865,7 +904,7 @@
 
                     <span id="text-size-label" class="size-control-label">Paragraphs</span>
 
-                    <div class="segmented" role="radiogroup" aria-labelledby="text-size-label">
+                    <div class="segmented segmented-3" role="radiogroup" aria-labelledby="text-size-label">
 
                         <label class="segmented-option">
                             <input type="radio" name="text-size" value="normal" class="sr-only" checked>
@@ -875,6 +914,11 @@
                         <label class="segmented-option">
                             <input type="radio" name="text-size" value="large" class="sr-only">
                             <span>Large</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="text-size" value="xlarge" class="sr-only">
+                            <span>X-large</span>
                         </label>
 
                     </div>
@@ -1634,7 +1678,7 @@
                                 aria-label="Edit paragraph 1"
                                 aria-multiline="false"
                                 spellcheck="false"
-                            >Leverage <a href="#" class="one-col-link text-blue-700 hover:text-blue-900">agile frameworks</a> to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway heading towards a streamlined cloud solution. User-generated content in real-time will have multiple touchpoints.</p>
+                            >Leverage <a href="#" class="one-col-link text-blue-700 hover:text-blue-900">agile frameworks</a> to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway.</p>
 
                             <p
                                 id="section-paragraph-2"
@@ -1644,7 +1688,7 @@
                                 aria-multiline="false"
                                 spellcheck="false"
                                 hidden
-                            >Leverage agile frameworks to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway heading towards a streamlined cloud solution. User-generated content in real-time will have multiple touchpoints.</p>
+                            >Leverage agile frameworks to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway.</p>
 
                             <p
                                 id="section-paragraph-3"
@@ -1654,7 +1698,7 @@
                                 aria-multiline="false"
                                 spellcheck="false"
                                 hidden
-                            >Leverage agile frameworks to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway heading towards a streamlined cloud solution. User-generated content in real-time will have multiple touchpoints.</p>
+                            >Leverage agile frameworks to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway.</p>
 
                             <p
                                 id="section-paragraph-4"
@@ -1664,7 +1708,7 @@
                                 aria-multiline="false"
                                 spellcheck="false"
                                 hidden
-                            >Leverage agile frameworks to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway heading towards a streamlined cloud solution. User-generated content in real-time will have multiple touchpoints.</p>
+                            >Leverage agile frameworks to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway.</p>
 
                             <div id="section-buttons" class="one-col-buttons" hidden>
                                 <a href="#" id="primary-button" class="one-col-button"><span
@@ -1861,6 +1905,8 @@
 
         const showImage = document.getElementById("show-image");
 
+        const imagePositionOptions = document.querySelectorAll('input[name="image-position"]');
+
         const imageOptions = document.getElementById("image-options");
 
         const imageFormatOptions = document.querySelectorAll('input[name="image-format"]');
@@ -2010,6 +2056,8 @@
             showLink: showLink.checked,
 
             showImage: showImage.checked,
+
+            imagePosition: "above",
 
             imageFormat: "jpg",
 
@@ -2308,16 +2356,19 @@
             // Every choice becomes a Tailwind class in the block's HTML,
             // so two one-column blocks on a page can look different.
 
-            // Normal sizes are in the block CSS; Large overrides them.
+            // H2: both sizes are in the block CSS; Large adds a class.
 
             const headingSizes = {
                 normal: "",
-                large: "text-5xl md:text-6xl"
+                large: "one-col-large"
             };
 
+            // Paragraph sizes are in the block CSS; Large and X-large
+            // add a class.
             const textSizes = {
                 normal: "",
-                large: "text-2xl md:text-3xl"
+                large: "one-col-large",
+                xlarge: "one-col-x-large"
             };
 
             const join = function(list) {
@@ -2709,11 +2760,16 @@
 
         function updateImage() {
 
-            // Insert the image under the h2, or take it out of the page.
-            // The same element is reused, so its settings are kept.
+            // Insert the image under the h2 or under the first paragraph,
+            // or take it out of the page. The same element is reused,
+            // so its settings are kept.
 
-            if (settings.showImage && !sectionImage.isConnected) {
-                sectionHeading.after(sectionImage);
+            if (settings.showImage) {
+                if (settings.imagePosition === "below") {
+                    sectionParagraphs[0].after(sectionImage);
+                } else {
+                    sectionHeading.after(sectionImage);
+                }
             }
 
             if (!settings.showImage && sectionImage.isConnected) {
@@ -3078,14 +3134,18 @@
                 : "";
 
             // Only the visible paragraphs, with their latest text.
+            // "Below paragraph 1" puts the image after the first one.
 
             const paragraphHTML = Array.from(sectionParagraphs)
                 .slice(0, settings.paragraphCount)
-                .map(function(paragraph) {
+                .map(function(paragraph, index) {
+                    const imageAfter = index === 0 && settings.imagePosition === "below" ? imageHTML : "";
                     return `
-        <p class="${classes.paragraph}">${paragraphToHTML(paragraph)}</p>`;
+        <p class="${classes.paragraph}">${paragraphToHTML(paragraph)}</p>${imageAfter}`;
                 })
                 .join("");
+
+            const imageAboveHTML = settings.imagePosition === "above" ? imageHTML : "";
 
             // Buttons are links: they take visitors somewhere.
 
@@ -3107,7 +3167,7 @@
 
             return `<!-- One-column section -->
 <section class="${classes.section}">
-    <div class="one-col-content">${badgeHTML}${headingHTML}${imageHTML}${paragraphHTML}${buttonsHTML}
+    <div class="one-col-content">${badgeHTML}${headingHTML}${imageAboveHTML}${paragraphHTML}${buttonsHTML}
     </div>
 </section>
 `;
@@ -3418,6 +3478,13 @@
         });
 
         showImage.addEventListener("change", updateSection);
+
+        imagePositionOptions.forEach(function(option) {
+            option.addEventListener("change", function(event) {
+                settings.imagePosition = event.target.value;
+                updateSection();
+            });
+        });
 
         imageFormatOptions.forEach(function(option) {
             option.addEventListener("change", handleImageFormatChange);

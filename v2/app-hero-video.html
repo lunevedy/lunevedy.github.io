@@ -43,15 +43,25 @@
             }
 
             .hero h1 {
-                @apply font-sans text-4xl font-normal leading-[1.1] tracking-tight text-shadow-lg/30 md:text-6xl;
+                @apply font-sans text-5xl font-normal leading-[1.1] tracking-tight text-shadow-lg/30 md:text-7xl lg:text-8xl;
                 overflow-wrap: anywhere;
                 white-space: pre-wrap;
             }
 
+            /* Larger H1: add hero-h1-large */
+            .hero h1.hero-h1-large {
+                @apply text-7xl md:text-8xl lg:text-9xl;
+            }
+
             .hero h2 {
-                @apply mt-8 font-sans text-lg font-normal leading-snug text-shadow-lg/30 md:text-2xl;
+                @apply mt-8 font-sans text-2xl font-normal leading-snug text-shadow-lg/30 md:text-3xl lg:text-4xl;
                 overflow-wrap: anywhere;
                 white-space: pre-wrap;
+            }
+
+            /* Larger H2: add hero-h2-large */
+            .hero h2.hero-h2-large {
+                @apply text-3xl md:text-4xl lg:text-5xl;
             }
 
             /* Video background: the poster shows until the video plays */
@@ -2593,11 +2603,10 @@
                 ]
                 : ["bg-" + settings.overlayColour];
 
-            // Large headings: utility classes in the HTML override the
-            // normal sizes in the block CSS.
+            // Large headings: a class whose sizes are in the block CSS.
             const largeSizes = {
-                h1: "text-6xl md:text-8xl",
-                h2: "text-3xl md:text-5xl"
+                h1: "hero-h1-large",
+                h2: "hero-h2-large"
             };
 
             function headingClasses(level) {
@@ -3904,6 +3913,8 @@
                 [/\[class\*="hero-animate-"\]/, function() { return settings.textAnimation !== "none"; }],
                 [/hero-animate-([a-z-]+)/, function(m) { return settings.textAnimation === m[1]; }],
                 [/hero-badge/, function() { return settings.badgeEnabled; }],
+                [/hero-h1-large/, function() { return settings.h1Large; }],
+                [/hero-h2-large/, function() { return settings.h2Large && settings.showSubheading; }],
                 [/hero-button-secondary/, function() { return settings.buttonsEnabled && settings.buttonCount === 2; }],
                 [/hero-icon-nudge-([a-z-]+)/, function(m) { return nudges.includes(m[1]); }],
                 [/hero-button-icon/, function() { return icons.length > 0; }],

@@ -18,21 +18,36 @@
         @layer components {
 
             .four-col {
-                @apply w-full px-6 py-16 md:px-12 md:py-24;
+                @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
             }
 
-            /* Intro: centred above the columns. Width is measured in
-               characters (60ch is about 600px at this 18px text size). */
+            /* Intro: centred above the columns, with a maximum width from md up.
+               text-lg sets the size of 1ch for the max widths
+               (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
             .four-col-intro {
-                @apply mx-auto mb-12 max-w-[60ch] text-center text-lg md:mb-16;
+                @apply mx-auto mb-12 w-full text-center text-lg md:mb-16 md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
             }
 
             .four-col-intro h2 {
-                @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
+                @apply font-light tracking-tight;
+                @apply text-4xl md:text-5xl xl:text-6xl;
+                @apply leading-12 md:leading-tight;
+            }
+
+            /* Larger heading: add four-col-large */
+            .four-col-intro h2.four-col-large {
+                @apply text-5xl md:text-6xl xl:text-7xl;
+                @apply leading-13 md:leading-16 xl:leading-20;
             }
 
             .four-col-intro p {
-                @apply mt-3 text-xl leading-relaxed;
+                @apply mt-3 leading-normal;
+                @apply text-xl md:text-2xl xl:text-3xl;
+            }
+
+            /* Larger intro text: add four-col-large */
+            .four-col-intro p.four-col-large {
+                @apply leading-snug text-2xl md:text-3xl xl:text-4xl;
             }
 
             /* "Intro alignment: Left": add four-col-intro-left to the section.
@@ -47,7 +62,9 @@
             }
 
             .four-col-intro-left .four-col-intro > * {
-                @apply max-w-[60ch];
+                /* Same widths as the centred intro. In px, because ch here would
+                   be measured on each heading or paragraph's own, larger text. */
+                @apply md:max-w-[728px] lg:max-w-[910px] xl:max-w-[1160px];
             }
 
             /* Phones: one centred column no wider than the images (460px).
@@ -71,11 +88,11 @@
 
             /* Fixed card text sizes, which suit the narrow columns */
             .four-col-card h3 {
-                @apply mt-4 text-lg md:text-xl font-normal leading-snug;
+                @apply mt-4 text-2xl md:text-2xl font-normal leading-snug;
             }
 
             .four-col-card p {
-                @apply mt-2 text-base leading-normal;
+                @apply mt-1 text-lg md:text-xl leading-normal;
             }
 
             /* Column background: coloured cards with padding and rounded corners;
@@ -209,6 +226,20 @@
 
             .four-col-button:hover .four-col-icon-nudge-up-right {
                 @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+            }
+
+            /* "Card alignment: Centre": add four-col-cards-centre to the section.
+               Everything in each card is centred: icon, H3, text and button. */
+            .four-col-cards-centre .four-col-card {
+                @apply text-center;
+            }
+
+            .four-col-cards-centre .four-col-card .four-col-icon {
+                @apply mx-auto;
+            }
+
+            .four-col-cards-centre .four-col-buttons {
+                @apply justify-center;
             }
 
             /* Edited text stays plain and wraps safely */
@@ -992,6 +1023,26 @@
 
                 <div class="size-control">
 
+                    <span id="card-align-label" class="size-control-label">Card alignment</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="card-align-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-align" value="left" class="sr-only" checked>
+                            <span>Left</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-align" value="centre" class="sr-only">
+                            <span>Centre</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="size-control">
+
                     <span id="small-columns-label" class="size-control-label">Columns on phones</span>
 
                     <div class="segmented" role="radiogroup" aria-labelledby="small-columns-label">
@@ -1035,8 +1086,8 @@
                         </label>
 
                         <label class="segmented-option">
-                            <input type="radio" name="heading-size" value="larger" class="sr-only">
-                            <span>Larger</span>
+                            <input type="radio" name="heading-size" value="large" class="sr-only">
+                            <span>Large</span>
                         </label>
 
                     </div>
@@ -1055,8 +1106,8 @@
                         </label>
 
                         <label class="segmented-option">
-                            <input type="radio" name="intro-size" value="larger" class="sr-only">
-                            <span>Larger</span>
+                            <input type="radio" name="intro-size" value="large" class="sr-only">
+                            <span>Large</span>
                         </label>
 
                     </div>
@@ -1350,7 +1401,7 @@
 
                         <label class="segmented-option">
                             <input type="radio" name="h2-weight" value="normal" class="sr-only">
-                            <span>Normal</span>
+                            <span>Light</span>
                         </label>
 
                     </div>
@@ -1545,22 +1596,6 @@
                         <label class="segmented-option">
                             <input type="radio" name="icon-size" value="large" class="sr-only">
                             <span>Large</span>
-                        </label>
-
-                    </div>
-
-                    <p id="icon-align-label" class="button-options-label">Alignment</p>
-
-                    <div class="segmented" role="radiogroup" aria-labelledby="icon-align-label">
-
-                        <label class="segmented-option">
-                            <input type="radio" name="icon-align" value="centre" class="sr-only" checked>
-                            <span>Centre</span>
-                        </label>
-
-                        <label class="segmented-option">
-                            <input type="radio" name="icon-align" value="left" class="sr-only">
-                            <span>Left</span>
                         </label>
 
                     </div>
@@ -2075,7 +2110,7 @@
                                         aria-label="Edit card 1 heading"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Lunevedy Cafe Bakery</span></h3>
+                                    >Lunevedy Cafe</span></h3>
 
                                     <p
                                         class="editable"
@@ -2084,7 +2119,7 @@
                                         aria-label="Edit card 1 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Our friendly baristas are waiting to pour your favourite beverage. We use only expertly selected coffee beans and tea leaves.</p>
+                                    >Our friendly baristas are waiting to pour your favourite beverage.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2125,7 +2160,7 @@
                                         aria-label="Edit card 2 heading"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Lunevedy Fashion Store</span></h3>
+                                    >Lunevedy Fashion</span></h3>
 
                                     <p
                                         class="editable"
@@ -2134,7 +2169,7 @@
                                         aria-label="Edit card 2 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Level up your look with our ever-changing selection of on-trend brands. We ship to almost everywhere in the world.</p>
+                                    >Level up your look with our ever-changing selection of on-trend brands.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2175,7 +2210,7 @@
                                         aria-label="Edit card 3 heading"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Learn JavaScript today</span></h3>
+                                    >Learn JavaScript</span></h3>
 
                                     <p
                                         class="editable"
@@ -2184,7 +2219,7 @@
                                         aria-label="Edit card 3 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Supercharge your web design career with the <i>Lunevedy: JavaScript for Beginners</i> training course.</p>
+                                    >Supercharge your web design career with our training course.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2234,7 +2269,7 @@
                                         aria-label="Edit card 4 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Portugal's hilly, coastal capital city. Enjoy the pastel-coloured buildings, the cobbled streets, and the custard tarts.</p>
+                                    >Enjoy the attractions of Portugal's colourful, coastal capital city.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2275,7 +2310,7 @@
                                         aria-label="Edit card 5 heading"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Lunevedy Cafe Bakery</span></h3>
+                                    >Lunevedy Cafe</span></h3>
 
                                     <p
                                         class="editable"
@@ -2284,7 +2319,7 @@
                                         aria-label="Edit card 5 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Our friendly baristas are waiting to pour your favourite beverage. We use only expertly selected coffee beans and tea leaves.</p>
+                                    >Our friendly baristas are waiting to pour your favourite beverage.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2325,7 +2360,7 @@
                                         aria-label="Edit card 6 heading"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Lunevedy Fashion Store</span></h3>
+                                    >Lunevedy Fashion</span></h3>
 
                                     <p
                                         class="editable"
@@ -2334,7 +2369,7 @@
                                         aria-label="Edit card 6 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Level up your look with our ever-changing selection of on-trend brands. We ship to almost everywhere in the world.</p>
+                                    >Level up your look with our ever-changing selection of on-trend brands.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2375,7 +2410,7 @@
                                         aria-label="Edit card 7 heading"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Learn JavaScript today</span></h3>
+                                    >Learn JavaScript</span></h3>
 
                                     <p
                                         class="editable"
@@ -2384,7 +2419,7 @@
                                         aria-label="Edit card 7 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Supercharge your web design career with the <i>Lunevedy: JavaScript for Beginners</i> training course.</p>
+                                    >Supercharge your web design career with our training course.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2434,7 +2469,7 @@
                                         aria-label="Edit card 8 text"
                                         aria-multiline="false"
                                         spellcheck="false"
-                                    >Portugal's hilly, coastal capital city. Enjoy the pastel-coloured buildings, the cobbled streets, and the custard tarts.</p>
+                                    >Enjoy the attractions of Portugal's colourful, coastal capital city.</p>
 
                                     <div class="four-col-buttons" hidden>
                                         <a href="#" class="four-col-button" data-card-button><span
@@ -2899,7 +2934,7 @@
 
             iconSize: "medium",
 
-            iconAlign: "centre",
+            cardAlign: "left",
 
             // One icon per card, in card order.
             cardIcons: ["user-group", "chat-bubble-left-right", "light-bulb", "rocket-launch", "shield-check", "star", "heart", "clock"],
@@ -3330,7 +3365,7 @@
 
             // Centred icons use auto side margins (mx-auto).
 
-            return ["four-col-icon", sizes[settings.iconSize], settings.iconAlign === "centre" ? "mx-auto" : "", "text-" + settings.colours.icon].filter(Boolean).join(" ");
+            return ["four-col-icon", sizes[settings.iconSize], "text-" + settings.colours.icon].filter(Boolean).join(" ");
 
         }
 
@@ -3492,6 +3527,7 @@
             return [
                 "four-col",
                 settings.introAlign === "left" ? "four-col-intro-left" : "",
+                settings.cardAlign === "centre" ? "four-col-cards-centre" : "",
                 settings.cardBackground ? "four-col-card-bg" : "",
                 settings.cardBorders ? "four-col-bordered" : "",
                 settings.smallColumns === 2 ? "four-col-small-2" : "",
@@ -3520,8 +3556,8 @@
                     "bg-" + settings.colours.badgeBackground,
                     "text-" + settings.colours.badgeText
                 ]),
-                heading: join(["text-" + c.heading, settings.h2Bold ? "font-bold" : "", settings.h2Italic ? "italic" : "", settings.headingSize === "larger" ? "text-5xl md:text-6xl" : ""]),
-                intro: join(["text-" + c.intro, settings.introSize === "larger" ? "text-2xl" : ""]),
+                heading: join(["text-" + c.heading, settings.h2Bold ? "font-bold" : "", settings.h2Italic ? "italic" : "", settings.headingSize === "large" ? "four-col-large" : ""]),
+                intro: join(["text-" + c.intro, settings.introSize === "large" ? "four-col-large" : ""]),
                 card: join(["four-col-card", settings.cardBackground ? "bg-" + c.cardBackground : "", ...getBorderClasses()]),
                 cardHeading: join(["text-" + c.cardHeading, settings.h3Bold ? "font-bold" : "", settings.h3Italic ? "italic" : ""]),
                 cardText: "text-" + c.cardText,
@@ -3747,8 +3783,6 @@
                 settings.iconStyle = value;
             } else if (name === "icon-size") {
                 settings.iconSize = value;
-            } else if (name === "icon-align") {
-                settings.iconAlign = value;
             } else if (name === "border-width") {
                 settings.borderWidth = value;
             } else if (name === "border-corners") {
@@ -3765,7 +3799,8 @@
                 const settingForGroup = {
                     "heading-size": "headingSize",
                     "intro-size": "introSize",
-                    "intro-align": "introAlign"
+                    "intro-align": "introAlign",
+                    "card-align": "cardAlign"
                 };
                 settings[settingForGroup[name]] = value;
             }

@@ -18,21 +18,36 @@
         @layer components {
 
             .three-col {
-                @apply w-full px-6 py-16 md:px-12 md:py-24;
+                @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
             }
 
-            /* Intro: centred above the columns. Width is measured in
-               characters (60ch is about 600px at this 18px text size). */
+            /* Intro: centred above the columns, with a maximum width from md up.
+               text-lg sets the size of 1ch for the max widths
+               (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
             .three-col-intro {
-                @apply mx-auto mb-12 max-w-[60ch] text-center text-lg md:mb-16;
+                @apply mx-auto mb-12 w-full text-center text-lg md:mb-16 md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
             }
 
             .three-col-intro h2 {
-                @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
+                @apply font-light tracking-tight;
+                @apply text-4xl md:text-5xl xl:text-6xl;
+                @apply leading-12 md:leading-tight;
+            }
+
+            /* Larger heading: add three-col-large */
+            .three-col-intro h2.three-col-large {
+                @apply text-5xl md:text-6xl xl:text-7xl;
+                @apply leading-13 md:leading-16 xl:leading-20;
             }
 
             .three-col-intro p {
-                @apply mt-3 text-xl leading-relaxed;
+                @apply mt-3 leading-normal;
+                @apply text-xl md:text-2xl xl:text-3xl;
+            }
+
+            /* Larger intro text: add three-col-large */
+            .three-col-intro p.three-col-large {
+                @apply leading-snug text-2xl md:text-3xl xl:text-4xl;
             }
 
             /* "Intro alignment: Left": add three-col-intro-left to the section.
@@ -43,7 +58,9 @@
             }
 
             .three-col-intro-left .three-col-intro > * {
-                @apply max-w-[60ch];
+                /* Same widths as the centred intro. In px, because ch here would
+                   be measured on each heading or paragraph's own, larger text. */
+                @apply md:max-w-[728px] lg:max-w-[910px] xl:max-w-[1160px];
             }
 
             /* Three columns from lg (1024px). Below that, one centred
@@ -199,6 +216,20 @@
 
             .three-col-button:hover .three-col-icon-nudge-up-right {
                 @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+            }
+
+            /* "Card alignment: Centre": add three-col-cards-centre to the section.
+               Everything in each card is centred: icon, H3, text and button. */
+            .three-col-cards-centre .three-col-card {
+                @apply text-center;
+            }
+
+            .three-col-cards-centre .three-col-card .three-col-icon {
+                @apply mx-auto;
+            }
+
+            .three-col-cards-centre .three-col-buttons {
+                @apply justify-center;
             }
 
             /* Edited text stays plain and wraps safely */
@@ -985,6 +1016,26 @@
 
                 </div>
 
+                <div class="size-control">
+
+                    <span id="card-align-label" class="size-control-label">Card alignment</span>
+
+                    <div class="segmented" role="radiogroup" aria-labelledby="card-align-label">
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-align" value="left" class="sr-only" checked>
+                            <span>Left</span>
+                        </label>
+
+                        <label class="segmented-option">
+                            <input type="radio" name="card-align" value="centre" class="sr-only">
+                            <span>Centre</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
                 </div>
 
             </section>
@@ -1010,8 +1061,8 @@
                         </label>
 
                         <label class="segmented-option">
-                            <input type="radio" name="heading-size" value="larger" class="sr-only">
-                            <span>Larger</span>
+                            <input type="radio" name="heading-size" value="large" class="sr-only">
+                            <span>Large</span>
                         </label>
 
                     </div>
@@ -1030,8 +1081,8 @@
                         </label>
 
                         <label class="segmented-option">
-                            <input type="radio" name="intro-size" value="larger" class="sr-only">
-                            <span>Larger</span>
+                            <input type="radio" name="intro-size" value="large" class="sr-only">
+                            <span>Large</span>
                         </label>
 
                     </div>
@@ -1325,7 +1376,7 @@
 
                         <label class="segmented-option">
                             <input type="radio" name="h2-weight" value="normal" class="sr-only">
-                            <span>Normal</span>
+                            <span>Light</span>
                         </label>
 
                     </div>
@@ -1516,22 +1567,6 @@
                         <label class="segmented-option">
                             <input type="radio" name="icon-size" value="large" class="sr-only">
                             <span>Large</span>
-                        </label>
-
-                    </div>
-
-                    <p id="icon-align-label" class="button-options-label">Alignment</p>
-
-                    <div class="segmented" role="radiogroup" aria-labelledby="icon-align-label">
-
-                        <label class="segmented-option">
-                            <input type="radio" name="icon-align" value="centre" class="sr-only" checked>
-                            <span>Centre</span>
-                        </label>
-
-                        <label class="segmented-option">
-                            <input type="radio" name="icon-align" value="left" class="sr-only">
-                            <span>Left</span>
                         </label>
 
                     </div>
@@ -2920,7 +2955,7 @@
 
             iconSize: "medium",
 
-            iconAlign: "centre",
+            cardAlign: "left",
 
             // One icon per card, in card order.
             cardIcons: ["user-group", "chat-bubble-left-right", "light-bulb", "rocket-launch", "shield-check", "star", "heart", "clock", "map-pin"],
@@ -3348,7 +3383,7 @@
 
             // Centred icons use auto side margins (mx-auto).
 
-            return ["three-col-icon", sizes[settings.iconSize], settings.iconAlign === "centre" ? "mx-auto" : "", "text-" + settings.colours.icon].filter(Boolean).join(" ");
+            return ["three-col-icon", sizes[settings.iconSize], "text-" + settings.colours.icon].filter(Boolean).join(" ");
 
         }
 
@@ -3510,6 +3545,7 @@
             return [
                 "three-col",
                 settings.introAlign === "left" ? "three-col-intro-left" : "",
+                settings.cardAlign === "centre" ? "three-col-cards-centre" : "",
                 settings.cardBackground ? "three-col-card-bg" : "",
                 settings.cardBorders ? "three-col-bordered" : "",
                 "bg-" + settings.colours.background
@@ -3537,8 +3573,8 @@
                     "bg-" + settings.colours.badgeBackground,
                     "text-" + settings.colours.badgeText
                 ]),
-                heading: join(["text-" + c.heading, settings.h2Bold ? "font-bold" : "", settings.h2Italic ? "italic" : "", settings.headingSize === "larger" ? "text-5xl md:text-6xl" : ""]),
-                intro: join(["text-" + c.intro, settings.introSize === "larger" ? "text-2xl" : ""]),
+                heading: join(["text-" + c.heading, settings.h2Bold ? "font-bold" : "", settings.h2Italic ? "italic" : "", settings.headingSize === "large" ? "three-col-large" : ""]),
+                intro: join(["text-" + c.intro, settings.introSize === "large" ? "three-col-large" : ""]),
                 card: join(["three-col-card", settings.cardBackground ? "bg-" + c.cardBackground : "", ...getBorderClasses()]),
                 cardHeading: join(["text-" + c.cardHeading, settings.h3Bold ? "font-bold" : "", settings.h3Italic ? "italic" : ""]),
                 cardText: "text-" + c.cardText,
@@ -3762,8 +3798,6 @@
                 settings.iconStyle = value;
             } else if (name === "icon-size") {
                 settings.iconSize = value;
-            } else if (name === "icon-align") {
-                settings.iconAlign = value;
             } else if (name === "border-width") {
                 settings.borderWidth = value;
             } else if (name === "border-corners") {
@@ -3780,7 +3814,8 @@
                 const settingForGroup = {
                     "heading-size": "headingSize",
                     "intro-size": "introSize",
-                    "intro-align": "introAlign"
+                    "intro-align": "introAlign",
+                    "card-align": "cardAlign"
                 };
                 settings[settingForGroup[name]] = value;
             }
