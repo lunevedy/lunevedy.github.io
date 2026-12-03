@@ -37,12 +37,12 @@
             }
 
             .site-footer-name {
-                @apply text-3xl font-normal leading-tight tracking-tight md:text-4xl;
+                @apply font-normal leading-tight tracking-tight text-5xl lg:text-6xl;
                 overflow-wrap: anywhere;
             }
 
             .site-footer-tagline {
-                @apply mt-3 text-lg leading-snug md:text-2xl;
+                @apply mt-3 leading-snug text-2xl md:text-3xl lg:text-4xl;
                 overflow-wrap: anywhere;
             }
 
@@ -60,13 +60,13 @@
             }
 
             .site-footer-link {
-                @apply text-lg underline decoration-[0.06em] underline-offset-[0.4em] transition-colors;
+                @apply underline decoration-[0.06em] underline-offset-[0.4em] transition-colors text-lg md:text-xl lg:text-2xl;
             }
 
             /* Social icons: each link has an aria-label, because an icon
                on its own says nothing to a screen reader. */
             .site-footer-social {
-                @apply mt-8 flex flex-wrap justify-center gap-6;
+                @apply mt-12 flex flex-wrap justify-center gap-8 md:gap-10 lg:gap-12;
             }
 
             .site-footer-left .site-footer-social {
@@ -1741,7 +1741,7 @@
                     "text-" + settings.nameColour,
                     settings.nameBold ? "font-bold" : "",
                     settings.nameItalic ? "italic" : "",
-                    settings.nameSize === "large" ? "text-4xl md:text-5xl" : ""
+                    settings.nameSize === "large" ? "text-6xl lg:text-7xl" : ""
                 ]),
                 tagline: join([
                     "site-footer-tagline",

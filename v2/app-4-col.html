@@ -70,12 +70,12 @@
             /* Phones: one centred column no wider than the images (460px).
                From md (768px): two columns. From xl (1280px): four columns. */
             .four-col-grid {
-                @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 md:max-w-[1356px] md:grid-cols-2 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-6;
+                @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 md:max-w-[1356px] md:grid-cols-2 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-18;
             }
 
             /* Optional: two columns on phones too */
             .four-col-small-2 .four-col-grid {
-                @apply max-w-[1356px] grid-cols-2 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-6;
+                @apply max-w-[1356px] grid-cols-2 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-18;
             }
 
             .four-col-card {
@@ -211,7 +211,13 @@
 
             /* A link styled as a button; its shape and colours are classes in the HTML. */
             .four-col-button {
-                @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-5 py-2.5 text-sm font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+                @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-5 py-2.5 text-base lg:text-lg font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+            }
+
+            /* Two cards on phones: a narrower button with smaller text
+               while the cards are narrow */
+            .four-col-small-2 .four-col-button {
+                @apply px-4 text-sm md:px-5 md:text-base lg:text-lg;
             }
 
             /* Optional icon after the button text */

@@ -16,11 +16,11 @@
         @layer components {
 
             .hero {
-                @apply flex w-full items-center justify-center px-6 py-16 md:px-12 md:py-20;
+                @apply flex w-full items-center px-8 py-16 md:px-12 md:py-14 xl:px-24;
             }
 
             .hero-content {
-                @apply w-full max-w-5xl;
+                @apply w-full max-w-5xl xl:max-w-6xl;
             }
 
             .hero-centre {
@@ -37,25 +37,25 @@
             }
 
             .hero h1 {
-                @apply font-sans text-5xl font-normal leading-[1.1] tracking-tight md:text-7xl lg:text-8xl;
+                @apply font-sans font-normal leading-[1.1] tracking-tight text-5xl md:text-6xl lg:text-8xl;
                 overflow-wrap: anywhere;
                 white-space: pre-wrap;
             }
 
             /* Larger H1: add hero-h1-large */
             .hero h1.hero-h1-large {
-                @apply text-7xl md:text-8xl lg:text-9xl;
+                @apply text-6xl md:text-7xl lg:text-9xl;
             }
 
             .hero h2 {
-                @apply mt-8 font-sans text-2xl font-normal leading-snug md:text-3xl lg:text-4xl;
+                @apply mt-8 font-sans font-normal leading-snug text-2xl lg:text-3xl xl:text-4xl;
                 overflow-wrap: anywhere;
                 white-space: pre-wrap;
             }
 
             /* Larger H2: add hero-h2-large */
             .hero h2.hero-h2-large {
-                @apply text-3xl md:text-4xl lg:text-5xl;
+                @apply text-3xl lg:text-4xl xl:text-5xl;
             }
 
             /* Badge: a short label pinned near the top of the hero, while
