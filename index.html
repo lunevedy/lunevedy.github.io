@@ -2,269 +2,397 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lunevedy &copy; UI Builder | Official Website | Brendan Munnelly</title>
-    <meta name="description" content="What amazing website do want to create today? Lo-code, hi-speed, much-awesome website builder. Lunevedy by Brendan Munnelly.">
 
-    <meta name="author" content="Brendan Munnelly">
+    <title>Web Page Block Generators | Lunevedy</title>
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/controls-general.css" />
-    <link rel="stylesheet" href="assets/css/home.css">
+    <meta name="description" content="Design hero blocks and content sections in your browser, then copy the HTML into your own web pages. Built for frontend development students.">
 
-    <style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-        section h1 {
-            margin-bottom: 0;
-            font-size: 64px;
-            font-weight: normal;
+    <style type="text/tailwindcss">
+
+        body {
+            @apply bg-slate-100 font-sans text-slate-900 antialiased;
         }
 
-        section p {
-            font-size: 20px;
-            margin-top: 8px;
-            margin-bottom: 32px;
+        /* ---------- Page header ---------- */
+
+        .site-header {
+            @apply bg-slate-900 px-6 py-16 text-white md:px-12 md:py-20;
         }
 
-        section li {
-            font-size: 20px;
+        .site-header-inner {
+            @apply mx-auto max-w-6xl;
+        }
+
+        .site-header-banner-outer {
+            @apply bg-slate-300;
+        }  
+
+        .site-header-banner {
+            @apply mx-auto max-w-6xl text-center;
+            @apply bg-slate-300 text-black;
+            @apply text-base md:text-lg;
+            @apply px-6 py-4 md:px-4 md:py-4;
         }
 
 
-        .block-head {
-            margin-top: 0;
-            margin-bottom: 48px;
-            font-size: 38px;
-            text-align: center;
-            color: #222;
+        .site-kicker {
+            @apply text-sm font-semibold uppercase tracking-wider text-sky-300;
         }
 
-        .block-head code {
-            color: #007acc;
+        .site-title {
+            @apply mt-3 text-4xl font-bold leading-tight tracking-tight md:text-5xl;
         }
+
+        .site-intro {
+            @apply mt-4 max-w-[60ch] text-lg leading-relaxed text-slate-300;
+        }
+
+        /* ---------- How it works ---------- */
+
+        .steps {
+            @apply mt-10 grid gap-4 md:grid-cols-3;
+        }
+
+        .step {
+            @apply rounded-xl bg-white/5 p-5 ring-1 ring-white/10;
+        }
+
+        .step-number {
+            @apply inline-flex h-7 w-7 items-center justify-center rounded-full bg-sky-300 text-sm font-bold text-slate-900;
+        }
+
+        .step-title {
+            @apply mt-3 font-semibold text-white;
+        }
+
+        .step-text {
+            @apply mt-1 text-sm leading-relaxed text-slate-300;
+        }
+
+        /* ---------- Generator groups ---------- */
+
+        .site-main {
+            @apply mx-auto max-w-6xl px-6 py-14 md:px-12;
+        }
+
+        .group + .group {
+            @apply mt-14;
+        }
+
+        .group-title {
+            @apply text-2xl font-bold tracking-tight;
+        }
+
+        .group-intro {
+            @apply mt-1 text-slate-600;
+        }
+
+        .card-grid {
+            @apply mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+        }
+
+        /* Whole card is one link */
+        .card {
+            @apply flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-md;
+        }
+
+        .card:focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 3px;
+        }
+
+        .card-image {
+            @apply block aspect-[16/9] w-full object-cover;
+        }
+
+        /* Starter page card: no photo, so a simple code-file panel */
+        .card-panel {
+            @apply flex aspect-[16/9] w-full items-center justify-center bg-slate-900 font-mono text-sm text-slate-300;
+        }
+
+        .card-panel span {
+            @apply rounded-md bg-white/10 px-3 py-1.5 ring-1 ring-white/15;
+        }
+
+        /* Text hero card: a miniature hero with sample headings */
+        .card-hero-sample {
+            @apply flex aspect-[16/9] w-full flex-col justify-center bg-slate-50 px-6;
+        }
+
+        .card-hero-sample-h1 {
+            @apply text-2xl font-bold leading-tight tracking-tight text-slate-900;
+        }
+
+        .card-hero-sample-h2 {
+            @apply mt-2 text-sm leading-relaxed text-slate-600;
+        }
+
+        /* Content section cards: simple layout schematics */
+        .card-schematic {
+            @apply block aspect-[16/9] w-full bg-slate-50;
+        }
+
+        .card-body {
+            @apply flex flex-1 flex-col p-5;
+        }
+
+        .card-title {
+            @apply text-lg font-semibold;
+        }
+
+        .card-text {
+            @apply mt-1 flex-1 text-sm leading-relaxed text-slate-600;
+        }
+
+        .card-action {
+            @apply mt-4 text-sm font-semibold text-sky-700;
+        }
+
+        .card:hover .card-action {
+            @apply text-sky-900 underline underline-offset-4;
+        }
+
+        /* ---------- Footer ---------- */
+
+        .site-footer {
+            @apply border-t border-slate-200 px-6 py-8 text-center text-sm text-slate-500;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card {
+                transition: none;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+
     </style>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
-    <link rel="manifest" href="assets/img/site.webmanifest">
-
-    <!-- preloads for layout pages -->
-    <script type="module" src="../ui/assets/js/arr-content.js"></script>
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y833ZXD2G1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-Y833ZXD2G1');
-    </script>
-
 </head>
 
-<body id="top">
+<body>
+    <div class="site-header-banner-outer">
+                <div class="site-header-banner">
+                    <p>The old Version 1 is <a href="index-v1.html" class="underline">here</a>.</p>
+                </div>
+    </div>
 
-    <div class="controls-top">
-        <nav id="control-menu">
-            <div>
-                <a href='/'><img src="assets/img/website-logo.png"></a>
+    <header class="site-header">
+        <div class="site-header-inner">
+
+            <p class="site-kicker">Frontend development</p>
+
+            <h1 class="site-title">Web page block generators</h1>
+
+            <p class="site-intro">
+                Design a hero and content sections in your browser, then copy
+                the HTML into your own page in VS Code. These tools work best
+                on a laptop or desktop screen.
+            </p>
+
+            <ol class="steps">
+                <li class="step">
+                    <span class="step-number">1</span>
+                    <h2 class="step-title">Create your page</h2>
+                    <p class="step-text">Use the starter page generator and save the file in your project-folder.</p>
+                </li>
+                <li class="step">
+                    <span class="step-number">2</span>
+                    <h2 class="step-title">Design your blocks</h2>
+                    <p class="step-text">Choose a hero and some sections. Edit the text and settings in each generator.</p>
+                </li>
+                <li class="step">
+                    <span class="step-number">3</span>
+                    <h2 class="step-title">Copy and paste</h2>
+                    <p class="step-text">Copy each block from its generator and paste it into your page in VS Code.</p>
+                </li>
+            </ol>
+
+        </div>
+    </header>
+
+    <main class="site-main">
+
+        <!-- Start here -->
+        <section class="group" aria-labelledby="start-heading">
+
+            <h2 id="start-heading" class="group-title">Start here</h2>
+            <p class="group-intro">The empty page that your blocks are pasted into.</p>
+
+            <div class="card-grid">
+
+                <a class="card" href="v2/app-starter-page.html">
+                    <div class="card-panel" aria-hidden="true"><span>index.html</span></div>
+                    <div class="card-body">
+                        <h3 class="card-title">Starter page</h3>
+                        <p class="card-text">Set the page title and description, and add an empty nav and footer.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
+
             </div>
-        </nav><!-- /#control-menu-->
-    </div><!-- /.controls-top-->
-
-    <main>
-
-    <article>
-
-        <div id="HTML-Content">
-
-            
-        <section style="background-color: #FEF3C7; text-align: center;padding: 2% 8% 2% 8%">
-            <h3 style="font-size: 28px; margin-bottom:0">NEW: <span style="font-weight: normal">Version 2.0 is</span> <a href="v2/index.html">here</a>.</h3>
 
         </section>
 
+        <!-- Navbar -->
+        <section class="group" aria-labelledby="navbar-heading">
 
-        <section>
-             <h1><b>Lunevedy</b> UI Builder</h1>
-             <p style="text-align: center;">Read the <a href="#instructions">instructions</a> first.</p>
+            <h2 id="navbar-heading" class="group-title">Navbar</h2>
+            <p class="group-intro">The first block on your page, in place of the empty nav. Use one per page.</p>
+
+            <div class="card-grid">
+
+                <a class="card" href="v2/app-navbar.html">
+                    <svg class="card-schematic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="20" y="30" width="280" height="40" rx="3" fill="#ffffff" stroke="#cbd5e1"/><rect x="34" y="42" width="16" height="16" rx="4" fill="none" stroke="#334155" stroke-width="3"/><rect x="56" y="46" width="44" height="8" rx="4" fill="#334155"/><rect x="150" y="47" width="22" height="6" rx="3" fill="#2563eb"/><rect x="180" y="47" width="22" height="6" rx="3" fill="#94a3b8"/><rect x="210" y="47" width="22" height="6" rx="3" fill="#94a3b8"/><rect x="244" y="41" width="44" height="18" rx="4" fill="#0f172a"/><rect x="20" y="82" width="280" height="76" rx="3" fill="#f1f5f9"/><rect x="40" y="100" width="150" height="8" rx="4" fill="#cbd5e1"/><rect x="40" y="116" width="200" height="6" rx="3" fill="#e2e8f0"/><rect x="40" y="130" width="170" height="6" rx="3" fill="#e2e8f0"/></svg>
+                    <div class="card-body">
+                        <h3 class="card-title">Navbar</h3>
+                        <p class="card-text">Your logo and links, with a menu button on phones and tablets.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
+
+            </div>
+
         </section>
 
+        <!-- Hero blocks -->
+        <section class="group" aria-labelledby="hero-heading">
 
+            <h2 id="hero-heading" class="group-title">Hero blocks</h2>
+            <p class="group-intro">The large banner at the top of your page. Use one per page: it holds the page’s h1.</p>
 
-        <section style="background-color: #CCFBF1;">
+            <div class="card-grid">
 
-        <h2 class="block-head">Choose your <code>&lt;header&gt;</code></h2>
+                <a class="card" href="v2/app-hero-text.html">
+                    <div class="card-hero-sample" aria-hidden="true">
+                        <p class="card-hero-sample-h1">Lorem ipsum dolor sit amet</p>
+                        <p class="card-hero-sample-h2">Consectetur adipiscing elit. Integer vitae libero ac risus egestas placerat.</p>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Text hero</h3>
+                        <p class="card-text">Headings on a solid colour or gradient, with font, spacing and text animation options.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
 
-        
-        <div class="container-flex">
-            <div class="col-3">
-                <h2><a href="header/0">Hero block 1</a></h2>
-                <a href="header/0"><img src="assets/img/hero-1.png" alt="hero-1"></a>
-                <p>A single-column header layout with the option to include images and videos.</p>
-            </div>
-            <div class="col-3">
-                <h2><a href="header/2-half">Hero block 2</a></h2>
-                <a href="header/2-half"><img src="assets/img/hero-2.png" alt="hero-2"></a>
-                <p>A two-column header layout with an image or video.</p>
-            </div>
-            <div class="col-3">
-                <h2><a href="header/bg">Hero block 3</a></h2>
-                <a href="header/bg"><img src="assets/img/hero-3.png" alt="hero-3"></a>
-                <p>A single-column header layout with a background image or video on continuous loop.</p>
-            </div>
+                <a class="card" href="v2/app-hero-image.html">
+                    <img class="card-image" src="v2/assets/img/hero-image.jpg" alt="" width="960" height="464" loading="lazy">
+                    <div class="card-body">
+                        <h3 class="card-title">Image hero</h3>
+                        <p class="card-text">Headings over a background photo, with a tinted colour or gradient overlay.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
 
-        </div>
+                <a class="card" href="v2/app-hero-video.html">
+                    <img class="card-image" src="v2/assets/videos/hero-poster.jpg" alt="" width="960" height="464" loading="lazy">
+                    <div class="card-body">
+                        <h3 class="card-title">Video hero</h3>
+                        <p class="card-text">Headings over a looping background video, with a tinted colour or gradient overlay.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
 
-    </section>
+                <a class="card" href="v2/app-hero-split.html">
+                    <svg class="card-schematic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="28" y="48" width="118" height="12" rx="6" fill="#0f172a"/><rect x="28" y="66" width="90" height="12" rx="6" fill="#0f172a"/><rect x="28" y="88" width="122" height="5" rx="2.5" fill="#94a3b8"/><rect x="28" y="98" width="100" height="5" rx="2.5" fill="#94a3b8"/><rect x="28" y="116" width="44" height="15" rx="4" fill="#0f172a"/><rect x="79" y="117" width="42" height="13" rx="4" fill="none" stroke="#0f172a" stroke-width="2"/><rect x="170" y="45" width="122" height="90" rx="3" fill="#e2e8f0"/><polygon points="188.0,121.5 220.4,85.5 242.0,106.2 256.4,94.5 275.6,121.5" fill="#cbd5e1"/><circle cx="258.8" cy="72.0" r="8.1" fill="#cbd5e1"/></svg>
+                    <div class="card-body">
+                        <h3 class="card-title">Split hero</h3>
+                        <p class="card-text">Headings and buttons beside an image, with the image on either side.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
 
-    <section>
-
-        <h2 class="block-head">Choose your <code>&lt;section&gt;</code></h2>
-
-        <div class="container-flex">
-            <div class="col-3">
-                <h2><a href="main/0">Single Column</a></h2>
-                <a href="main/0"><img src="assets/img/col-1.png" alt="Single Column"></a>
-                <p>The simplest layout. Just a single column of content, left to right across the screen.</p>
-            </div>
-            <div class="col-3">
-                <h2><a href="main/2-half">Two-column Split</a></h2>
-                <a href="main/2-half"><img src="assets/img/col-2.png" alt="Two-column Split"></a>
-                <p>Text only in one column and only an image or video in the other.</p>
-            </div>
-
-            <div class="col-3">
-                <h2><a href="main/3">Three Columns</a></h2>
-                <a href="main/3"><img src="assets/img/col-3.png" alt="Three Columns"></a>
-                <p>Three side-by-side columns of content. Can include images, icons and videos.</p>
-            </div>
-
-        </div>
-
-          <div class="container-flex">
-            <div class="col-3">
-                <h2><a href="main/4">Four Columns</a></h2>
-                <a href="main/4"><img src="assets/img/col-4.png" alt="Four Columns"></a>
-                <p>Four side-by-side columns of content. A good choice for small amounts of text. Can include images, icons and videos.</p>
-            </div>
-        </div>
-
-    </section>
-
-    <section style="background-color: #CCFBF1;">
-
-        <h2 class="block-head">Choose your <code>&lt;footer&gt;</code></h2>
-
-
-        <div class="container-flex">
-
-
-            <div class="col-3">
-                <h2><a href="footer/0">Footer: One-column</a></h2>
-                <a href="footer/0"><img src="assets/img/footer-1.png" alt="Footer: One-column"></a>
-                <p>A one-column web page footer.</p>
             </div>
 
-            <div class="col-3">
-                <h2><a href="footer/3">Footer: Three-column</a></h2>
-                <a href="footer/3"><img src="assets/img/footer-2.png" alt="Footer: Three-column"></a>
-                <p>A three-column web page footer.</p>
+        </section>
+
+        <!-- Content sections -->
+        <section class="group" aria-labelledby="sections-heading">
+
+            <h2 id="sections-heading" class="group-title">Content sections</h2>
+            <p class="group-intro">The blocks below the hero. Use as many as you like, in any order.</p>
+
+            <div class="card-grid">
+
+                <a class="card" href="v2/app-1-col.html">
+                    <svg class="card-schematic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="90" y="20" width="90" height="8" rx="4" fill="#64748b"/><rect x="90" y="36" width="140" height="78" rx="3" fill="#e2e8f0"/><polygon points="111.0,102.3 148.8,71.1 174.0,89.0 190.8,78.9 213.2,102.3" fill="#cbd5e1"/><circle cx="193.6" cy="59.4" r="7.0" fill="#cbd5e1"/><rect x="90" y="124" width="140" height="5" rx="2.5" fill="#cbd5e1"/><rect x="90" y="134" width="140" height="5" rx="2.5" fill="#cbd5e1"/><rect x="90" y="144" width="140" height="5" rx="2.5" fill="#cbd5e1"/><rect x="90" y="154" width="96" height="5" rx="2.5" fill="#cbd5e1"/></svg>
+                    <div class="card-body">
+                        <h3 class="card-title">One column</h3>
+                        <p class="card-text">A heading, paragraphs, an optional image and a link, in a single readable column.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
+
+                <a class="card" href="v2/app-2-col-split.html">
+                    <svg class="card-schematic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="30" y="58" width="90" height="8" rx="4" fill="#64748b"/><rect x="30" y="76" width="120" height="5" rx="2.5" fill="#cbd5e1"/><rect x="30" y="86" width="120" height="5" rx="2.5" fill="#cbd5e1"/><rect x="30" y="96" width="120" height="5" rx="2.5" fill="#cbd5e1"/><rect x="30" y="106" width="80" height="5" rx="2.5" fill="#cbd5e1"/><rect x="170" y="45" width="120" height="90" rx="3" fill="#e2e8f0"/><polygon points="188.0,121.5 220.4,85.5 242.0,106.2 256.4,94.5 275.6,121.5" fill="#cbd5e1"/><circle cx="258.8" cy="72.0" r="8.1" fill="#cbd5e1"/></svg>
+                    <div class="card-body">
+                        <h3 class="card-title">Split: text and image</h3>
+                        <p class="card-text">Text beside an image, side by side on wide screens, with the image on either side.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
+
+                <a class="card" href="v2/app-3-col.html">
+                    <svg class="card-schematic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="120" y="18" width="80" height="7" rx="3.5" fill="#64748b"/><rect x="95" y="32" width="130" height="4" rx="2" fill="#cbd5e1"/><rect x="20" y="50" width="80" height="49" rx="3" fill="#e2e8f0"/><polygon points="32.0,91.7 53.6,72.0 68.0,83.3 77.6,77.0 90.4,91.7" fill="#cbd5e1"/><circle cx="79.2" cy="64.7" r="4.4" fill="#cbd5e1"/><rect x="20" y="108" width="55" height="6" rx="3" fill="#64748b"/><rect x="20" y="120" width="80" height="4" rx="2" fill="#cbd5e1"/><rect x="20" y="129" width="80" height="4" rx="2" fill="#cbd5e1"/><rect x="20" y="138" width="60" height="4" rx="2" fill="#cbd5e1"/><rect x="120" y="50" width="80" height="49" rx="3" fill="#e2e8f0"/><polygon points="132.0,91.7 153.6,72.0 168.0,83.3 177.6,77.0 190.4,91.7" fill="#cbd5e1"/><circle cx="179.2" cy="64.7" r="4.4" fill="#cbd5e1"/><rect x="120" y="108" width="55" height="6" rx="3" fill="#64748b"/><rect x="120" y="120" width="80" height="4" rx="2" fill="#cbd5e1"/><rect x="120" y="129" width="80" height="4" rx="2" fill="#cbd5e1"/><rect x="120" y="138" width="60" height="4" rx="2" fill="#cbd5e1"/><rect x="220" y="50" width="80" height="49" rx="3" fill="#e2e8f0"/><polygon points="232.0,91.7 253.6,72.0 268.0,83.3 277.6,77.0 290.4,91.7" fill="#cbd5e1"/><circle cx="279.2" cy="64.7" r="4.4" fill="#cbd5e1"/><rect x="220" y="108" width="55" height="6" rx="3" fill="#64748b"/><rect x="220" y="120" width="80" height="4" rx="2" fill="#cbd5e1"/><rect x="220" y="129" width="80" height="4" rx="2" fill="#cbd5e1"/><rect x="220" y="138" width="60" height="4" rx="2" fill="#cbd5e1"/></svg>
+                    <div class="card-body">
+                        <h3 class="card-title">Three columns</h3>
+                        <p class="card-text">An intro above rows of three image cards, with optional links and column backgrounds.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
+
+                <a class="card" href="v2/app-4-col.html">
+                    <svg class="card-schematic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="120" y="18" width="80" height="7" rx="3.5" fill="#64748b"/><rect x="95" y="32" width="130" height="4" rx="2" fill="#cbd5e1"/><rect x="15" y="50" width="62" height="38" rx="3" fill="#e2e8f0"/><polygon points="24.3,82.3 41.0,67.1 52.2,75.8 59.6,70.9 69.6,82.3" fill="#cbd5e1"/><circle cx="60.9" cy="61.4" r="3.4" fill="#cbd5e1"/><rect x="15" y="97" width="44" height="5" rx="2.5" fill="#64748b"/><rect x="15" y="108" width="62" height="4" rx="2" fill="#cbd5e1"/><rect x="15" y="116" width="62" height="4" rx="2" fill="#cbd5e1"/><rect x="15" y="124" width="46" height="4" rx="2" fill="#cbd5e1"/><rect x="91" y="50" width="62" height="38" rx="3" fill="#e2e8f0"/><polygon points="100.3,82.3 117.0,67.1 128.2,75.8 135.6,70.9 145.6,82.3" fill="#cbd5e1"/><circle cx="136.9" cy="61.4" r="3.4" fill="#cbd5e1"/><rect x="91" y="97" width="44" height="5" rx="2.5" fill="#64748b"/><rect x="91" y="108" width="62" height="4" rx="2" fill="#cbd5e1"/><rect x="91" y="116" width="62" height="4" rx="2" fill="#cbd5e1"/><rect x="91" y="124" width="46" height="4" rx="2" fill="#cbd5e1"/><rect x="167" y="50" width="62" height="38" rx="3" fill="#e2e8f0"/><polygon points="176.3,82.3 193.0,67.1 204.2,75.8 211.6,70.9 221.6,82.3" fill="#cbd5e1"/><circle cx="212.9" cy="61.4" r="3.4" fill="#cbd5e1"/><rect x="167" y="97" width="44" height="5" rx="2.5" fill="#64748b"/><rect x="167" y="108" width="62" height="4" rx="2" fill="#cbd5e1"/><rect x="167" y="116" width="62" height="4" rx="2" fill="#cbd5e1"/><rect x="167" y="124" width="46" height="4" rx="2" fill="#cbd5e1"/><rect x="243" y="50" width="62" height="38" rx="3" fill="#e2e8f0"/><polygon points="252.3,82.3 269.0,67.1 280.2,75.8 287.6,70.9 297.6,82.3" fill="#cbd5e1"/><circle cx="288.9" cy="61.4" r="3.4" fill="#cbd5e1"/><rect x="243" y="97" width="44" height="5" rx="2.5" fill="#64748b"/><rect x="243" y="108" width="62" height="4" rx="2" fill="#cbd5e1"/><rect x="243" y="116" width="62" height="4" rx="2" fill="#cbd5e1"/><rect x="243" y="124" width="46" height="4" rx="2" fill="#cbd5e1"/></svg>
+                    <div class="card-body">
+                        <h3 class="card-title">Four columns</h3>
+                        <p class="card-text">An intro above rows of four image cards, with one or two columns on phones.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
+
+                <a class="card" href="v2/app-form-split.html">
+                    <svg class="card-schematic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="30" y="45" width="120" height="90" rx="3" fill="#e2e8f0"/><polygon points="48.0,121.5 80.4,85.5 102.0,106.2 116.4,94.5 135.6,121.5" fill="#cbd5e1"/><circle cx="118.8" cy="72.0" r="8.1" fill="#cbd5e1"/><rect x="170" y="34" width="80" height="8" rx="4" fill="#64748b"/><rect x="170" y="52" width="40" height="4" rx="2" fill="#94a3b8"/><rect x="170.5" y="60.5" width="119" height="13" rx="2.5" fill="#fff" stroke="#cbd5e1"/><rect x="170" y="82" width="30" height="4" rx="2" fill="#94a3b8"/><rect x="170.5" y="90.5" width="119" height="13" rx="2.5" fill="#fff" stroke="#cbd5e1"/><rect x="170" y="112" width="55" height="4" rx="2" fill="#94a3b8"/><rect x="170.5" y="120.5" width="119" height="17" rx="2.5" fill="#fff" stroke="#cbd5e1"/><rect x="170" y="144" width="38" height="12" rx="3" fill="#64748b"/></svg>
+                    <div class="card-body">
+                        <h3 class="card-title">Form beside an image</h3>
+                        <p class="card-text">A contact form with name, email and message fields, beside an image on wide screens.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
+
             </div>
 
-            <div class="col-3">
-                <h2><a href="footer/4">Footer: Four-column</a></h2>
-                <a href="footer/4"><img src="assets/img/footer-3.png" alt="Footer: Four-column"></a>
-                <p>A four-column web page footer.</p>
+        </section>
+
+        <!-- Footer -->
+        <section class="group" aria-labelledby="footer-heading">
+
+            <h2 id="footer-heading" class="group-title">Footer</h2>
+            <p class="group-intro">The last block on your page. Use one per page, in place of the empty footer.</p>
+
+            <div class="card-grid">
+
+                <a class="card" href="v2/app-footer.html">
+                    <svg class="card-schematic" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="20" y="22" width="280" height="110" rx="3" fill="#334155"/><rect x="115" y="38" width="90" height="10" rx="5" fill="#e2e8f0"/><rect x="125" y="56" width="70" height="5" rx="2.5" fill="#94a3b8"/><rect x="98" y="74" width="24" height="5" rx="2.5" fill="#7dd3fc"/><rect x="132" y="74" width="24" height="5" rx="2.5" fill="#7dd3fc"/><rect x="166" y="74" width="24" height="5" rx="2.5" fill="#7dd3fc"/><rect x="200" y="74" width="24" height="5" rx="2.5" fill="#7dd3fc"/><circle cx="124" cy="104" r="7" fill="#7dd3fc"/><circle cx="148" cy="104" r="7" fill="#7dd3fc"/><circle cx="172" cy="104" r="7" fill="#7dd3fc"/><circle cx="196" cy="104" r="7" fill="#7dd3fc"/><rect x="20" y="132" width="280" height="26" rx="3" fill="#1e293b"/><rect x="110" y="142" width="100" height="5" rx="2.5" fill="#94a3b8"/></svg>
+                    <div class="card-body">
+                        <h3 class="card-title">Footer</h3>
+                        <p class="card-text">Your name and tagline, links, social icons and a copyright bar.</p>
+                        <span class="card-action">Open generator →</span>
+                    </div>
+                </a>
+
             </div>
-        </div>
-    </section>
 
-    <section>
+        </section>
 
-        <h2 class="block-head">A contact <code>&lt;form&gt;</code></h2>
+    </main>
 
-        <div class="container-flex">
-             <div class="col-3">
-                <h2><a href="main/2-form">Contact form</a></h2>
-                <a href="main/2-form"><img src="assets/img/form.png" alt="Form"></a>
-                <p>A two-column email contact form with Name, Email and Message fields.</p>
-            </div>
-        </div>
-    </section>
-
-
-    <section id="instructions" class="section-narrow" style="background-color: #CCFBF1;">
-
-       <h2 class="block-head">How to use the Lunevedy UI builder</h2>
-
-       <p>For each website project you want to build:</p>
-
-        <ul>
-            <li>Create a new project folder and download the 'getting started' <a href='/starter/'><b>index.html</b></a> web page to it.
-            <img src="assets/img/file-folder-1.png" alt ="folders-1" style="max-width: 800px"></li>
-            <li>Create a sub-folder named 📁 <b>assets/css</b> inside your project folder.</li>
-            <li>Download the <a href="assets/css/custom.css"><b>custom.css</b></a> stylesheet file to your <b>assets/css</b> sub-folder.
-            <img src="assets/img/file-folder-2.png" alt ="folders-2" style="max-width: 800px"></li>
-        </ul>
-
-
-        <p>Choose the web layout you want to create from the options above, and then use the app's menu options to style your web page.</p>
-        <img src="assets/img/screenshot.jpg" alt ="copy html" style="max-width: 800px">
-
-        <p>At the bottom-right of the Lunevedy app screen, you can see two buttons:</p>
-        <ul>
-            <li><b>HTML</b>: Use this to copy-and-paste the HTML content into your <a href='/starter/'><b>index.html</b></a> web page.
-            <img src="assets/img/copy-html.png" alt ="copy html" style="max-width: 800px"></li>
-            <li><b>CSS</b>: Use this to copy-and-paste the CSS styles into your <a href='/starter/'><b>custom.css</b></a> stylesheet.
-            <img src="assets/img/copy-css.png" alt ="copy html" style="max-width: 800px">
-            This <b>CSS</b> button is enabled only if you have added your own CSS styles.
-            <img src="assets/img/file-folder-3.png" alt ="folders-1" style="max-width: 800px"></li>
-        </ul>
-
-
-      
-        <p>The &#8216;getting started&#8217; <b>index.html</b> web page will link to several placeholder images and video files to help you design your web layouts.</p>
-
-        <p>When creating your website projects, replace these assets with your own images and videos.</p>
-
-        <p>Also, remove any links in the &lt;head&gt; of the <b>index.html</b> file to icon sets you are not using.</p>
-
-    <p>That&#8217;s it. Happy web designing!</p>
-     
-    <p><a href="#top">Back to top</a></p>
-    </section>
-
-
-</div>
-    </article>
-</main>
-
+    <footer class="site-footer">
+        <p>Lunevedy · Web page block generators, version 2</p>
+    </footer>
 
 </body>
-
 </html>
-
-<!--
-            <div class="col-2">
-                <h2><a href="contact-form.html">Contact form</a></h2>
-                <p>A basic form with Name, Email and Message fields. Add a FormID from <a href="https:formspree.io" target="_blank" rel="noopener">Formspree</a> or similar.</p>
-            </div>
-
-            <div class="col-2">
-                <h2><a href="footer.html">Footer</a></h2>
-                <p>A single-column footer with various navigation links and social media contact points.</p>
-            </div>
-
-            <div class="col-2">
-                <h2><a href="menu.html">Menu</a></h2>
-                <p>A responsive menu for desktop and mobile screens. Requires <a href="assets/js/lunevedy.js">assert/js/lunevedy.js</a>.</p>
-            </div>
-        -->
-
-
